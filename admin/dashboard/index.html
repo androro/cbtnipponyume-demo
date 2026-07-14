@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Nipponyume CBT</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    
+    <style>
+        /* ==========================================================================
+           GLOBAL RESETS & TYPOGRAPHY
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { border: none; background: none; font-family: inherit; cursor: pointer; outline: none; }
+
+        .icon { stroke-width: 2px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-sm { width: 18px; height: 18px; }
+        .icon-md { width: 20px; height: 20px; }
+        .icon-lg { width: 24px; height: 24px; }
+        .icon-xl { width: 32px; height: 32px; stroke-width: 1.5px; }
+
+        /* ==========================================================================
+           LAYOUT: SIDEBAR
+           ========================================================================== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            position: fixed; top: 0; left: 0; height: 100vh; z-index: 100;
+            transition: width var(--transition), transform var(--transition), background-color var(--transition), border-color var(--transition);
+            display: flex; flex-direction: column;
+        }
+
+        .sidebar-header {
+            height: var(--header-height); display: flex; align-items: center; padding: 0 28px;
+            transition: all var(--transition); border-bottom: none; 
+        }
+        .sidebar-header:hover { background-color: var(--hover-bg); }
+
+        .logo-icon-wrapper {
+            color: var(--primary); margin-right: 14px; flex-shrink: 0; display: flex; align-items: center;
+            justify-content: center; width: 32px; height: 32px; position: relative; 
+        }
+        .logo-original, .logo-chevron { position: absolute; top: 50%; left: 50%; transition: all var(--transition); }
+        .logo-original { transform: translate(-50%, -50%) scale(1); }
+        .logo-chevron { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+
+        .sidebar-header:hover .logo-original { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        .sidebar-header:hover .logo-chevron { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+
+        .logo-text-wrapper {
+            display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+            white-space: nowrap; transition: opacity var(--transition), visibility var(--transition), width var(--transition);
+        }
+        .logo-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); line-height: 1.2; }
+        .logo-subtitle { font-size: 0.75rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+        .sidebar-menu { padding: 24px 16px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+        .menu-item {
+            display: flex; align-items: center; padding: 14px 16px; border-radius: var(--radius-sm);
+            color: var(--text-muted); font-weight: 500; cursor: pointer; transition: all var(--transition);
+            position: relative; overflow: hidden; text-decoration: none;
+        }
+        .menu-item:hover { background-color: var(--hover-bg); color: var(--text-main); transform: translateX(4px); }
+        .menu-item.active { background-color: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .menu-item.active::before {
+            content: ''; position: absolute; left: 0; top: 15%; height: 70%; width: 4px;
+            background-color: var(--primary); border-radius: 0 4px 4px 0;
+        }
+
+        .menu-icon { margin-right: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: margin var(--transition); }
+        .menu-text { white-space: nowrap; transition: opacity var(--transition), visibility var(--transition); }
+
+        /* ==========================================================================
+           SIDEBAR FOOTER
+           ========================================================================== */
+        .sidebar-footer {
+            padding: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column;
+            gap: 8px; background-color: var(--surface);
+        }
+        .profile-sidebar {
+            display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--radius-sm);
+            transition: all var(--transition); cursor: pointer; border: 1px solid transparent; margin-top: 4px;
+        }
+        .profile-sidebar:hover { background-color: var(--hover-bg); border-color: var(--border); }
+
+        .profile-info { display: flex; flex-direction: column; flex: 1; overflow: hidden; transition: opacity var(--transition), visibility var(--transition); }
+        .profile-name { font-size: 0.9rem; font-weight: 600; color: var(--text-main); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+        .profile-role { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+
+        /* ==========================================================================
+           MODE COLLAPSED SIDEBAR
+           ========================================================================== */
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+        .sidebar.collapsed .sidebar-header { padding: 0; justify-content: center; }
+        .sidebar.collapsed .logo-icon-wrapper { margin-right: 0; }
+        .sidebar.collapsed .sidebar-header:hover .logo-original { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        .sidebar.collapsed .sidebar-header:hover .logo-chevron { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(180deg); }
+        .sidebar.collapsed .logo-text-wrapper, .sidebar.collapsed .menu-text { opacity: 0; visibility: hidden; width: 0; margin: 0; }
+        .sidebar.collapsed .menu-icon { margin-right: 0; }
+        .sidebar.collapsed .menu-item { justify-content: center; padding: 14px 0; transform: translateX(0); }
+        .sidebar.collapsed .menu-item:hover { transform: translateX(0); }
+        .sidebar.collapsed .sidebar-footer { padding: 16px 0; align-items: center; }
+        .sidebar.collapsed .profile-sidebar { justify-content: center; padding: 10px 0; border-color: transparent; }
+        .sidebar.collapsed .profile-info, .sidebar.collapsed .profile-sidebar .dropdown-icon { opacity: 0; visibility: hidden; display: none; }
+
+        /* ==========================================================================
+           MAIN WRAPPER & TOPBAR
+           ========================================================================== */
+        .main-wrapper { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; transition: margin-left var(--transition); }
+        .main-wrapper.expanded { margin-left: var(--sidebar-collapsed-width); }
+
+        .topbar {
+            height: var(--header-height); background-color: rgba(255, 255, 255, 0.75); 
+            backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); 
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5); display: flex; align-items: center;
+            justify-content: space-between; padding: 0 40px; position: sticky; top: 0; z-index: 90;
+            transition: background-color var(--transition), border-color var(--transition);
+        }
+
+        [data-theme="dark"] .topbar { background-color: rgba(17, 17, 17, 0.75); border-bottom-color: rgba(34, 34, 34, 0.5); }
+
+        .topbar-left { display: flex; align-items: center; gap: 20px; }
+        .page-title { font-size: 1.25rem; font-weight: 600; color: var(--text-main); white-space: nowrap; transition: opacity var(--transition); }
+
+        .topbar-right { display: flex; align-items: center; gap: 24px; }
+        
+        .digital-clock {
+            font-family: 'Inter', monospace; font-size: 0.9rem; font-weight: 600; color: var(--text-main); background-color: var(--hover-bg);
+            padding: 10px 16px; border-radius: 40px; border: 1px solid transparent; letter-spacing: 0.05em; display: flex; align-items: center; gap: 10px; transition: all var(--transition);
+        }
+        .digital-clock:hover { background-color: var(--surface); border-color: var(--border); }
+        .digital-clock svg { color: var(--primary); }
+
+        /* ==========================================================================
+           DROPDOWNS
+           ========================================================================== */
+        .action-buttons { display: flex; align-items: center; gap: 16px; }
+        .dropdown-container { position: relative; display: flex; align-items: center; }
+        
+        .btn-icon {
+            width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); transition: all var(--transition); position: relative;
+        }
+        .btn-icon:hover { background-color: var(--hover-bg); color: var(--text-main); }
+
+        .avatar {
+            width: 36px; height: 36px; border-radius: 50%; background-color: var(--primary); color: white;
+            display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1rem; cursor: pointer;
+            transition: opacity var(--transition);
+        }
+        .avatar:hover { opacity: 0.85; }
+
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 14px); right: 0; background-color: var(--surface);
+            border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: all var(--transition); z-index: 200; overflow: hidden;
+        }
+        .dropdown-menu.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        
+        /* Profile Dropdown Specifics */
+        .profile-dropdown { width: 220px; padding: 8px 0; }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: var(--text-main);
+            text-decoration: none; transition: background-color var(--transition); font-size: 0.9rem; font-weight: 500;
+        }
+        .dropdown-item:hover { background-color: var(--hover-bg); }
+        .dropdown-divider { height: 1px; background-color: var(--border); margin: 6px 0; }
+        .text-danger { color: var(--danger); }
+        .text-danger:hover { background-color: var(--bg-danger); }
+
+        /* ==========================================================================
+           MAIN CONTENT AREA
+           ========================================================================== */
+        
+        .content { padding: 40px; display: flex; flex-direction: column; gap: 32px; max-width: 1400px; margin: 0 auto; width: 100%; }
+        
+        .hero-section { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+        .hero-greeting h1 { font-size: 2rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.03em; margin-bottom: 6px; }
+        
+        .hero-date { color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 4px; }
+        .hero-summary-text { font-size: 0.95rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .hero-summary-text strong { font-weight: 700; font-size: 1.05rem; }
+        .summary-divider { color: var(--text-muted); opacity: 0.5; font-size: 0.8rem; }
+
+        .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .action-card {
+            background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 24px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: pointer;
+            transition: all var(--transition-bounce); box-shadow: var(--shadow-sm); height: 100%;
+        }
+        .action-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+
+        .action-icon-wrap {
+            width: 48px; height: 48px; border-radius: 12px; background-color: var(--primary-light); color: var(--primary);
+            display: flex; align-items: center; justify-content: center; transition: transform var(--transition);
+        }
+        .action-card:hover .action-icon-wrap { transform: scale(1.1) rotate(5deg); }
+        .action-card h3 { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
+
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .metric-card {
+            background-color: var(--surface); padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border); display: flex; align-items: center; gap: 20px; transition: transform var(--transition);
+        }
+        .metric-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        
+        .metric-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .metric-info h4 { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+        .metric-info .value { font-size: 2rem; font-weight: 800; line-height: 1; }
+
+        /* Panel Card for Tables */
+        .panel-card {
+            background-color: var(--surface); border-radius: var(--radius-lg); padding: 28px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+        }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-shrink: 0; }
+        .panel-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+
+        /* Badge Extensions */
+        .badge { padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; }
+        .badge-success { background-color: var(--bg-success); color: var(--success); }
+        .badge-warning { background-color: var(--bg-warning); color: var(--warning); }
+        .badge-neutral { background-color: var(--hover-bg); color: var(--text-muted); }
+        
+        .jenis-badge { padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; margin-right: 8px; letter-spacing: 0.05em; display: inline-block; }
+        .jenis-ssw { background-color: var(--bg-info); color: var(--info); }
+        .jenis-jft { background-color: var(--primary-light); color: var(--primary); }
+        .jenis-jlpt { background-color: var(--bg-warning); color: var(--warning); }
+
+        .btn-text { color: var(--primary); font-weight: 600; font-size: 0.9rem; transition: color var(--transition); text-decoration: none; }
+        .btn-text:hover { color: var(--primary-hover); text-decoration: underline; }
+
+        /* Tabel Ujian */
+        .table-responsive { width: 100%; overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+        .data-table th { padding: 16px 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); border-bottom: 2px solid var(--border); }
+        .data-table td { padding: 20px; vertical-align: middle; border-bottom: 1px solid var(--border); color: var(--text-main); transition: background-color var(--transition); }
+        .data-table tr:hover td { background-color: var(--hover-bg); }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .paket-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; display: block; color: var(--text-main); }
+        .time-meta { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+        
+        .table-actions { display: flex; gap: 8px; }
+        .action-btn { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); background-color: transparent; transition: all var(--transition); cursor: pointer; border: none; }
+        .action-btn:hover { background-color: var(--surface); box-shadow: var(--shadow-sm); color: var(--text-main); }
+        .action-btn.delete:hover { color: var(--danger); }
+
+        /* ==========================================================================
+           DAFTAR UJIAN TERBARU — REVISI (Toolbar, Meta, Tooltip, Empty State)
+           ========================================================================== */
+
+        /* --- Toolbar: Search & Filter --- */
+        .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        .table-search-container { position: relative; width: 300px; flex-shrink: 0; }
+        .table-search-container .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px; pointer-events: none; }
+        .table-search-input {
+            width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+            background-color: var(--hover-bg); color: var(--text-main); font-family: var(--font-main); font-size: 0.9rem; transition: all var(--transition);
+        }
+        .table-search-input:focus { background-color: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); outline: none; }
+        .table-search-input::placeholder { color: var(--text-muted); }
+
+        .table-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .filter-select-wrap { position: relative; display: inline-flex; align-items: center; }
+        .filter-select {
+            appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            padding: 10px 38px 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+            background-color: var(--hover-bg); color: var(--text-main); font-family: var(--font-main);
+            font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all var(--transition); min-width: 160px;
+        }
+        .filter-select:hover { border-color: var(--primary); color: var(--text-main); }
+        .filter-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background-color: var(--surface); }
+        .filter-select-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); width: 16px; height: 16px; }
+
+        /* --- Detail Ujian: Soal / Peserta / Durasi --- */
+        .exam-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 0.85rem; color: var(--text-muted); }
+        .exam-meta-item { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+        .exam-meta-item svg { color: var(--text-muted); flex-shrink: 0; }
+        .exam-meta-sep { color: var(--text-muted); opacity: 0.5; font-size: 0.7rem; }
+
+        /* --- Terakhir Diubah: Nama Editor + Waktu --- */
+        .editor-meta { display: flex; flex-direction: column; gap: 4px; }
+        .editor-name { font-weight: 600; font-size: 0.9rem; color: var(--text-main); }
+
+        /* --- Jenis Badge: boleh lebih panjang, tetap konsisten warna --- */
+        .jenis-badge { white-space: nowrap; }
+
+        /* --- Baris tabel: interaksi klik & hover --- */
+        .data-table tbody tr { cursor: pointer; transition: background-color var(--transition); }
+        .data-table tbody tr:active td { background-color: var(--primary-light); }
+
+        /* --- Tooltip aksi (dibuat via JS, posisi fixed agar tidak terpotong scroll tabel) --- */
+        .app-tooltip {
+            position: fixed; left: 0; top: 0; z-index: 1000; --ty: 6px;
+            transform: translate(-50%, calc(-100% - var(--ty)));
+            background-color: var(--text-main); color: var(--surface);
+            padding: 6px 11px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+            white-space: nowrap; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease; letter-spacing: 0.01em;
+        }
+        .app-tooltip::after {
+            content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            border: 5px solid transparent; border-top-color: var(--text-main);
+        }
+        .app-tooltip.show { opacity: 1; --ty: 0px; }
+
+        /* --- Toast notifikasi (dummy: buka detail ujian) --- */
+        .app-toast {
+            position: fixed; bottom: 24px; right: 24px; background-color: var(--surface); color: var(--text-main);
+            border: 1px solid var(--border); box-shadow: var(--shadow-lg); border-radius: var(--radius-md);
+            padding: 14px 20px; font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 10px;
+            z-index: 1000; opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease;
+            max-width: 340px; pointer-events: none;
+        }
+        .app-toast.show { opacity: 1; transform: translateY(0); }
+        .app-toast svg { color: var(--primary); flex-shrink: 0; }
+
+        /* --- Empty State --- */
+        .table-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 64px 24px; gap: 14px; }
+        .table-empty-icon { width: 64px; height: 64px; border-radius: 50%; background-color: var(--hover-bg); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+        .table-empty-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); }
+        .table-empty-desc { font-size: 0.9rem; color: var(--text-muted); max-width: 380px; line-height: 1.6; }
+        .btn-empty-action {
+            margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; background-color: var(--primary);
+            color: #fff; font-weight: 600; font-size: 0.9rem; padding: 12px 22px; border-radius: var(--radius-sm);
+            transition: all var(--transition); cursor: pointer;
+        }
+        .btn-empty-action:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        @media (max-width: 1200px) { .table-search-container { width: 240px; } }
+
+
+        .desktop-restriction { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: var(--surface); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+        .desktop-restriction svg { color: var(--primary); margin-bottom: 24px; }
+        .desktop-restriction h2 { font-size: 1.8rem; color: var(--text-main); margin-bottom: 12px; }
+        .desktop-restriction p { color: var(--text-muted); max-width: 400px; line-height: 1.6; }
+
+        @media (max-width: 1023px) { .main-wrapper, .sidebar { display: none !important; } .desktop-restriction { display: flex !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- Peringatan Akses Mobile -->
+    <div class="desktop-restriction">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <h2>Akses Dibatasi</h2>
+        <p>Dashboard Admin CBT saat ini hanya dapat diakses melalui perangkat Desktop atau Laptop (Resolusi layar minimal 1024px) untuk menjaga pengalaman kerja yang optimal.</p>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header" id="sidebarToggle" title="Sembunyikan/Tampilkan Menu" style="cursor: pointer;">
+            <div class="logo-icon-wrapper">
+                <svg class="logo-original" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <path d="m9 14 2 2 4-4"></path>
+                </svg>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <polyline points="14 17 9 12 14 7"></polyline>
+                </svg>
+            </div>
+            <div class="logo-text-wrapper">
+                <div class="logo-title">Nipponyume CBT</div>
+                <div class="logo-subtitle">Administrator</div>
+            </div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li>
+                <a href="#" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="../ujian/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Daftar Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../peserta/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Peserta</span>
+                </a>
+            </li>
+            <li>
+                <a href="../hasil/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Hasil Ujian</span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="../sensei/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Sensei</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="../pengumuman/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <a href="../pengaturan/" class="menu-item">
+                <div class="menu-icon">
+                    <svg class="icon icon-md" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </div>
+                <span class="menu-text">Pengaturan</span>
+            </a>
+
+            <div class="profile-sidebar" style="visibility: hidden; display: none;"></div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper expanded" id="mainWrapper">
+        
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title" id="pageTitle">Dashboard Utama</div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- Jam Digital -->
+                <div class="digital-clock" id="liveClock">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity: 0.2;"></circle>
+                        <circle id="hourProgress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 12 12)" style="transition: stroke-dashoffset 1s linear;"></circle>
+                    </svg>
+                    <span>00:00:00</span>
+                </div>
+
+                <div class="action-buttons">
+                    <div class="dropdown-container" id="profileContainer">
+                        <div class="avatar" id="profileToggle" title="Akun">Ad</div>
+                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+                            <div style="padding: 12px 20px; border-bottom: 1px solid var(--border); margin-bottom: 4px;">
+                                <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Administrator</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">Administrator</div>
+                            </div>
+                            <a href="../pengaturan/#profil" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Profil Saya
+                            </a>
+                            <a href="../pengaturan/#tampilan" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                Pengaturan Tema
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../../login/" class="dropdown-item text-danger" id="logoutBtn">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Keluar Sistem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content (Workspace) -->
+        <main class="content" id="mainContentArea">
+            
+            <!-- 1. Ringkasan Dashboard -->
+            <section class="hero-section">
+                <div class="hero-greeting">
+                    <h1>Selamat Datang, Administrator 👋</h1>
+                    <p class="hero-date" id="displayDate">Membaca tanggal...</p>
+                    <p class="hero-summary-text">
+                        Overview: 
+                        <strong style="color: var(--success);">4</strong> Ujian Aktif <span class="summary-divider">•</span> 
+                        <strong style="color: var(--primary);">850</strong> Total Peserta <span class="summary-divider">•</span> 
+                        <strong style="color: var(--info);">1.250</strong> Total Soal
+                    </p>
+                </div>
+            </section>
+
+            <!-- 2. Menu Aksi Cepat -->
+            <section class="quick-actions-grid">
+                <div class="action-card">
+                    <div class="action-icon-wrap">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="18" x2="12" y2="12"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Buat Ujian</h3>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon-wrap">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3>Tambah Soal</h3>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon-wrap">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                    </div>
+                    <h3>Tambah Siswa</h3>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon-wrap">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Upload Audio</h3>
+                </div>
+            </section>
+
+            <!-- 3. Statistik Ringkas -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-success); color: var(--success);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Ujian Aktif</h4>
+                        <div class="value" style="color: var(--success);">4</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-warning); color: var(--warning);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Draft Ujian</h4>
+                        <div class="value" style="color: var(--warning);">2</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-info); color: var(--info);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Total Soal</h4>
+                        <div class="value" style="color: var(--info);">1.250</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--primary-light); color: var(--primary);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Total Peserta</h4>
+                        <div class="value" style="color: var(--primary);">850</div>
+                    </div>
+                </div>
+            </section>
+            
+                        <!-- 4. Daftar Ujian Terbaru -->
+            <section class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <svg class="icon icon-lg" style="color: var(--primary);" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                        Daftar Ujian Terbaru
+                    </div>
+                    <a href="../ujian/index.html" class="btn-text">Lihat Semua</a>
+                </div>
+
+                <!-- Toolbar: Search & Filter -->
+                <div class="table-toolbar">
+                    <div class="table-search-container">
+                        <svg class="icon search-icon" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="examSearchInput" class="table-search-input" placeholder="Cari nama ujian...">
+                    </div>
+                    <div class="table-filters">
+                        <div class="filter-select-wrap">
+                            <select id="filterStatus" class="filter-select">
+                                <option value="all">Semua Status</option>
+                                <option value="aktif">Aktif</option>
+                                <option value="draft">Draft</option>
+                                <option value="selesai">Selesai</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="filter-select-wrap">
+                            <select id="filterJenis" class="filter-select">
+                                <option value="all">Semua Jenis Ujian</option>
+                                <option value="jlpt">JLPT</option>
+                                <option value="jft">JFT</option>
+                                <option value="ssw">SSW</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive" id="examTableWrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Ujian</th>
+                                <th>Jenis</th>
+                                <th>Detail Ujian</th>
+                                <th>Status</th>
+                                <th>Terakhir Diubah</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="examTableBody">
+                            <tr data-status="aktif" data-jenis="ssw" data-search="uas makanan ganjil">
+                                <td>
+                                    <a href="#" class="paket-name">UAS Makanan Ganjil</a>
+                                </td>
+                                <td><span class="jenis-badge jenis-ssw">SSW Pengolahan Makanan</span></td>
+                                <td>
+                                    <div class="exam-meta">
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>50 Soal</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>45 Peserta</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>60 Menit</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-success">Aktif</span></td>
+                                <td>
+                                    <div class="editor-meta">
+                                        <span class="editor-name">Tanaka Sensei</span>
+                                        <div class="time-meta">
+                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                            10 Menit lalu
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="action-btn" data-tooltip="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                                        <button class="action-btn" data-tooltip="Lihat Detail"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-status="draft" data-jenis="jft" data-search="tryout jft #01">
+                                <td>
+                                    <a href="#" class="paket-name">Tryout JFT #01</a>
+                                </td>
+                                <td><span class="jenis-badge jenis-jft">JFT Basic A2</span></td>
+                                <td>
+                                    <div class="exam-meta">
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>60 Soal</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>0 Peserta</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>90 Menit</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-warning">Draft</span></td>
+                                <td>
+                                    <div class="editor-meta">
+                                        <span class="editor-name">Sato Sensei</span>
+                                        <div class="time-meta">
+                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                            1 Jam lalu
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="action-btn" data-tooltip="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                                        <button class="action-btn" data-tooltip="Publish"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path></svg></button>
+                                        <button class="action-btn delete" data-tooltip="Hapus"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-status="selesai" data-jenis="ssw" data-search="kuis otomotif dasar">
+                                <td>
+                                    <a href="#" class="paket-name">Kuis Otomotif Dasar</a>
+                                </td>
+                                <td><span class="jenis-badge jenis-ssw">SSW Otomotif Dasar</span></td>
+                                <td>
+                                    <div class="exam-meta">
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>25 Soal</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>30 Peserta</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>45 Menit</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-neutral">Selesai</span></td>
+                                <td>
+                                    <div class="editor-meta">
+                                        <span class="editor-name">Yamada Sensei</span>
+                                        <div class="time-meta">
+                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                            Kemarin, 14:00
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="action-btn" data-tooltip="Lihat Detail"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-status="draft" data-jenis="jlpt" data-search="simulasi jlpt 2024">
+                                <td>
+                                    <a href="#" class="paket-name">Simulasi JLPT 2024</a>
+                                </td>
+                                <td><span class="jenis-badge jenis-jlpt">JLPT N4</span></td>
+                                <td>
+                                    <div class="exam-meta">
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>90 Soal</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>0 Peserta</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>120 Menit</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-warning">Draft</span></td>
+                                <td>
+                                    <div class="editor-meta">
+                                        <span class="editor-name">Suzuki Sensei</span>
+                                        <div class="time-meta">
+                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                            2 Hari lalu
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="action-btn" data-tooltip="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                                        <button class="action-btn" data-tooltip="Publish"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path></svg></button>
+                                        <button class="action-btn delete" data-tooltip="Hapus"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr data-status="aktif" data-jenis="jft" data-search="ujian jft basic a2 pagi">
+                                <td>
+                                    <a href="#" class="paket-name">Ujian JFT Basic A2 Pagi</a>
+                                </td>
+                                <td><span class="jenis-badge jenis-jft">JFT Basic A2</span></td>
+                                <td>
+                                    <div class="exam-meta">
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>60 Soal</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>120 Peserta</span>
+                                        <span class="exam-meta-sep">•</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>90 Menit</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-success">Aktif</span></td>
+                                <td>
+                                    <div class="editor-meta">
+                                        <span class="editor-name">Sato Sensei</span>
+                                        <div class="time-meta">
+                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                            3 Hari lalu
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button class="action-btn" data-tooltip="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                                        <button class="action-btn" data-tooltip="Lihat Detail"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State (tampil otomatis jika hasil pencarian/filter kosong, atau belum ada data sama sekali) -->
+                <div class="table-empty-state" id="examEmptyState" style="display: none;">
+                    <div class="table-empty-icon">
+                        <svg class="icon icon-xl" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    </div>
+                    <div class="table-empty-title" id="examEmptyTitle">Belum ada ujian yang dibuat.</div>
+                    <div class="table-empty-desc" id="examEmptyDesc">Mulai kelola ujian CBT dengan membuat paket ujian pertama Anda.</div>
+                    <button class="btn-empty-action" id="examEmptyAction">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span id="examEmptyActionLabel">Buat Ujian Pertama</span>
+                    </button>
+                </div>
+            </section>
+
+
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         MODULAR JAVASCRIPT SECTION
+         ===================================================================== -->
+    
+    <!-- Module: core.js (Fungsi Dasar & Layout) -->
+    <script id="module-core">
+        document.addEventListener('DOMContentLoaded', () => {
+            const displayDate = document.getElementById('displayDate');
+            if(displayDate) {
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                displayDate.textContent = new Date().toLocaleDateString('id-ID', options);
+            }
+
+            const sidebar = document.getElementById('sidebar');
+            const mainWrapper = document.getElementById('mainWrapper');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            if(sidebarToggle && sidebar && mainWrapper) {
+                sidebarToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                    mainWrapper.classList.toggle('expanded');
+                });
+            }
+
+            const clockElement = document.querySelector('#liveClock span');
+            const hourProgress = document.getElementById('hourProgress');
+            const radius = 9;
+            const circumference = 2 * Math.PI * radius;
+            
+            if (hourProgress) {
+                hourProgress.style.strokeDasharray = circumference;
+                hourProgress.style.strokeDashoffset = circumference;
+            }
+            
+            const updateClock = () => {
+                const now = new Date();
+                if(clockElement) {
+                    clockElement.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+                }
+
+                if (hourProgress) {
+                    const elapsedSeconds = ((now.getHours() % 12) * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+                    const progressPercentage = elapsedSeconds / (12 * 60 * 60);
+                    hourProgress.style.strokeDashoffset = circumference - (progressPercentage * circumference);
+                }
+            };
+            setInterval(updateClock, 1000);
+            updateClock();
+        });
+    </script>
+
+    <!-- Module: theme.js (Logika Dark Mode) -->
+    <script src="../../assets/js/theme.js"></script>
+
+    <!-- Module: profile.js (Dropdown Akun) -->
+    <script id="module-profile">
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileToggle = document.getElementById('profileToggle');
+            const profileDropdown = document.getElementById('profileDropdown');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            if(profileToggle && profileDropdown) {
+                profileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    profileDropdown.classList.toggle('show');
+                });
+            }
+
+            if(logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log("Simulasi Logout... Bersiap koneksi Firebase auth.signOut()");
+                    window.location.href = "../../login/"; 
+                });
+            }
+        });
+    </script>
+
+    <!-- Module: global-events.js (Klik diluar area dropdown dll) -->
+    <script id="module-global-events">
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileDropdown = document.getElementById('profileDropdown');
+
+            document.addEventListener('click', (e) => {
+                if (profileDropdown && profileDropdown.classList.contains('show')) {
+                    const profileToggle = document.getElementById('profileToggle');
+                    if (!profileDropdown.contains(e.target) && profileToggle && !profileToggle.contains(e.target)) {
+                        profileDropdown.classList.remove('show');
+                    }
+                }
+            });
+        });
+    </script>
+
+    <!-- Module: exam-table.js (Daftar Ujian Terbaru: Search, Filter, Tooltip, Empty State) -->
+    <script id="module-exam-table">
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('examSearchInput');
+            const filterStatus = document.getElementById('filterStatus');
+            const filterJenis = document.getElementById('filterJenis');
+            const tableBody = document.getElementById('examTableBody');
+            const tableWrapper = document.getElementById('examTableWrapper');
+            const emptyState = document.getElementById('examEmptyState');
+            const emptyTitle = document.getElementById('examEmptyTitle');
+            const emptyDesc = document.getElementById('examEmptyDesc');
+            const emptyAction = document.getElementById('examEmptyAction');
+            const emptyActionLabel = document.getElementById('examEmptyActionLabel');
+
+            if (!tableBody) return;
+
+            const allRows = Array.from(tableBody.querySelectorAll('tr'));
+
+            // --- Filter & Search Logic ---
+            function applyFilters() {
+                const keyword = (searchInput.value || '').trim().toLowerCase();
+                const status = filterStatus.value;
+                const jenis = filterJenis.value;
+                let visibleCount = 0;
+
+                allRows.forEach(row => {
+                    const matchStatus = status === 'all' || row.dataset.status === status;
+                    const matchJenis = jenis === 'all' || row.dataset.jenis === jenis;
+                    const matchSearch = !keyword || (row.dataset.search || '').includes(keyword);
+                    const show = matchStatus && matchJenis && matchSearch;
+                    row.style.display = show ? '' : 'none';
+                    if (show) visibleCount++;
+                });
+
+                const hasAnyData = allRows.length > 0;
+                const isFiltering = keyword !== '' || status !== 'all' || jenis !== 'all';
+
+                if (visibleCount === 0) {
+                    tableWrapper.style.display = 'none';
+                    emptyState.style.display = 'flex';
+                    if (!hasAnyData) {
+                        emptyTitle.textContent = 'Belum ada ujian yang dibuat.';
+                        emptyDesc.textContent = 'Mulai kelola ujian CBT dengan membuat paket ujian pertama Anda.';
+                        emptyActionLabel.textContent = 'Buat Ujian Pertama';
+                    } else if (isFiltering) {
+                        emptyTitle.textContent = 'Ujian tidak ditemukan.';
+                        emptyDesc.textContent = 'Tidak ada ujian yang cocok dengan kata kunci atau filter yang digunakan.';
+                        emptyActionLabel.textContent = 'Reset Filter';
+                    }
+                } else {
+                    tableWrapper.style.display = '';
+                    emptyState.style.display = 'none';
+                }
+            }
+
+            if (searchInput) searchInput.addEventListener('input', applyFilters);
+            if (filterStatus) filterStatus.addEventListener('change', applyFilters);
+            if (filterJenis) filterJenis.addEventListener('change', applyFilters);
+
+            if (emptyAction) {
+                emptyAction.addEventListener('click', () => {
+                    const keyword = (searchInput.value || '').trim();
+                    const isFiltering = keyword !== '' || filterStatus.value !== 'all' || filterJenis.value !== 'all';
+                    if (isFiltering && allRows.length > 0) {
+                        searchInput.value = '';
+                        filterStatus.value = 'all';
+                        filterJenis.value = 'all';
+                        applyFilters();
+                    } else {
+                        console.log('Simulasi: membuka form Buat Ujian Baru... siap diintegrasikan ke Firebase.');
+                    }
+                });
+            }
+
+            // --- Tooltip (posisi fixed, mengikuti tema, animasi halus) ---
+            let tooltipEl = document.getElementById('appTooltip');
+            if (!tooltipEl) {
+                tooltipEl = document.createElement('div');
+                tooltipEl.id = 'appTooltip';
+                tooltipEl.className = 'app-tooltip';
+                document.body.appendChild(tooltipEl);
+            }
+            function showTooltip(el) {
+                const text = el.getAttribute('data-tooltip');
+                if (!text) return;
+                tooltipEl.textContent = text;
+                const rect = el.getBoundingClientRect();
+                tooltipEl.style.left = (rect.left + rect.width / 2) + 'px';
+                tooltipEl.style.top = rect.top + 'px';
+                requestAnimationFrame(() => tooltipEl.classList.add('show'));
+            }
+            function hideTooltip() { tooltipEl.classList.remove('show'); }
+
+            document.querySelectorAll('[data-tooltip]').forEach(el => {
+                el.addEventListener('mouseenter', () => showTooltip(el));
+                el.addEventListener('mouseleave', hideTooltip);
+                el.addEventListener('click', hideTooltip);
+            });
+
+            // --- Toast (dummy: buka Detail Ujian) ---
+            let toastEl = document.getElementById('appToast');
+            if (!toastEl) {
+                toastEl = document.createElement('div');
+                toastEl.id = 'appToast';
+                toastEl.className = 'app-toast';
+                toastEl.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><span id="appToastText"></span>';
+                document.body.appendChild(toastEl);
+            }
+            let toastTimer = null;
+            function openDetail(namaUjian) {
+                document.getElementById('appToastText').textContent = 'Membuka Detail Ujian: ' + namaUjian + ' (simulasi)';
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+            }
+
+            // --- Interaksi Baris: klik baris membuka detail, aksi ikon tetap independen ---
+            allRows.forEach(row => {
+                const namaEl = row.querySelector('.paket-name');
+                const namaUjian = namaEl ? namaEl.textContent.trim() : 'Ujian';
+
+                row.addEventListener('click', () => openDetail(namaUjian));
+
+                if (namaEl) {
+                    namaEl.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openDetail(namaUjian);
+                    });
+                }
+
+                row.querySelectorAll('.action-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                    });
+                });
+            });
+
+            // Jalankan sekali di awal untuk menyamakan state (mis. jika data dummy dikosongkan)
+            applyFilters();
+        });
+    </script>
+
+</body>
+</html>
