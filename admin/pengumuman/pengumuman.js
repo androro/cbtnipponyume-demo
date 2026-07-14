@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         logoutBtn.addEventListener('click', (e) => {
             e.preventDefault();
             console.log('Simulasi Logout... Bersiap koneksi Firebase auth.signOut()');
-            window.location.href = '../login/index.html';
+            window.location.href = '../../login/';
         });
     }
 
