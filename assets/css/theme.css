@@ -1,0 +1,71 @@
+        /* ==========================================================================
+           CSS VARIABLES & DESIGN TOKENS (LIGHT & DARK THEMES)
+           ========================================================================== */
+        :root {
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 88px;
+            --header-height: 72px;
+            
+            --font-main: 'Inter', sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            /* Light Theme Colors */
+            --primary: #1A73E8;
+            --primary-light: #E8F0FE;
+            --primary-hover: #1557B0;
+            --bg-body: #F8F9FA;
+            --surface: #FFFFFF;
+            --border: #E5E7EB;
+            
+            --text-main: #202124;
+            --text-muted: #5F6368;
+            
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --info: #3B82F6;
+            
+            --hover-bg: #F3F4F6;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-lg: 0 12px 24px rgba(0,0,0,0.08);
+            
+            --bg-success: rgba(16, 185, 129, 0.1);
+            --bg-warning: rgba(245, 158, 11, 0.1);
+            --bg-danger: rgba(239, 68, 68, 0.1);
+            --bg-info: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Dark Mode (AMOLED / Pitch Black) */
+        [data-theme="dark"] {
+            --primary: #60A5FA;
+            --primary-light: rgba(37, 99, 235, 0.15);
+            --primary-hover: #93C5FD;
+            
+            --bg-body: #000000;
+            --surface: #111111;
+            --border: #222222;
+            
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
+            
+            --success: #34D399;
+            --warning: #FBBF24;
+            --danger: #F87171;
+            --info: #60A5FA;
+            
+            --hover-bg: #1A1A1A;
+            
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+            --shadow-lg: 0 12px 24px rgba(0,0,0,0.6);
+            
+            --bg-success: rgba(52, 211, 153, 0.15);
+            --bg-warning: rgba(251, 191, 36, 0.15);
+            --bg-danger: rgba(248, 113, 113, 0.15);
+            --bg-info: rgba(96, 165, 250, 0.15);
+        }
