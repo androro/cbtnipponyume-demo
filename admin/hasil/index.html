@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Ujian | Nipponyume CBT</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { border: none; background: none; font-family: inherit; cursor: pointer; outline: none; }
+
+        .icon { stroke-width: 2px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-sm { width: 18px; height: 18px; }
+        .icon-md { width: 20px; height: 20px; }
+        .icon-lg { width: 24px; height: 24px; }
+        .icon-xl { width: 32px; height: 32px; stroke-width: 1.5px; }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            position: fixed; top: 0; left: 0; height: 100vh; z-index: 100;
+            transition: width var(--transition), transform var(--transition), background-color var(--transition), border-color var(--transition);
+            display: flex; flex-direction: column;
+        }
+
+        .sidebar-header {
+            height: var(--header-height); display: flex; align-items: center; padding: 0 28px;
+            transition: all var(--transition); border-bottom: none; 
+        }
+        .sidebar-header:hover { background-color: var(--hover-bg); }
+
+        .logo-icon-wrapper {
+            color: var(--primary); margin-right: 14px; flex-shrink: 0; display: flex; align-items: center;
+            justify-content: center; width: 32px; height: 32px; position: relative; 
+        }
+        .logo-original, .logo-chevron { position: absolute; top: 50%; left: 50%; transition: all var(--transition); }
+        .logo-original { transform: translate(-50%, -50%) scale(1); }
+        .logo-chevron { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+
+        .sidebar-header:hover .logo-original { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        .sidebar-header:hover .logo-chevron { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+
+        .logo-text-wrapper {
+            display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+            white-space: nowrap; transition: opacity var(--transition), visibility var(--transition), width var(--transition);
+        }
+        .logo-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); line-height: 1.2; }
+        .logo-subtitle { font-size: 0.75rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+        .sidebar-menu { padding: 24px 16px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+        .menu-item {
+            display: flex; align-items: center; padding: 14px 16px; border-radius: var(--radius-sm);
+            color: var(--text-muted); font-weight: 500; cursor: pointer; transition: all var(--transition);
+            position: relative; overflow: hidden; text-decoration: none;
+        }
+        .menu-item:hover { background-color: var(--hover-bg); color: var(--text-main); transform: translateX(4px); }
+        .menu-item.active { background-color: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .menu-item.active::before {
+            content: ''; position: absolute; left: 0; top: 15%; height: 70%; width: 4px;
+            background-color: var(--primary); border-radius: 0 4px 4px 0;
+        }
+
+        .menu-icon { margin-right: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: margin var(--transition); }
+        .menu-text { white-space: nowrap; transition: opacity var(--transition), visibility var(--transition); }
+
+        .sidebar-footer {
+            padding: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column;
+            gap: 8px; background-color: var(--surface);
+        }
+
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+        .sidebar.collapsed .sidebar-header { padding: 0; justify-content: center; }
+        .sidebar.collapsed .logo-icon-wrapper { margin-right: 0; }
+        .sidebar.collapsed .sidebar-header:hover .logo-original { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        .sidebar.collapsed .sidebar-header:hover .logo-chevron { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(180deg); }
+        .sidebar.collapsed .logo-text-wrapper, .sidebar.collapsed .menu-text { opacity: 0; visibility: hidden; width: 0; margin: 0; }
+        .sidebar.collapsed .menu-icon { margin-right: 0; }
+        .sidebar.collapsed .menu-item { justify-content: center; padding: 14px 0; transform: translateX(0); }
+        .sidebar.collapsed .menu-item:hover { transform: translateX(0); }
+        .sidebar.collapsed .sidebar-footer { padding: 16px 0; align-items: center; }
+
+        .main-wrapper { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; transition: margin-left var(--transition); }
+        .main-wrapper.expanded { margin-left: var(--sidebar-collapsed-width); }
+
+        .topbar {
+            height: var(--header-height); background-color: rgba(255, 255, 255, 0.75); 
+            backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); 
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5); display: flex; align-items: center;
+            justify-content: space-between; padding: 0 40px; position: sticky; top: 0; z-index: 90;
+            transition: background-color var(--transition), border-color var(--transition);
+        }
+        [data-theme="dark"] .topbar { background-color: rgba(17, 17, 17, 0.75); border-bottom-color: rgba(34, 34, 34, 0.5); }
+
+        .topbar-left { display: flex; align-items: center; gap: 20px; }
+        .page-title { font-size: 1.25rem; font-weight: 600; color: var(--text-main); white-space: nowrap; transition: opacity var(--transition); }
+
+        .topbar-right { display: flex; align-items: center; gap: 24px; }
+        
+        .digital-clock {
+            font-family: 'Inter', monospace; font-size: 0.9rem; font-weight: 600; color: var(--text-main); background-color: var(--hover-bg);
+            padding: 10px 16px; border-radius: 40px; border: 1px solid transparent; letter-spacing: 0.05em; display: flex; align-items: center; gap: 10px; transition: all var(--transition);
+        }
+        .digital-clock:hover { background-color: var(--surface); border-color: var(--border); }
+        .digital-clock svg { color: var(--primary); }
+
+        .action-buttons { display: flex; align-items: center; gap: 16px; }
+        .dropdown-container { position: relative; display: flex; align-items: center; }
+        .avatar {
+            width: 36px; height: 36px; border-radius: 50%; background-color: var(--primary); color: white;
+            display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1rem; cursor: pointer;
+            transition: opacity var(--transition);
+        }
+        .avatar:hover { opacity: 0.85; }
+
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 14px); right: 0; background-color: var(--surface);
+            border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: all var(--transition); z-index: 200; overflow: hidden;
+        }
+        .dropdown-menu.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .profile-dropdown { width: 220px; padding: 8px 0; }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: var(--text-main);
+            text-decoration: none; transition: background-color var(--transition); font-size: 0.9rem; font-weight: 500;
+        }
+        .dropdown-item:hover { background-color: var(--hover-bg); }
+        .dropdown-divider { height: 1px; background-color: var(--border); margin: 6px 0; }
+        .text-danger { color: var(--danger); }
+        .text-danger:hover { background-color: var(--bg-danger); }
+
+        .content { padding: 40px; display: flex; flex-direction: column; gap: 32px; max-width: 1400px; margin: 0 auto; width: 100%; }
+        
+        .hero-section { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 20px; }
+        .hero-greeting h1 { font-size: 2rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.03em; margin-bottom: 6px; }
+        .hero-subtitle { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+        
+        .hero-actions { display: flex; gap: 12px; align-items: center; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem;
+            padding: 10px 20px; border-radius: var(--radius-sm); transition: all var(--transition); cursor: pointer;
+        }
+        .btn-primary { background-color: var(--primary); color: #fff; }
+        .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-secondary { background-color: var(--surface); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { background-color: var(--hover-bg); border-color: var(--text-muted); transform: translateY(-2px); }
+
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .metric-card {
+            background-color: var(--surface); padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border); display: flex; align-items: center; gap: 20px; transition: transform var(--transition);
+        }
+        .metric-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        
+        .metric-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .metric-info h4 { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+        .metric-info .value { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--text-main); }
+
+        .panel-card {
+            background-color: var(--surface); border-radius: var(--radius-lg); padding: 28px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+        }
+        
+        /* Toolbar */
+        .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        .toolbar-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        
+        .table-search-container { position: relative; width: 300px; flex-shrink: 0; }
+        .table-search-container .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px; pointer-events: none; }
+        .table-search-input {
+            width: 100%; padding: 10px 16px 10px 42px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+            background-color: var(--hover-bg); color: var(--text-main); font-family: var(--font-main); font-size: 0.9rem; transition: all var(--transition);
+        }
+        .table-search-input:focus { background-color: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); outline: none; }
+        .table-search-input::placeholder { color: var(--text-muted); }
+
+        .filter-select-wrap { position: relative; display: inline-flex; align-items: center; }
+        .filter-select, .filter-input {
+            appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            padding: 10px 38px 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+            background-color: var(--hover-bg); color: var(--text-main); font-family: var(--font-main);
+            font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all var(--transition); min-width: 150px;
+        }
+        .filter-input { padding-right: 16px; }
+        .filter-select:hover, .filter-input:hover { border-color: var(--primary); color: var(--text-main); }
+        .filter-select:focus, .filter-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background-color: var(--surface); }
+        .filter-select-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); width: 16px; height: 16px; }
+
+        /* Table */
+        .table-responsive { width: 100%; overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+        .data-table th { padding: 16px 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); border-bottom: 2px solid var(--border); white-space: nowrap; }
+        .data-table td { padding: 20px; vertical-align: middle; border-bottom: 1px solid var(--border); color: var(--text-main); transition: background-color var(--transition); white-space: nowrap; }
+        .data-table tbody tr { cursor: pointer; }
+        .data-table tbody tr:hover td { background-color: var(--hover-bg); }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+
+        .peserta-name { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; display: block; color: var(--text-main); }
+        .exam-name-meta { font-size: 0.85rem; color: var(--text-muted); }
+        .score-highlight { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+        .time-meta { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+        /* Badges */
+        .badge { padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; }
+        .badge-success { background-color: var(--bg-success); color: var(--success); }
+        .badge-danger { background-color: var(--bg-danger); color: var(--danger); }
+        .badge-warning { background-color: var(--bg-warning); color: var(--warning); }
+        
+        .jenis-badge { padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; margin-right: 8px; letter-spacing: 0.05em; display: inline-block; white-space: nowrap; }
+        .jenis-ssw { background-color: var(--bg-info); color: var(--info); }
+        .jenis-jft { background-color: var(--primary-light); color: var(--primary); }
+        .jenis-jlpt { background-color: var(--bg-warning); color: var(--warning); }
+
+        /* Actions */
+        .table-actions { display: flex; gap: 8px; }
+        .action-btn { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); background-color: transparent; transition: all var(--transition); cursor: pointer; border: none; }
+        .action-btn:hover { background-color: var(--surface); box-shadow: var(--shadow-sm); color: var(--text-main); }
+        .action-btn.delete:hover { color: var(--danger); background-color: var(--bg-danger); }
+        .action-btn.pdf:hover { color: #E11D48; }
+        .action-btn.view:hover { color: var(--primary); }
+
+        /* Pagination */
+        .pagination-container { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--border); margin-top: 8px; flex-wrap: wrap; gap: 16px; }
+        .pagination-info { font-size: 0.9rem; color: var(--text-muted); }
+        .pagination-controls { display: flex; gap: 8px; align-items: center; }
+        .page-btn { padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background-color: var(--surface); color: var(--text-main); font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all var(--transition); }
+        .page-btn:hover:not(:disabled) { background-color: var(--hover-bg); border-color: var(--primary); }
+        .page-btn.active { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+        .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Skeleton Loading */
+        .skeleton { background: linear-gradient(90deg, var(--hover-bg) 25%, var(--border) 50%, var(--hover-bg) 75%); background-size: 400% 100%; animation: skeleton-loading 1.5s infinite; border-radius: 4px; display: inline-block; }
+        @keyframes skeleton-loading { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+        .skel-text { height: 16px; width: 100%; margin-bottom: 8px; }
+        .skel-text-short { height: 14px; width: 60%; }
+        .skel-badge { height: 24px; width: 80px; border-radius: 20px; }
+        .skel-btn { height: 32px; width: 32px; border-radius: 8px; }
+        .skel-avatar { height: 40px; width: 40px; border-radius: 50%; }
+
+        /* Empty State */
+        .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 64px 24px; gap: 14px; }
+        .empty-icon { width: 64px; height: 64px; border-radius: 50%; background-color: var(--hover-bg); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+        .empty-title { font-size: 1.1rem; font-weight: 700; color: var(--text-main); }
+        .empty-desc { font-size: 0.9rem; color: var(--text-muted); max-width: 380px; line-height: 1.6; }
+
+        /* Tooltip */
+        .app-tooltip {
+            position: fixed; left: 0; top: 0; z-index: 1000; --ty: 6px;
+            transform: translate(-50%, calc(-100% - var(--ty)));
+            background-color: var(--text-main); color: var(--surface);
+            padding: 6px 11px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+            white-space: nowrap; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease; letter-spacing: 0.01em;
+        }
+        .app-tooltip::after {
+            content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            border: 5px solid transparent; border-top-color: var(--text-main);
+        }
+        .app-tooltip.show { opacity: 1; --ty: 0px; }
+
+        /* Toast */
+        .app-toast {
+            position: fixed; bottom: 24px; right: 24px; background-color: var(--surface); color: var(--text-main);
+            border: 1px solid var(--border); box-shadow: var(--shadow-lg); border-radius: var(--radius-md);
+            padding: 14px 20px; font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 10px;
+            z-index: 1000; opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease;
+            max-width: 340px; pointer-events: none;
+        }
+        .app-toast.show { opacity: 1; transform: translateY(0); }
+        .app-toast svg { color: var(--primary); flex-shrink: 0; }
+
+        .desktop-restriction { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: var(--surface); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+        .desktop-restriction svg { color: var(--primary); margin-bottom: 24px; }
+        .desktop-restriction h2 { font-size: 1.8rem; color: var(--text-main); margin-bottom: 12px; }
+        .desktop-restriction p { color: var(--text-muted); max-width: 400px; line-height: 1.6; }
+
+        @media (max-width: 1200px) { .table-search-container { width: 220px; } }
+        @media (max-width: 1023px) { .main-wrapper, .sidebar { display: none !important; } .desktop-restriction { display: flex !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- Peringatan Akses Mobile -->
+    <div class="desktop-restriction">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <h2>Akses Dibatasi</h2>
+        <p>Dashboard Admin CBT saat ini hanya dapat diakses melalui perangkat Desktop atau Laptop (Resolusi layar minimal 1024px) untuk menjaga pengalaman kerja yang optimal.</p>
+    </div>
+
+    <aside class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header" id="sidebarToggle" title="Sembunyikan/Tampilkan Menu" style="cursor: pointer;">
+            <div class="logo-icon-wrapper">
+                <svg class="logo-original" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <path d="m9 14 2 2 4-4"></path></svg>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><polyline points="14 17 9 12 14 7"></polyline></svg>
+            </div>
+            <div class="logo-text-wrapper">
+                <div class="logo-title">Nipponyume CBT</div>
+                <div class="logo-subtitle">Administrator</div>
+            </div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../dashboard/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="../ujian/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <span class="menu-text">Daftar Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../peserta/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <span class="menu-text">Peserta</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <span class="menu-text">Hasil Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../sensei/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                    </div>
+                    <span class="menu-text">Sensei</span>
+                </a>
+            </li>
+            <li>
+                <a href="../pengumuman/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </div>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="../pengaturan/" class="menu-item">
+                <div class="menu-icon">
+                    <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+                <span class="menu-text">Pengaturan</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper expanded" id="mainWrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title">Hasil Ujian</div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="digital-clock" id="liveClock">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity: 0.2;"></circle><circle id="hourProgress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 12 12)" style="transition: stroke-dashoffset 1s linear;"></circle></svg>
+                    <span>00:00:00</span>
+                </div>
+
+                <div class="action-buttons">
+                    <div class="dropdown-container" id="profileContainer">
+                        <div class="avatar" id="profileToggle" title="Akun">Ad</div>
+                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+                            <div style="padding: 12px 20px; border-bottom: 1px solid var(--border); margin-bottom: 4px;">
+                                <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Administrator</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">Administrator</div>
+                            </div>
+                            <a href="../pengaturan/#profil" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Profil Saya
+                            </a>
+                            <a href="../pengaturan/#tampilan" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                Pengaturan Tema
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../../login/" class="dropdown-item text-danger">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Keluar Sistem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content" id="mainContentArea">
+            
+            <section class="hero-section">
+                <div class="hero-greeting">
+                    <h1>Hasil Ujian</h1>
+                    <p class="hero-subtitle">Kelola dan tinjau hasil ujian seluruh peserta.</p>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-secondary">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Export PDF
+                    </button>
+                    <button class="btn btn-primary">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Export Excel
+                    </button>
+                </div>
+            </section>
+
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--primary-light); color: var(--primary);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Total Peserta Ujian</h4>
+                        <div class="value" id="summaryTotal">320</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-info); color: var(--info);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Rata-rata Nilai</h4>
+                        <div class="value" id="summaryAvg">78.5</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-success); color: var(--success);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Persentase Kelulusan</h4>
+                        <div class="value" id="summaryPassRate">82%</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-warning); color: var(--warning);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Ujian Selesai</h4>
+                        <div class="value" id="summaryCompleted">18</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="panel-card">
+                <div class="table-toolbar">
+                    <div class="table-search-container">
+                        <svg class="icon search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="searchInput" class="table-search-input" placeholder="Cari nama peserta atau ujian...">
+                    </div>
+                    
+                    <div class="toolbar-group">
+                        <div class="filter-select-wrap">
+                            <select id="filterJenis" class="filter-select">
+                                <option value="all">Semua Jenis Ujian</option>
+                                <option value="jlpt">JLPT</option>
+                                <option value="jft">JFT</option>
+                                <option value="ssw">SSW</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        
+                        <div class="filter-select-wrap">
+                            <select id="filterStatus" class="filter-select">
+                                <option value="all">Semua Status</option>
+                                <option value="lulus">Lulus</option>
+                                <option value="tidak_lulus">Tidak Lulus</option>
+                                <option value="belum_dinilai">Belum Dinilai</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        
+                        <div class="filter-select-wrap">
+                            <input type="date" id="filterDate" class="filter-input" title="Filter Tanggal Ujian">
+                        </div>
+                        
+                        <div class="filter-select-wrap">
+                            <select id="sortData" class="filter-select">
+                                <option value="terbaru">Terbaru</option>
+                                <option value="terlama">Terlama</option>
+                                <option value="nilai_tertinggi">Nilai Tertinggi</option>
+                                <option value="nilai_terendah">Nilai Terendah</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive" id="tableWrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Peserta & Ujian</th>
+                                <th>Jenis</th>
+                                <th>Nilai & Skor</th>
+                                <th>Status</th>
+                                <th>Waktu Pelaksanaan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultTableBody">
+                            <!-- Skeleton Rows Initial Load -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <svg class="icon icon-xl" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                    </div>
+                    <div class="empty-title" id="emptyTitle">Belum ada hasil ujian.</div>
+                    <div class="empty-desc" id="emptyDesc">Hasil akan muncul setelah peserta menyelesaikan ujian.</div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container" id="paginationWrapper" style="display: none;">
+                    <div class="pagination-info" id="paginationInfo">Menampilkan 0–0 dari 0 hasil ujian</div>
+                    <div class="pagination-controls">
+                        <button class="page-btn" id="prevPage" disabled>Previous</button>
+                        <div id="pageNumbers" style="display: flex; gap: 4px;"></div>
+                        <button class="page-btn" id="nextPage" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="../../assets/js/theme.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Theme Logic
+
+            // Sidebar Logic
+            const sidebar = document.getElementById('sidebar');
+            const mainWrapper = document.getElementById('mainWrapper');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            if(sidebarToggle && sidebar && mainWrapper) {
+                sidebarToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                    mainWrapper.classList.toggle('expanded');
+                });
+            }
+
+            // Clock Logic
+            const clockElement = document.querySelector('#liveClock span');
+            const hourProgress = document.getElementById('hourProgress');
+            const radius = 9;
+            const circumference = 2 * Math.PI * radius;
+            
+            if (hourProgress) {
+                hourProgress.style.strokeDasharray = circumference;
+                hourProgress.style.strokeDashoffset = circumference;
+            }
+            
+            const updateClock = () => {
+                const now = new Date();
+                if(clockElement) {
+                    clockElement.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+                }
+                if (hourProgress) {
+                    const elapsedSeconds = ((now.getHours() % 12) * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+                    const progressPercentage = elapsedSeconds / (12 * 60 * 60);
+                    hourProgress.style.strokeDashoffset = circumference - (progressPercentage * circumference);
+                }
+            };
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            // Profile Dropdown
+            const profileToggle = document.getElementById('profileToggle');
+            const profileDropdown = document.getElementById('profileDropdown');
+            if(profileToggle && profileDropdown) {
+                profileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    profileDropdown.classList.toggle('show');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!profileDropdown.contains(e.target) && !profileToggle.contains(e.target)) {
+                        profileDropdown.classList.remove('show');
+                    }
+                });
+            }
+
+            // Global Tooltip Logic
+            let tooltipEl = document.createElement('div');
+            tooltipEl.className = 'app-tooltip';
+            document.body.appendChild(tooltipEl);
+
+            function showTooltip(el) {
+                const text = el.getAttribute('data-tooltip');
+                if (!text) return;
+                tooltipEl.textContent = text;
+                const rect = el.getBoundingClientRect();
+                tooltipEl.style.left = (rect.left + rect.width / 2) + 'px';
+                tooltipEl.style.top = rect.top + 'px';
+                requestAnimationFrame(() => tooltipEl.classList.add('show'));
+            }
+            function hideTooltip() { tooltipEl.classList.remove('show'); }
+            
+            const initTooltips = () => {
+                document.querySelectorAll('[data-tooltip]').forEach(el => {
+                    el.addEventListener('mouseenter', () => showTooltip(el));
+                    el.addEventListener('mouseleave', hideTooltip);
+                    el.addEventListener('click', hideTooltip);
+                });
+            };
+
+            // Global Toast Logic
+            let toastEl = document.createElement('div');
+            toastEl.className = 'app-toast';
+            toastEl.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><span id="appToastText"></span>';
+            document.body.appendChild(toastEl);
+            let toastTimer = null;
+            function showToast(message) {
+                document.getElementById('appToastText').textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
+            }
+
+            // Generate Dummy Data
+            const generateDummyData = () => {
+                const names = ["Andi Saputra", "Budi Santoso", "Citra Kirana", "Dewi Lestari", "Eka Pratama", "Fajar Nugroho", "Gita Gutawa", "Hadi Kusuma", "Indra Wijaya", "Joko Susilo", "Kartika Sari", "Lina Marlina"];
+                const exams = [
+                    { nama: "Tryout JFT #01", jenis: "jft", maxSkor: 100 },
+                    { nama: "UAS Makanan Ganjil", jenis: "ssw", maxSkor: 100 },
+                    { nama: "Simulasi JLPT 2024", jenis: "jlpt", maxSkor: 180 },
+                    { nama: "Kuis Otomotif Dasar", jenis: "ssw", maxSkor: 100 },
+                    { nama: "JFT Basic A2 Pagi", jenis: "jft", maxSkor: 100 }
+                ];
+                const statuses = ["lulus", "tidak_lulus", "belum_dinilai"];
+                
+                let data = [];
+                let baseDate = new Date();
+                
+                for(let i=1; i<=32; i++) {
+                    const exam = exams[Math.floor(Math.random() * exams.length)];
+                    const status = statuses[Math.floor(Math.random() * statuses.length)];
+                    let nilai = 0;
+                    if(status === 'lulus') nilai = Math.floor(Math.random() * 20) + 80;
+                    if(status === 'tidak_lulus') nilai = Math.floor(Math.random() * 40) + 30;
+                    if(status === 'belum_dinilai') nilai = 0;
+                    if(exam.jenis === 'jlpt' && nilai > 0) nilai = Math.floor(nilai * 1.8);
+
+                    const skorStr = status === 'belum_dinilai' ? '-' : `${nilai}/${exam.maxSkor}`;
+                    const durasiM = Math.floor(Math.random() * 60) + 30;
+                    const durasiS = Math.floor(Math.random() * 60);
+                    
+                    const dateOffset = Math.floor(Math.random() * 14); // up to 14 days ago
+                    const examDate = new Date(baseDate.getTime() - (dateOffset * 24 * 60 * 60 * 1000));
+                    
+                    data.push({
+                        id: i,
+                        namaPeserta: names[Math.floor(Math.random() * names.length)],
+                        namaUjian: exam.nama,
+                        jenisUjian: exam.jenis,
+                        nilai: nilai,
+                        skor: skorStr,
+                        status: status,
+                        tanggalUjian: examDate.toISOString().split('T')[0],
+                        durasi: `${durasiM}m ${durasiS}s`,
+                        createdAt: examDate.getTime()
+                    });
+                }
+                return data;
+            };
+
+            let allData = [];
+            let filteredData = [];
+            let currentPage = 1;
+            const itemsPerPage = 10;
+
+            const tbody = document.getElementById('resultTableBody');
+            const searchInput = document.getElementById('searchInput');
+            const filterJenis = document.getElementById('filterJenis');
+            const filterStatus = document.getElementById('filterStatus');
+            const filterDate = document.getElementById('filterDate');
+            const sortData = document.getElementById('sortData');
+            
+            const tableWrapper = document.getElementById('tableWrapper');
+            const emptyState = document.getElementById('emptyState');
+            const paginationWrapper = document.getElementById('paginationWrapper');
+            
+            const renderSkeleton = () => {
+                let html = '';
+                for(let i=0; i<5; i++) {
+                    html += `
+                        <tr>
+                            <td><div class="skeleton skel-text"></div><div class="skeleton skel-text-short"></div></td>
+                            <td><div class="skeleton skel-badge"></div></td>
+                            <td><div class="skeleton skel-text"></div></td>
+                            <td><div class="skeleton skel-badge" style="width:100px;"></div></td>
+                            <td><div class="skeleton skel-text"></div><div class="skeleton skel-text-short"></div></td>
+                            <td><div style="display:flex; gap:8px;"><div class="skeleton skel-btn"></div><div class="skeleton skel-btn"></div><div class="skeleton skel-btn"></div></div></td>
+                        </tr>
+                    `;
+                }
+                tbody.innerHTML = html;
+                tableWrapper.style.display = '';
+                emptyState.style.display = 'none';
+                paginationWrapper.style.display = 'none';
+            };
+
+            const getBadgeStatus = (status) => {
+                if(status === 'lulus') return '<span class="badge badge-success">Lulus</span>';
+                if(status === 'tidak_lulus') return '<span class="badge badge-danger">Tidak Lulus</span>';
+                return '<span class="badge badge-warning">Belum Dinilai</span>';
+            };
+            
+            const getBadgeJenis = (jenis) => {
+                if(jenis === 'ssw') return '<span class="jenis-badge jenis-ssw">SSW</span>';
+                if(jenis === 'jft') return '<span class="jenis-badge jenis-jft">JFT</span>';
+                if(jenis === 'jlpt') return '<span class="jenis-badge jenis-jlpt">JLPT</span>';
+                return '';
+            };
+
+            const formatDate = (dateString) => {
+                const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString('id-ID', options);
+            };
+
+            const renderTable = () => {
+                if(filteredData.length === 0) {
+                    tableWrapper.style.display = 'none';
+                    paginationWrapper.style.display = 'none';
+                    emptyState.style.display = 'flex';
+                    
+                    const isFiltering = searchInput.value || filterJenis.value !== 'all' || filterStatus.value !== 'all' || filterDate.value;
+                    if(isFiltering) {
+                        document.getElementById('emptyTitle').textContent = 'Hasil pencarian tidak ditemukan.';
+                        document.getElementById('emptyDesc').textContent = 'Coba gunakan kata kunci atau filter lain.';
+                    } else {
+                        document.getElementById('emptyTitle').textContent = 'Belum ada hasil ujian.';
+                        document.getElementById('emptyDesc').textContent = 'Hasil akan muncul setelah peserta menyelesaikan ujian.';
+                    }
+                    return;
+                }
+
+                tableWrapper.style.display = '';
+                emptyState.style.display = 'none';
+                paginationWrapper.style.display = 'flex';
+
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const pageData = filteredData.slice(startIndex, endIndex);
+
+                let html = '';
+                pageData.forEach(row => {
+                    html += `
+                        <tr data-id="${row.id}">
+                            <td>
+                                <span class="peserta-name">${row.namaPeserta}</span>
+                                <span class="exam-name-meta">${row.namaUjian}</span>
+                            </td>
+                            <td>${getBadgeJenis(row.jenisUjian)}</td>
+                            <td>
+                                <div class="score-highlight">${row.status === 'belum_dinilai' ? '-' : row.nilai}</div>
+                                <div class="exam-name-meta">Skor: ${row.skor}</div>
+                            </td>
+                            <td>${getBadgeStatus(row.status)}</td>
+                            <td>
+                                <div style="color: var(--text-main); font-weight: 500;">${formatDate(row.tanggalUjian)}</div>
+                                <div class="time-meta">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    ${row.durasi}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="action-btn view" data-tooltip="Lihat Detail" onclick="event.stopPropagation(); showToast('Membuka detail hasil ujian ${row.namaPeserta}')"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                                    <button class="action-btn" data-tooltip="Lihat Jawaban" onclick="event.stopPropagation(); showToast('Membuka log jawaban ${row.namaPeserta}')"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></button>
+                                    <button class="action-btn pdf" data-tooltip="Export PDF" onclick="event.stopPropagation(); showToast('Mendownload PDF untuk ${row.namaPeserta}')"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></button>
+                                    <button class="action-btn delete" data-tooltip="Hapus Hasil" onclick="event.stopPropagation(); showToast('Menghapus hasil ujian (simulasi)')"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+                
+                // Add Row Click Event
+                tbody.querySelectorAll('tr').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        const name = tr.querySelector('.peserta-name').textContent;
+                        showToast(`Membuka Detail Hasil Ujian: ${name}`);
+                    });
+                });
+
+                initTooltips();
+                updatePagination();
+            };
+
+            const updatePagination = () => {
+                const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = Math.min(startIndex + itemsPerPage, filteredData.length);
+                
+                document.getElementById('paginationInfo').textContent = `Menampilkan ${filteredData.length > 0 ? startIndex + 1 : 0}–${endIndex} dari ${filteredData.length} hasil ujian`;
+                
+                const btnPrev = document.getElementById('prevPage');
+                const btnNext = document.getElementById('nextPage');
+                const pageNumbers = document.getElementById('pageNumbers');
+                
+                btnPrev.disabled = currentPage === 1;
+                btnNext.disabled = currentPage === totalPages || totalPages === 0;
+                
+                let pagesHtml = '';
+                // Simple pagination display logic (max 5 pages shown for demo)
+                for(let i=1; i<=totalPages; i++) {
+                    if(i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                        pagesHtml += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+                    } else if (i === currentPage - 2 || i === currentPage + 2) {
+                        pagesHtml += `<span style="padding: 8px; color: var(--text-muted);">...</span>`;
+                    }
+                }
+                pageNumbers.innerHTML = pagesHtml;
+            };
+
+            window.goToPage = (page) => {
+                currentPage = page;
+                renderTable();
+            };
+
+            document.getElementById('prevPage').addEventListener('click', () => {
+                if(currentPage > 1) { currentPage--; renderTable(); }
+            });
+            document.getElementById('nextPage').addEventListener('click', () => {
+                const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+                if(currentPage < totalPages) { currentPage++; renderTable(); }
+            });
+
+            const applyFiltersAndSort = () => {
+                const keyword = searchInput.value.toLowerCase();
+                const jenis = filterJenis.value;
+                const status = filterStatus.value;
+                const dateFilter = filterDate.value;
+                const sortType = sortData.value;
+
+                filteredData = allData.filter(item => {
+                    const matchKey = item.namaPeserta.toLowerCase().includes(keyword) || item.namaUjian.toLowerCase().includes(keyword);
+                    const matchJenis = jenis === 'all' || item.jenisUjian === jenis;
+                    const matchStatus = status === 'all' || item.status === status;
+                    const matchDate = !dateFilter || item.tanggalUjian === dateFilter;
+                    
+                    return matchKey && matchJenis && matchStatus && matchDate;
+                });
+
+                filteredData.sort((a, b) => {
+                    if(sortType === 'terbaru') return b.createdAt - a.createdAt;
+                    if(sortType === 'terlama') return a.createdAt - b.createdAt;
+                    if(sortType === 'nilai_tertinggi') return b.nilai - a.nilai;
+                    if(sortType === 'nilai_terendah') {
+                        // Handle unrated carefully
+                        if(a.status === 'belum_dinilai' && b.status !== 'belum_dinilai') return 1;
+                        if(b.status === 'belum_dinilai' && a.status !== 'belum_dinilai') return -1;
+                        return a.nilai - b.nilai;
+                    }
+                    return 0;
+                });
+
+                currentPage = 1;
+                renderTable();
+            };
+
+            // Event Listeners for Filters
+            searchInput.addEventListener('input', applyFiltersAndSort);
+            filterJenis.addEventListener('change', applyFiltersAndSort);
+            filterStatus.addEventListener('change', applyFiltersAndSort);
+            filterDate.addEventListener('change', applyFiltersAndSort);
+            sortData.addEventListener('change', applyFiltersAndSort);
+
+            // Init Process
+            renderSkeleton();
+            setTimeout(() => {
+                allData = generateDummyData();
+                applyFiltersAndSort();
+                
+                // Update Summary Stats randomly based on generated data
+                document.getElementById('summaryTotal').textContent = allData.length;
+                const rated = allData.filter(d => d.status !== 'belum_dinilai');
+                const avg = rated.length > 0 ? (rated.reduce((sum, d) => sum + d.nilai, 0) / rated.length).toFixed(1) : 0;
+                document.getElementById('summaryAvg').textContent = avg;
+                
+                const passed = allData.filter(d => d.status === 'lulus').length;
+                const passRate = rated.length > 0 ? Math.round((passed / rated.length) * 100) : 0;
+                document.getElementById('summaryPassRate').textContent = `${passRate}%`;
+                
+                document.getElementById('summaryCompleted').textContent = rated.length;
+
+            }, 1200); // Simulate network delay
+        });
+    </script>
+</body>
+</html>
