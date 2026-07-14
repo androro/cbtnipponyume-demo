@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan | Nipponyume CBT</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <style>
+
+        /* ==========================================================================
+           GLOBAL RESETS & TYPOGRAPHY
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { border: none; background: none; font-family: inherit; cursor: pointer; outline: none; }
+
+        .icon { stroke-width: 2px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-sm { width: 18px; height: 18px; }
+        .icon-md { width: 20px; height: 20px; }
+        .icon-lg { width: 24px; height: 24px; }
+        .icon-xl { width: 32px; height: 32px; stroke-width: 1.5px; }
+
+        /* ==========================================================================
+           LAYOUT: SIDEBAR
+           ========================================================================== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            position: fixed; top: 0; left: 0; height: 100vh; z-index: 100;
+            transition: width var(--transition), transform var(--transition), background-color var(--transition), border-color var(--transition);
+            display: flex; flex-direction: column;
+        }
+
+        .sidebar-header {
+            height: var(--header-height); display: flex; align-items: center; padding: 0 28px;
+            transition: all var(--transition); border-bottom: none;
+        }
+        .sidebar-header:hover { background-color: var(--hover-bg); }
+
+        .logo-icon-wrapper {
+            color: var(--primary); margin-right: 14px; flex-shrink: 0; display: flex; align-items: center;
+            justify-content: center; width: 32px; height: 32px; position: relative;
+        }
+        .logo-original, .logo-chevron { position: absolute; top: 50%; left: 50%; transition: all var(--transition); }
+        .logo-original { transform: translate(-50%, -50%) scale(1); }
+        .logo-chevron { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+
+        .sidebar-header:hover .logo-original { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        .sidebar-header:hover .logo-chevron { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+
+        .logo-text-wrapper {
+            display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+            white-space: nowrap; transition: opacity var(--transition), visibility var(--transition), width var(--transition);
+        }
+        .logo-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); line-height: 1.2; }
+        .logo-subtitle { font-size: 0.75rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+        .sidebar-menu { padding: 24px 16px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+        .menu-item {
+            display: flex; align-items: center; padding: 14px 16px; border-radius: var(--radius-sm);
+            color: var(--text-muted); font-weight: 500; cursor: pointer; transition: all var(--transition);
+            position: relative; overflow: hidden; text-decoration: none;
+        }
+        .menu-item:hover { background-color: var(--hover-bg); color: var(--text-main); transform: translateX(4px); }
+        .menu-item.active { background-color: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .menu-item.active::before {
+            content: ''; position: absolute; left: 0; top: 15%; height: 70%; width: 4px;
+            background-color: var(--primary); border-radius: 0 4px 4px 0;
+        }
+
+        .menu-icon { margin-right: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: margin var(--transition); }
+        .menu-text { white-space: nowrap; transition: opacity var(--transition), visibility var(--transition); }
+
+        /* ==========================================================================
+           SIDEBAR FOOTER
+           ========================================================================== */
+        .sidebar-footer {
+            padding: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column;
+            gap: 8px; background-color: var(--surface);
+        }
+        .profile-sidebar {
+            display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--radius-sm);
+            transition: all var(--transition); cursor: pointer; border: 1px solid transparent; margin-top: 4px;
+        }
+        .profile-sidebar:hover { background-color: var(--hover-bg); border-color: var(--border); }
+
+        .profile-info { display: flex; flex-direction: column; flex: 1; overflow: hidden; transition: opacity var(--transition), visibility var(--transition); }
+        .profile-name { font-size: 0.9rem; font-weight: 600; color: var(--text-main); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+        .profile-role { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+
+        /* ==========================================================================
+           MODE COLLAPSED SIDEBAR
+           ========================================================================== */
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+        .sidebar.collapsed .sidebar-header { padding: 0; justify-content: center; }
+        .sidebar.collapsed .logo-icon-wrapper { margin-right: 0; }
+        .sidebar.collapsed .sidebar-header:hover .logo-original { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+        .sidebar.collapsed .sidebar-header:hover .logo-chevron { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(180deg); }
+        .sidebar.collapsed .logo-text-wrapper, .sidebar.collapsed .menu-text { opacity: 0; visibility: hidden; width: 0; margin: 0; }
+        .sidebar.collapsed .menu-icon { margin-right: 0; }
+        .sidebar.collapsed .menu-item { justify-content: center; transform: translateX(0); }
+        .sidebar.collapsed .menu-item:hover { transform: translateX(0); }
+        .sidebar.collapsed .sidebar-footer { padding: 16px 0; align-items: center; }
+        .sidebar.collapsed .profile-sidebar { justify-content: center; padding: 10px 0; border-color: transparent; }
+        .sidebar.collapsed .profile-info, .sidebar.collapsed .profile-sidebar .dropdown-icon { opacity: 0; visibility: hidden; display: none; }
+
+        /* ==========================================================================
+           MAIN WRAPPER & TOPBAR
+           ========================================================================== */
+        .main-wrapper { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; transition: margin-left var(--transition); }
+        .main-wrapper.expanded { margin-left: var(--sidebar-collapsed-width); }
+
+        .topbar {
+            height: var(--header-height); background-color: rgba(255, 255, 255, 0.75);
+            backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5); display: flex; align-items: center;
+            justify-content: space-between; padding: 0 40px; position: sticky; top: 0; z-index: 90;
+            transition: background-color var(--transition), border-color var(--transition);
+        }
+
+        [data-theme="dark"] .topbar { background-color: rgba(17, 17, 17, 0.75); border-bottom-color: rgba(34, 34, 34, 0.5); }
+
+        .topbar-left { display: flex; align-items: center; gap: 20px; }
+        .page-title { font-size: 1.25rem; font-weight: 600; color: var(--text-main); white-space: nowrap; transition: opacity var(--transition); }
+
+        .topbar-right { display: flex; align-items: center; gap: 24px; }
+
+        .digital-clock {
+            font-family: 'Inter', monospace; font-size: 0.9rem; font-weight: 600; color: var(--text-main); background-color: var(--hover-bg);
+            padding: 10px 16px; border-radius: 40px; border: 1px solid transparent; letter-spacing: 0.05em; display: flex; align-items: center; gap: 10px; transition: all var(--transition);
+        }
+        .digital-clock:hover { background-color: var(--surface); border-color: var(--border); }
+        .digital-clock svg { color: var(--primary); }
+
+        .search-container { position: relative; width: 320px; }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px; }
+        .search-input {
+            width: 100%; padding: 10px 16px 10px 42px; border-radius: 40px; border: 1px solid transparent;
+            background-color: var(--hover-bg); color: var(--text-main); font-size: 0.9rem; transition: all var(--transition);
+        }
+        .search-input:focus { background-color: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); outline: none; }
+        .search-input::placeholder { color: var(--text-muted); }
+
+        /* ==========================================================================
+           DROPDOWNS
+           ========================================================================== */
+        .action-buttons { display: flex; align-items: center; gap: 16px; }
+        .dropdown-container { position: relative; display: flex; align-items: center; }
+
+        .btn-icon {
+            width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); transition: all var(--transition); position: relative;
+        }
+        .btn-icon:hover { background-color: var(--hover-bg); color: var(--text-main); }
+
+        .avatar {
+            width: 36px; height: 36px; border-radius: 50%; background-color: var(--primary); color: white;
+            display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1rem; cursor: pointer;
+            transition: opacity var(--transition);
+        }
+        .avatar:hover { opacity: 0.85; }
+
+        .dropdown-menu {
+            position: absolute; top: calc(100% + 14px); right: 0; background-color: var(--surface);
+            border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: all var(--transition); z-index: 200; overflow: hidden;
+        }
+        .dropdown-menu.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        /* Profile Dropdown Specifics */
+        .profile-dropdown { width: 220px; padding: 8px 0; }
+        .dropdown-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 20px; color: var(--text-main);
+            text-decoration: none; transition: background-color var(--transition); font-size: 0.9rem; font-weight: 500;
+        }
+        .dropdown-item:hover { background-color: var(--hover-bg); }
+        .dropdown-divider { height: 1px; background-color: var(--border); margin: 6px 0; }
+        .text-danger { color: var(--danger); }
+        .text-danger:hover { background-color: var(--bg-danger); }
+
+        /* ==========================================================================
+           MAIN CONTENT AREA
+           ========================================================================== */
+        .content { padding: 40px; display: flex; flex-direction: column; gap: 32px; max-width: 1400px; margin: 0 auto; width: 100%; }
+
+        .btn-text { color: var(--primary); font-weight: 600; font-size: 0.9rem; transition: color var(--transition); text-decoration: none; }
+        .btn-text:hover { color: var(--primary-hover); text-decoration: underline; }
+
+        .desktop-restriction { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: var(--surface); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+        .desktop-restriction svg { color: var(--primary); margin-bottom: 24px; }
+        .desktop-restriction h2 { font-size: 1.8rem; color: var(--text-main); margin-bottom: 12px; }
+        .desktop-restriction p { color: var(--text-muted); max-width: 400px; line-height: 1.6; }
+
+        @media (max-width: 1200px) { .search-container { width: 220px; } }
+        @media (max-width: 1023px) { .main-wrapper, .sidebar { display: none !important; } .desktop-restriction { display: flex !important; } }
+    </style>
+
+    <!-- Stylesheet khusus halaman Pengaturan (terpisah, tidak menimpa CSS Dashboard) -->
+    <link rel="stylesheet" href="./pengaturan.css">
+</head>
+<body>
+
+    <!-- Peringatan Akses Mobile -->
+    <div class="desktop-restriction">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <h2>Akses Dibatasi</h2>
+        <p>Dashboard Admin CBT saat ini hanya dapat diakses melalui perangkat Desktop atau Laptop (Resolusi layar minimal 1024px) untuk menjaga pengalaman kerja yang optimal.</p>
+    </div>
+
+    <!-- Sidebar (struktur & logic identik dengan Dashboard, tidak diubah) -->
+    <aside class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header" id="sidebarToggle" title="Sembunyikan/Tampilkan Menu" style="cursor: pointer;">
+            <div class="logo-icon-wrapper">
+                <svg class="logo-original" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <path d="m9 14 2 2 4-4"></path>
+                </svg>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <polyline points="14 17 9 12 14 7"></polyline>
+                </svg>
+            </div>
+            <div class="logo-text-wrapper">
+                <div class="logo-title">Nipponyume CBT</div>
+                <div class="logo-subtitle">Administrator</div>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../dashboard/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="../ujian/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Daftar Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../peserta/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Peserta</span>
+                </a>
+            </li>
+            <li>
+                <a href="../hasil/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Hasil Ujian</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="../sensei/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Sensei</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="../pengumuman/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <a href="#" class="menu-item active">
+                <div class="menu-icon">
+                    <svg class="icon icon-md" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </div>
+                <span class="menu-text">Pengaturan</span>
+            </a>
+
+            <div class="profile-sidebar" style="visibility: hidden; display: none;"></div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper expanded" id="mainWrapper">
+
+        <!-- Topbar (struktur & logic identik dengan Dashboard, tidak diubah) -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title" id="pageTitle">Pengaturan</div>
+            </div>
+
+            <div class="topbar-right">
+                <!-- Jam Digital -->
+                <div class="digital-clock" id="liveClock">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity: 0.2;"></circle>
+                        <circle id="hourProgress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 12 12)" style="transition: stroke-dashoffset 1s linear;"></circle>
+                    </svg>
+                    <span>00:00:00</span>
+                </div>
+
+                <div class="search-container">
+                    <svg class="icon search-icon" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Cari ujian, peserta, atau soal...">
+                </div>
+
+                <div class="action-buttons">
+                    <div class="dropdown-container" id="profileContainer">
+                        <div class="avatar" id="profileToggle" title="Akun">Ad</div>
+                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+                            <div style="padding: 12px 20px; border-bottom: 1px solid var(--border); margin-bottom: 4px;">
+                                <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Administrator</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">Administrator</div>
+                            </div>
+                            <a href="#profil" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Profil Saya
+                            </a>
+                            <a href="#tampilan" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                Pengaturan Tema
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../../login/" class="dropdown-item text-danger" id="logoutBtn">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Keluar Sistem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content: Halaman Pengaturan (REVISI: Layout Vertikal Satu Kolom) -->
+        <main class="content" id="mainContentArea">
+
+            <div class="settings-wrapper">
+
+                <!-- Header Halaman -->
+                <section class="settings-page-header">
+                    <h1>Pengaturan</h1>
+                    <p>Kelola preferensi akun dan informasi sistem.</p>
+                </section>
+
+                <!-- Skeleton Loading (tampil sesaat saat halaman pertama dibuka) -->
+                <div class="settings-skeleton" id="settingsSkeleton" style="display:none;">
+                    <div class="skeleton-card">
+                        <div class="skeleton-line title"></div>
+                        <div class="skeleton-line text"></div>
+                        <div class="skeleton-line input"></div>
+                        <div class="skeleton-line input"></div>
+                        <div class="skeleton-line button"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line title"></div>
+                        <div class="skeleton-line text"></div>
+                        <div class="skeleton-line input"></div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-line title"></div>
+                        <div class="skeleton-line text"></div>
+                        <div class="skeleton-line input"></div>
+                        <div class="skeleton-line input"></div>
+                    </div>
+                </div>
+
+                <!-- Konten Asli: seluruh section tampil berurutan dalam satu halaman -->
+                <div id="settingsContentArea" style="display:flex; flex-direction:column; gap:28px;">
+
+                    <!-- ==================== SECTION: PROFIL ==================== -->
+                    <section class="settings-section" id="profil">
+                        <div class="settings-section-header">
+                            <div class="settings-section-title">
+                                <div class="settings-section-icon">
+                                    <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                </div>
+                                <div>
+                                    <h2>Profil</h2>
+                                    <p>Perbarui informasi dasar akun Anda.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="profileForm">
+                            <div class="settings-form-row">
+                                <div class="settings-form-group">
+                                    <label for="profileNama">Nama</label>
+                                    <input type="text" id="profileNama" class="settings-input" value="Administrator">
+                                </div>
+                                <div class="settings-form-group">
+                                    <label for="profileUsername">Username</label>
+                                    <input type="text" id="profileUsername" class="settings-input" value="admin">
+                                </div>
+                            </div>
+
+                            <div class="settings-form-row">
+                                <div class="settings-form-group">
+                                    <label>Role</label>
+                                    <div class="settings-static-info">
+                                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                                        Administrator
+                                    </div>
+                                </div>
+                                <div class="settings-form-group">
+                                    <label>Login Terakhir</label>
+                                    <div class="settings-static-info">
+                                        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                        Hari ini, 08:42 WIB
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <div class="password-toggle-row">
+                                <button type="button" class="btn-secondary-settings" id="gantiPasswordBtn">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                    Ganti Password
+                                </button>
+                            </div>
+                            <div class="password-fields" id="passwordFields">
+                                <div class="settings-form-group">
+                                    <label for="passwordLama">Password Saat Ini</label>
+                                    <input type="password" id="passwordLama" class="settings-input" placeholder="Masukkan password saat ini">
+                                </div>
+                                <div class="settings-form-row">
+                                    <div class="settings-form-group">
+                                        <label for="passwordBaru">Password Baru</label>
+                                        <input type="password" id="passwordBaru" class="settings-input" placeholder="Masukkan password baru">
+                                    </div>
+                                    <div class="settings-form-group">
+                                        <label for="passwordKonfirmasi">Konfirmasi Password Baru</label>
+                                        <input type="password" id="passwordKonfirmasi" class="settings-input" placeholder="Ulangi password baru">
+                                    </div>
+                                </div>
+                                <div class="hint" style="margin-bottom: 20px;">Data ini masih dummy, belum terhubung ke Firebase Authentication.</div>
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <div class="settings-actions spread">
+                                <button type="submit" class="btn-primary-settings">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                    Simpan Perubahan
+                                </button>
+                                <button type="button" class="btn-danger-settings" id="profileLogoutBtn">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                    Logout
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- ==================== SECTION: TAMPILAN ==================== -->
+                    <section class="settings-section" id="tampilan">
+                        <div class="settings-section-header">
+                            <div class="settings-section-title">
+                                <div class="settings-section-icon">
+                                    <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <h2>Tampilan</h2>
+                                    <p>Atur tema aplikasi. Perubahan memakai mekanisme Dark Mode yang sudah berjalan di seluruh aplikasi.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="theme-options" id="themeOptions">
+                            <div class="theme-option" data-theme="light">
+                                <div class="theme-preview theme-preview-light">
+                                    <div class="tp-bar"><div class="tp-dot"></div></div>
+                                </div>
+                                <div class="theme-option-label">
+                                    <svg class="theme-check icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    Light Mode
+                                </div>
+                            </div>
+                            <div class="theme-option" data-theme="dark">
+                                <div class="theme-preview theme-preview-dark">
+                                    <div class="tp-bar"><div class="tp-dot"></div></div>
+                                </div>
+                                <div class="theme-option-label">
+                                    <svg class="theme-check icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    Dark Mode
+                                </div>
+                            </div>
+                            <div class="theme-option" data-theme="system">
+                                <div class="theme-preview theme-preview-system">
+                                    <div class="tp-bar"><div class="tp-dot"></div></div>
+                                </div>
+                                <div class="theme-option-label">
+                                    <svg class="theme-check icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    Ikuti Sistem
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== SECTION: INFORMASI LEMBAGA ==================== -->
+                    <section class="settings-section" id="lembaga">
+                        <div class="settings-section-header">
+                            <div class="settings-section-title">
+                                <div class="settings-section-icon">
+                                    <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4 8 4v14"></path><path d="M9 9h1"></path><path d="M9 13h1"></path><path d="M14 9h1"></path><path d="M14 13h1"></path><path d="M9 21v-4h6v4"></path></svg>
+                                </div>
+                                <div>
+                                    <h2>Informasi Lembaga</h2>
+                                    <p>Data ini digunakan pada dokumen dan tampilan ujian.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="lembagaForm">
+                            <div class="logo-upload-row">
+                                <div class="logo-preview" id="logoPreview">
+                                    <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4 8 4v14"></path></svg>
+                                </div>
+                                <div>
+                                    <label for="logoLembagaInput" class="btn-secondary-settings" style="cursor:pointer;">
+                                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                        Unggah Logo
+                                    </label>
+                                    <input type="file" id="logoLembagaInput" accept="image/*" style="display:none;">
+                                    <div class="hint">Format PNG/JPG, disarankan rasio 1:1.</div>
+                                </div>
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="namaLembaga">Nama Lembaga</label>
+                                <input type="text" id="namaLembaga" class="settings-input" value="LPK Nipponyume">
+                            </div>
+                            <div class="settings-form-group">
+                                <label for="alamatLembaga">Alamat</label>
+                                <input type="text" id="alamatLembaga" class="settings-input" value="Jl. Raya Teluknaga No. 12, Tangerang">
+                            </div>
+
+                            <div class="settings-form-row">
+                                <div class="settings-form-group">
+                                    <label for="teleponLembaga">Nomor Telepon</label>
+                                    <input type="text" id="teleponLembaga" class="settings-input" value="021-5550123">
+                                </div>
+                                <div class="settings-form-group">
+                                    <label for="emailLembaga">Email</label>
+                                    <input type="email" id="emailLembaga" class="settings-input" value="[email protected]">
+                                </div>
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="websiteLembaga">Website <span style="color: var(--text-muted); font-weight: 400;">(opsional)</span></label>
+                                <input type="url" id="websiteLembaga" class="settings-input" placeholder="https://contoh-lembaga.sch.id">
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <div class="settings-actions">
+                                <button type="submit" class="btn-primary-settings">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                    Simpan Informasi
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- ==================== SECTION: TENTANG ==================== -->
+                    <section class="settings-section" id="tentang">
+                        <div class="settings-section-header">
+                            <div class="settings-section-title">
+                                <div class="settings-section-icon">
+                                    <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                </div>
+                                <div>
+                                    <h2>Tentang</h2>
+                                    <p>Informasi mengenai sistem yang digunakan.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-brand">
+                            <div class="about-icon">
+                                <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                            </div>
+                            <div>
+                                <h3>Nipponyume CBT</h3>
+                                <span>Version 1.0.0</span>
+                            </div>
+                        </div>
+
+                        <p class="about-desc">Sistem Computer Based Test berbasis web yang dirancang untuk pelaksanaan ujian secara modern, sederhana, dan efisien.</p>
+
+                        <div class="about-meta-row">
+                            <span>Developer</span>
+                            <a href="https://github.com/androro" target="_blank" rel="noopener noreferrer">@androro</a>
+                        </div>
+                        <div class="about-meta-row">
+                            <span>Technology</span>
+                            <span>
+                                <span class="about-tech-list" style="display:inline-flex;">
+                                    <span class="about-tech-badge">HTML</span>
+                                    <span class="about-tech-badge">CSS</span>
+                                    <span class="about-tech-badge">JavaScript</span>
+                                    <span class="about-tech-badge">Firebase</span>
+                                </span>
+                            </span>
+                        </div>
+
+                        <div class="about-footer">© 2026 Nipponyume CBT</div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         MODULAR JAVASCRIPT SECTION
+         Modul di bawah ini (core, theme, profile, global-events) disalin
+         APA ADANYA dari shell Dashboard agar Sidebar, Header, dan Dark Mode
+         tetap berfungsi identik. Tidak ada logic yang diubah/ditulis ulang.
+         ===================================================================== -->
+
+    <!-- Module: core.js (Fungsi Dasar & Layout) -->
+    <script id="module-core">
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const mainWrapper = document.getElementById('mainWrapper');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            if(sidebarToggle && sidebar && mainWrapper) {
+                sidebarToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                    mainWrapper.classList.toggle('expanded');
+                });
+            }
+
+            const clockElement = document.querySelector('#liveClock span');
+            const hourProgress = document.getElementById('hourProgress');
+            const radius = 9;
+            const circumference = 2 * Math.PI * radius;
+
+            if (hourProgress) {
+                hourProgress.style.strokeDasharray = circumference;
+                hourProgress.style.strokeDashoffset = circumference;
+            }
+
+            const updateClock = () => {
+                const now = new Date();
+                if(clockElement) {
+                    clockElement.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+                }
+
+                if (hourProgress) {
+                    const elapsedSeconds = ((now.getHours() % 12) * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+                    const progressPercentage = elapsedSeconds / (12 * 60 * 60);
+                    hourProgress.style.strokeDashoffset = circumference - (progressPercentage * circumference);
+                }
+            };
+            setInterval(updateClock, 1000);
+            updateClock();
+        });
+    </script>
+
+    <!-- Module: theme.js (Logika Dark Mode - identik dengan Dashboard) -->
+    <script src="../../assets/js/theme.js"></script>
+
+    <!-- Module: profile.js (Dropdown Akun) -->
+    <script id="module-profile">
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileToggle = document.getElementById('profileToggle');
+            const profileDropdown = document.getElementById('profileDropdown');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            if(profileToggle && profileDropdown) {
+                profileToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    profileDropdown.classList.toggle('show');
+                });
+            }
+
+            if(logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log("Simulasi Logout... Bersiap koneksi Firebase auth.signOut()");
+                    window.location.href = "../../login/";
+                });
+            }
+        });
+    </script>
+
+    <!-- Module: global-events.js (Klik diluar area dropdown dll) -->
+    <script id="module-global-events">
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileDropdown = document.getElementById('profileDropdown');
+
+            document.addEventListener('click', (e) => {
+                if (profileDropdown && profileDropdown.classList.contains('show')) {
+                    const profileToggle = document.getElementById('profileToggle');
+                    if (!profileDropdown.contains(e.target) && profileToggle && !profileToggle.contains(e.target)) {
+                        profileDropdown.classList.remove('show');
+                    }
+                }
+            });
+        });
+    </script>
+
+    <!-- Script khusus halaman Pengaturan (terpisah, tidak menimpa logic Dashboard) -->
+    <script src="./pengaturan.js"></script>
+
+</body>
+</html>
