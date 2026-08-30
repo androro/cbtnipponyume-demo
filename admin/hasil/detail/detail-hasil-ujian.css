@@ -1,0 +1,244 @@
+/* ==========================================================================
+   DETAIL HASIL UJIAN PESERTA (ADMIN) — MODE REVIEW / READ-ONLY
+   File ini HANYA berisi style tambahan di atas ujian.css yang sudah ada.
+   Tidak ada satupun rule di ujian.css yang di-override/diubah maknanya;
+   semua class dasar (panel-card, exam-grid, choice-option, dst) tetap
+   dipakai apa adanya agar tampilan konsisten dengan halaman Ujian Siswa.
+   ========================================================================== */
+
+/* ── Topbar review: badge status kelulusan ── */
+.review-topbar .exam-topbar-right { gap: 14px; }
+
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    background: var(--hover-bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+.status-badge.is-lulus { background: var(--bg-success); color: var(--success); border-color: transparent; }
+.status-badge.is-gagal { background: var(--bg-danger); color: var(--danger); border-color: transparent; }
+
+/* ── Ringkasan Hasil Ujian ── */
+.result-summary-panel { display: flex; flex-direction: column; gap: 16px; }
+.result-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+.result-summary-header svg { color: var(--primary); }
+
+.result-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+@media (max-width: 1100px) { .result-summary-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 640px) { .result-summary-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.result-stat-item {
+    background: var(--hover-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+}
+.result-stat-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+.result-stat-value { font-size: 1.05rem; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+
+.result-stat-item.is-highlight { background: var(--primary-light); border-color: var(--primary); }
+.result-stat-item.is-highlight .result-stat-value { color: var(--primary); }
+.result-stat-item.stat-success { background: var(--bg-success); border-color: transparent; }
+.result-stat-item.stat-success .result-stat-value { color: var(--success); }
+.result-stat-item.stat-danger { background: var(--bg-danger); border-color: transparent; }
+.result-stat-item.stat-danger .result-stat-value { color: var(--danger); }
+.result-stat-item.stat-muted .result-stat-value { color: var(--text-muted); }
+
+/* ── Banner info mode review ── */
+.review-mode-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+.review-mode-note svg { flex-shrink: 0; }
+
+/* ── Navigasi Soal: state Benar / Salah / Tidak Dijawab ── */
+.qnav-dot.dot-correct { background: var(--success); }
+.qnav-dot.dot-wrong { background: var(--danger); }
+.qnav-dot.dot-doubt-marker { background: var(--surface); border: 2px solid var(--warning); }
+
+.qnav-item.is-correct { background: var(--bg-success); border-color: var(--success); color: var(--success); }
+.qnav-item.is-correct:hover { background: #d1f2dc; box-shadow: 0 2px 6px rgba(52,199,89,0.18); }
+
+.qnav-item.is-wrong { background: var(--bg-danger); border-color: var(--danger); color: var(--danger); }
+.qnav-item.is-wrong:hover { background: #fbdada; box-shadow: 0 2px 6px rgba(234,67,53,0.18); }
+
+/* Penanda kecil pojok kanan-atas: soal ini ditandai ragu-ragu oleh peserta saat ujian */
+.qnav-item.was-doubt::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--warning);
+}
+
+/* Soal aktif tetap pakai .is-active bawaan ujian.css (ring biru), berlaku bersamaan dengan is-correct/is-wrong */
+.qnav-item.is-active.is-correct,
+.qnav-item.is-active.is-wrong { color: #fff; }
+.qnav-item.is-active.is-correct { background: var(--success); border-color: var(--success); box-shadow: 0 0 0 2.5px var(--bg-success), 0 2px 8px rgba(52,199,89,0.25); }
+.qnav-item.is-active.is-wrong { background: var(--danger); border-color: var(--danger); box-shadow: 0 0 0 2.5px var(--bg-danger), 0 2px 8px rgba(234,67,53,0.25); }
+
+/* ── Badge ragu-ragu di atas soal (informasi, non-interaktif) ── */
+.doubt-flag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--bg-warning);
+    color: var(--warning);
+}
+.doubt-flag-badge .icon-sm { width: 13px; height: 13px; }
+
+/* ── Video Soal (tambahan tipe media, mengikuti pola audio-block) ── */
+.video-block { margin-bottom: 28px; }
+.video-block video {
+    width: 100%;
+    max-height: 420px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: #000;
+    display: block;
+}
+
+/* ── Pilihan Jawaban: mode review, tidak bisa diklik/diubah ── */
+.choice-option.is-review {
+    cursor: default;
+    pointer-events: none;
+}
+/* Kembalikan pointer events khusus untuk area gambar (agar tetap bisa dibuka/di-zoom via klik kanan/lihat) */
+.choice-option.is-review img { pointer-events: auto; }
+
+.choice-option.is-review:hover { transform: none; box-shadow: none; border-color: var(--border); background: var(--surface); }
+
+.choice-option.is-correct-answer {
+    border-color: var(--success);
+    background: var(--bg-success);
+    box-shadow: 0 0 0 1.5px var(--success);
+}
+.choice-option.is-correct-answer:hover { border-color: var(--success); background: var(--bg-success); }
+.choice-option.is-correct-answer .choice-letter { background: var(--success); border-color: var(--success); color: #fff; }
+.choice-option.is-correct-answer .choice-check { border-color: var(--success); background: var(--success); }
+.choice-option.is-correct-answer .choice-check svg { opacity: 1; }
+
+.choice-option.is-wrong-selected {
+    border-color: var(--danger);
+    background: var(--bg-danger);
+    box-shadow: 0 0 0 1.5px var(--danger);
+}
+.choice-option.is-wrong-selected:hover { border-color: var(--danger); background: var(--bg-danger); }
+.choice-option.is-wrong-selected .choice-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+.choice-option.is-wrong-selected .choice-check { border-color: var(--danger); background: var(--danger); }
+.choice-option.is-wrong-selected .choice-check svg { opacity: 1; content: ''; }
+
+/* Ikon silang untuk pilihan salah yang dipilih peserta (ganti checklist jadi silang) */
+.choice-option.is-wrong-selected .choice-check .icon-check { display: none; }
+.choice-option.is-wrong-selected .choice-check .icon-cross { display: block; opacity: 1; }
+.choice-check .icon-cross { display: none; width: 12px; height: 12px; color: #fff; }
+
+.choice-result-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    width: fit-content;
+}
+.choice-result-tag.tag-correct { background: var(--success); color: #fff; }
+.choice-result-tag.tag-wrong { background: var(--danger); color: #fff; }
+
+.unanswered-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-warning);
+    color: var(--warning);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.unanswered-banner svg { flex-shrink: 0; }
+
+/* ── Jawaban Essay: read-only ── */
+.essay-review-box {
+    width: 100%;
+    min-height: 140px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--hover-bg);
+    color: var(--text-main);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.essay-review-box.is-empty { color: var(--text-muted); font-style: italic; }
+
+.essay-score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+.essay-score-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+.essay-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* ── Cegah tombol/kontrol yang tidak relevan di mode review ── */
+#examWrapper.review-mode { user-select: text; } /* teks tetap boleh diseleksi untuk keperluan admin */

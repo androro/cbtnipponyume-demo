@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman | Nipponyume CBT</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="pengumuman.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body>
+
+    <!-- Peringatan Akses Mobile -->
+    <div class="desktop-restriction">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <h2>Akses Dibatasi</h2>
+        <p>Dashboard Admin CBT saat ini hanya dapat diakses melalui perangkat Desktop atau Laptop (Resolusi layar minimal 1024px) untuk menjaga pengalaman kerja yang optimal.</p>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header" id="sidebarToggle" title="Sembunyikan/Tampilkan Menu">
+            <div class="logo-icon-wrapper">
+                <svg class="logo-original" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    <path d="m9 14 2 2 4-4"></path>
+                </svg>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <polyline points="14 17 9 12 14 7"></polyline>
+                </svg>
+            </div>
+            <div class="logo-text-wrapper">
+                <div class="logo-title">Nipponyume CBT</div>
+                <div class="logo-subtitle">Administrator</div>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../dashboard/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="../ujian/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Daftar Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../peserta/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Peserta</span>
+                </a>
+            </li>
+            <li>
+                <a href="../hasil/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Hasil Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../sensei/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Sensei</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="../pengaturan/" class="menu-item">
+                <div class="menu-icon">
+                    <svg class="icon icon-md" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </div>
+                <span class="menu-text">Pengaturan</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper expanded" id="mainWrapper">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title">Pengumuman</div>
+            </div>
+            <div class="topbar-right">
+                <div class="digital-clock" id="liveClock">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity:0.2"></circle>
+                        <circle id="hourProgress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 12 12)" style="transition:stroke-dashoffset 1s linear"></circle>
+                    </svg>
+                    <span>00:00:00</span>
+                </div>
+                <div class="action-buttons">
+                    <div class="dropdown-container" id="profileContainer">
+                        <div class="avatar" id="profileToggle" title="Akun">Ad</div>
+                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name">Administrator</div>
+                                <div class="profile-dropdown-role">Administrator</div>
+                            </div>
+                            <a href="../profil/index.html" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Profil Saya
+                            </a>
+                            <a href="../pengaturan/index.html" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                Pengaturan Tema
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item text-danger" id="logoutBtn">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Keluar Sistem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Header Halaman -->
+            <section class="page-header-section">
+                <div class="page-header-text">
+                    <h1>Pengumuman</h1>
+                    <p>Kelola pengumuman yang akan ditampilkan kepada seluruh peserta CBT.</p>
+                </div>
+                <button class="btn-primary" id="btnBuatPengumuman">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Buat Pengumuman
+                </button>
+            </section>
+
+            <!-- Panel Tabel Pengumuman -->
+            <section class="panel-card">
+
+                <!-- Toolbar -->
+                <div class="table-toolbar">
+                    <div class="table-search-container">
+                        <svg class="icon search-icon" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="pgmSearchInput" class="table-search-input" placeholder="Cari judul pengumuman...">
+                    </div>
+                    <div class="table-filters">
+                        <div class="filter-select-wrap">
+                            <select id="pgmFilterStatus" class="filter-select">
+                                <option value="all">Semua Status</option>
+                                <option value="dipublikasikan">Dipublikasikan</option>
+                                <option value="draft">Draft</option>
+                                <option value="dijadwalkan">Dijadwalkan</option>
+                                <option value="arsip">Arsip</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="filter-select-wrap">
+                            <select id="pgmSortBy" class="filter-select">
+                                <option value="terbaru">Urutkan: Terbaru</option>
+                                <option value="terlama">Urutkan: Terlama</option>
+                                <option value="az">Urutkan: Judul A-Z</option>
+                                <option value="za">Urutkan: Judul Z-A</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skeleton Loading -->
+                <div class="table-responsive" id="pgmSkeletonWrapper">
+                    <table class="data-table">
+                        <thead><tr>
+                            <th>Judul Pengumuman</th><th>Target</th><th>Status</th>
+                            <th>Tanggal Publikasi</th><th>Pembuat</th><th>Aksi</th>
+                        </tr></thead>
+                        <tbody id="pgmSkeletonBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Tabel Data -->
+                <div class="table-responsive" id="pgmTableWrapper" style="display:none">
+                    <table class="data-table">
+                        <thead><tr>
+                            <th>Judul Pengumuman</th><th>Target</th><th>Status</th>
+                            <th>Tanggal Publikasi</th><th>Pembuat</th><th>Aksi</th>
+                        </tr></thead>
+                        <tbody id="pgmTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div class="table-empty-state" id="pgmEmptyState" style="display:none">
+                    <div class="table-empty-icon">
+                        <svg class="icon icon-xl" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div class="table-empty-title" id="pgmEmptyTitle">Belum ada pengumuman.</div>
+                    <div class="table-empty-desc" id="pgmEmptyDesc">Buat pengumuman pertama untuk peserta CBT.</div>
+                    <button class="btn-empty-action" id="pgmEmptyAction">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span id="pgmEmptyActionLabel">Buat Pengumuman</span>
+                    </button>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-bar" id="pgmPaginationBar">
+                    <div class="pagination-info" id="pgmPaginationInfo"></div>
+                    <div class="pagination-controls" id="pgmPaginationControls"></div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: Editor Pengumuman (Tambah / Edit) -->
+    <div class="modal-overlay" id="pgmModalOverlay">
+        <div class="modal-box modal-box--editor">
+            <div class="modal-header">
+                <h2 id="pgmModalTitle">Buat Pengumuman</h2>
+                <button class="modal-close" id="pgmModalClose">
+                    <svg class="icon icon-md" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Kolom Kiri: Form -->
+                <div class="modal-form-col">
+                    <div class="form-group">
+                        <label for="pgmInputJudul">Judul Pengumuman</label>
+                        <input type="text" id="pgmInputJudul" class="form-control" placeholder="Contoh: Jadwal Ujian JLPT N4 Diperbarui">
+                    </div>
+                    <div class="form-group">
+                        <label for="pgmInputIsi">Isi Pengumuman</label>
+                        <textarea id="pgmInputIsi" class="form-control" placeholder="Tulis isi pengumuman di sini..."></textarea>
+                        <div class="form-hint">Cukup teks biasa untuk saat ini. Editor kaya (rich text) dapat ditambahkan pada tahap integrasi berikutnya.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pgmInputTarget">Target Pengumuman</label>
+                        <select id="pgmInputTarget" class="form-control">
+                            <option value="semua">Semua Peserta</option>
+                            <option value="kelas">Berdasarkan Kelas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <div class="radio-group" id="pgmStatusGroup">
+                            <label class="radio-option" data-value="draft">
+                                <input type="radio" name="pgmStatus" value="draft">
+                                <span>Draft — simpan tanpa ditampilkan ke siswa</span>
+                            </label>
+                            <label class="radio-option" data-value="dipublikasikan">
+                                <input type="radio" name="pgmStatus" value="dipublikasikan">
+                                <span>Publish Sekarang — langsung tampil ke siswa</span>
+                            </label>
+                            <label class="radio-option" data-value="dijadwalkan">
+                                <input type="radio" name="pgmStatus" value="dijadwalkan">
+                                <span>Jadwalkan — tampil otomatis pada tanggal tertentu</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group schedule-field" id="pgmScheduleField">
+                        <label for="pgmInputTanggal">Tanggal Publikasi</label>
+                        <input type="datetime-local" id="pgmInputTanggal" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Preview -->
+                <div class="modal-preview-col">
+                    <div class="preview-panel">
+                        <div class="preview-panel-label">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            Preview Tampilan Siswa
+                        </div>
+                        <div class="preview-card">
+                            <div class="preview-card-badge">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                Pengumuman
+                            </div>
+                            <div class="preview-card-title" id="pgmPreviewTitle">Judul pengumuman akan tampil di sini</div>
+                            <div class="preview-card-body" id="pgmPreviewBody">Isi pengumuman akan tampil di sini saat Anda mengetik pada form di sebelah kiri.</div>
+                            <div class="preview-card-footer">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                <span id="pgmPreviewMeta">Ditampilkan sebelum peserta memulai ujian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="pgmBtnCancel">Batal</button>
+                <button class="btn-secondary" id="pgmBtnSaveDraft">Simpan Draft</button>
+                <button class="btn-primary" id="pgmBtnPublish">Publish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Konfirmasi Unpublish -->
+    <div class="modal-overlay" id="pgmUnpublishOverlay">
+        <div class="modal-box">
+            <div class="modal-icon-wrap icon-warning">
+                <svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 2.1l4 4-4 4"></path><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8"></path>
+                    <path d="M7 21.9l-4-4 4-4"></path><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"></path>
+                </svg>
+            </div>
+            <h2 class="modal-title">Tarik Publikasi Pengumuman?</h2>
+            <p class="modal-desc">Pengumuman berikut akan ditarik dari publik. Peserta tidak dapat melihat pengumuman ini sampai dipublikasikan kembali:</p>
+            <div class="modal-subject" id="pgmUnpublishName"></div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="pgmUnpublishCancel">Batal</button>
+                <button class="modal-btn modal-btn-confirm btn-warning" id="pgmUnpublishConfirm">Ya, Tarik Publikasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Konfirmasi Hapus -->
+    <div class="modal-overlay" id="pgmDeleteOverlay">
+        <div class="modal-box">
+            <div class="modal-icon-wrap icon-danger">
+                <svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+            </div>
+            <h2 class="modal-title">Hapus Pengumuman?</h2>
+            <p class="modal-desc">Tindakan ini <strong>permanen dan tidak dapat dibatalkan</strong>. Pengumuman berikut akan dihapus selamanya:</p>
+            <div class="modal-subject" id="pgmDeleteName"></div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="pgmDeleteCancel">Batal</button>
+                <button class="modal-btn modal-btn-confirm btn-danger" id="pgmDeleteConfirm">Ya, Hapus Permanen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Konfirmasi Publikasikan -->
+    <div class="modal-overlay" id="pgmPublishConfirmOverlay">
+        <div class="modal-box">
+            <div class="modal-icon-wrap icon-success">
+                <svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path>
+                </svg>
+            </div>
+            <h2 class="modal-title">Publikasikan Pengumuman?</h2>
+            <p class="modal-desc">Pengumuman berikut akan dipublikasikan dan dapat dilihat oleh peserta:</p>
+            <div class="modal-subject" id="pgmPublishConfirmName"></div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="pgmPublishConfirmCancel">Batal</button>
+                <button class="modal-btn modal-btn-confirm btn-success" id="pgmPublishConfirmOk">Ya, Publikasikan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Konfirmasi Arsipkan -->
+    <div class="modal-overlay" id="pgmArsipkanOverlay">
+        <div class="modal-box">
+            <div class="modal-icon-wrap icon-info">
+                <svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                    <rect x="1" y="3" width="22" height="5"></rect>
+                    <line x1="10" y1="12" x2="14" y2="12"></line>
+                </svg>
+            </div>
+            <h2 class="modal-title">Arsipkan Pengumuman?</h2>
+            <p class="modal-desc">Pengumuman berikut akan diarsipkan dan tidak akan muncul di daftar aktif:</p>
+            <div class="modal-subject" id="pgmArsipkanName"></div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="pgmArsipkanCancel">Batal</button>
+                <button class="modal-btn modal-btn-confirm btn-info" id="pgmArsipkanConfirm">Ya, Arsipkan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="pengumuman.js"></script>
+</body>
+</html>

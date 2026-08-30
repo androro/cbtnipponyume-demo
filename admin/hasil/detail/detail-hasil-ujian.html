@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Hasil Ujian | Admin Nipponyume CBT</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   RESET & BASE — identik dengan ujian.css
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* CSS Variables (standalone — menggantikan theme.css & ujian.css vars) */
+:root {
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    --primary: #1A73E8;
+    --primary-hover: #1557b0;
+    --primary-light: rgba(26,115,232,0.08);
+    --success: #34a853;
+    --bg-success: rgba(52,168,83,0.10);
+    --warning: #ff9500;
+    --bg-warning: rgba(255,149,0,0.10);
+    --danger: #d93025;
+    --bg-danger: rgba(217,48,37,0.10);
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --bg-body: #f3f4f6;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --hover-bg: #f9fafb;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.14);
+    --transition: 0.18s ease;
+    --transition-bounce: 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    --header-height: 60px;
+}
+[data-theme="dark"] {
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --bg-body: #111111;
+    --surface: #1a1a1a;
+    --border: #2d2d2d;
+    --hover-bg: #222222;
+    --primary-light: rgba(26,115,232,0.14);
+    --bg-success: rgba(52,168,83,0.12);
+    --bg-warning: rgba(255,149,0,0.12);
+    --bg-danger: rgba(217,48,37,0.12);
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.35);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color var(--transition), color var(--transition);
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { border: none; background: none; font-family: inherit; cursor: pointer; outline: none; }
+
+/* ── Icon helper ── */
+.icon { stroke-width: 2px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.icon-sm { width: 18px; height: 18px; }
+.icon-md { width: 20px; height: 20px; }
+.icon-lg { width: 24px; height: 24px; }
+
+/* ============================================================
+   COMPONENTS — diambil dari ujian.css, tidak dimodifikasi
+   ============================================================ */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; transition: all var(--transition); cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background-color: var(--primary); color: #fff; }
+.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn-outline { background-color: transparent; border-color: var(--border); color: var(--text-main); }
+.btn-outline:hover { background-color: var(--hover-bg); border-color: var(--text-muted); }
+.btn-ghost { background-color: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background-color: var(--hover-bg); color: var(--text-main); }
+.btn-danger { background-color: var(--danger); color: #fff; }
+
+.panel-card { background-color: var(--surface); border-radius: var(--radius-lg); padding: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; }
+.badge-success { background-color: var(--bg-success); color: var(--success); }
+.badge-danger  { background-color: var(--bg-danger);  color: var(--danger); }
+.badge-warning { background-color: var(--bg-warning); color: var(--warning); }
+.badge-neutral { background-color: var(--hover-bg);   color: var(--text-muted); }
+.text-success  { color: var(--success); }
+.text-danger   { color: var(--danger);  }
+.text-warning  { color: var(--warning); }
+
+/* ============================================================
+   TOPBAR ADMIN — mirip exam-topbar, mode baca (read-only)
+   ============================================================ */
+.detail-topbar {
+    height: var(--header-height);
+    background-color: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(200%) blur(20px);
+    -webkit-backdrop-filter: saturate(200%) blur(20px);
+    border-bottom: 1px solid rgba(229,231,235,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    gap: 16px;
+}
+[data-theme="dark"] .detail-topbar {
+    background-color: rgba(17,17,17,0.92);
+    border-bottom-color: rgba(34,34,34,0.6);
+}
+.topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.topbar-back { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; padding: 6px 10px; border-radius: var(--radius-sm); transition: all var(--transition); }
+.topbar-back:hover { background: var(--hover-bg); color: var(--text-main); }
+.topbar-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+.topbar-title-wrap { min-width: 0; }
+.topbar-title { font-size: 0.95rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 380px; }
+.topbar-subtitle { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 1px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+/* ── Mode badge: Admin Read-Only ── */
+.admin-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg-warning); color: var(--warning);
+    border: 1px solid rgba(255,149,0,0.25);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    flex-shrink: 0;
+}
+.admin-badge svg { width: 12px; height: 12px; }
+
+/* ============================================================
+   LAYOUT UTAMA — 2 kolom (identik pola dengan exam-grid)
+   ============================================================ */
+.detail-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+.detail-content { padding: 22px 28px 60px; max-width: 1400px; margin: 0 auto; width: 100%; }
+.detail-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+@media (max-width: 960px) { .detail-grid { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   PANEL KIRI
+   ============================================================ */
+.left-panel {
+    position: sticky;
+    top: calc(var(--header-height) + 22px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: calc(100vh - var(--header-height) - 44px);
+    overflow-y: auto;
+    /* Sembunyikan scrollbar tapi tetap bisa scroll */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+.left-panel::-webkit-scrollbar { width: 4px; }
+.left-panel::-webkit-scrollbar-track { background: transparent; }
+.left-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Info peserta ── */
+.peserta-card {}
+.peserta-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--primary-light); color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1rem; flex-shrink: 0;
+    border: 2px solid var(--primary);
+}
+.peserta-info-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.peserta-name { font-size: 0.97rem; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+.peserta-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.info-cell { background: var(--hover-bg); border-radius: var(--radius-sm); padding: 10px 12px; }
+.info-cell-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+.info-cell-val { font-size: 0.88rem; font-weight: 700; color: var(--text-main); }
+
+/* ── Ringkasan nilai ── */
+.summary-card {}
+.summary-header { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 14px; }
+
+.nilai-display {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--hover-bg); border-radius: var(--radius-md);
+    padding: 16px 18px; margin-bottom: 12px;
+    border: 1px solid var(--border);
+}
+.nilai-angka { font-size: 2.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.nilai-angka.lulus  { color: var(--success); }
+.nilai-angka.gagal  { color: var(--danger); }
+.nilai-right { text-align: right; }
+.nilai-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.nilai-passing { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+
+.stat-rows { display: flex; flex-direction: column; gap: 7px; }
+.stat-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.83rem; padding: 7px 10px; border-radius: var(--radius-sm); }
+.stat-row.correct  { background: var(--bg-success); color: var(--success); }
+.stat-row.wrong    { background: var(--bg-danger);  color: var(--danger); }
+.stat-row.unanswered { background: var(--hover-bg);  color: var(--text-muted); }
+.stat-row-label { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.stat-row-label svg { width: 14px; height: 14px; }
+.stat-row-val { font-weight: 800; font-size: 0.92rem; }
+
+/* ── Navigasi soal ── */
+.qnav-panel {}
+.qnav-header { font-weight: 700; color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.qnav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+
+/* qnav-item: diambil persis dari ujian.css, ditambah state hasil */
+.qnav-item {
+    aspect-ratio: 1/1;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    position: relative;
+    user-select: none;
+}
+.qnav-item:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(26,115,232,0.12); }
+.qnav-item:active { transform: scale(0.9); }
+
+/* State Benar */
+.qnav-item.is-correct { background: var(--bg-success); border-color: var(--success); color: var(--success); }
+.qnav-item.is-correct:hover { background: #d1f2dc; border-color: var(--success); box-shadow: 0 2px 6px rgba(52,199,89,0.18); color: var(--success); }
+
+/* State Salah */
+.qnav-item.is-wrong { background: var(--bg-danger); border-color: var(--danger); color: var(--danger); }
+.qnav-item.is-wrong:hover { background: #fce0de; border-color: var(--danger); box-shadow: 0 2px 6px rgba(217,48,37,0.18); color: var(--danger); }
+
+/* State Tidak dijawab */
+.qnav-item.is-unanswered { background: var(--hover-bg); border-color: var(--border); color: var(--text-muted); }
+
+/* State Aktif */
+.qnav-item.is-active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 0 0 2.5px var(--primary-light), 0 2px 8px rgba(26,115,232,0.25);
+    animation: qnavActivePop 0.3s ease forwards;
+    transform: none;
+}
+@keyframes qnavActivePop { 0%{transform:scale(1)} 40%{transform:scale(0.88)} 70%{transform:scale(1.06)} 100%{transform:scale(1)} }
+
+.qnav-legend { display: flex; flex-direction: column; gap: 5px; font-size: 0.73rem; color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 10px; }
+.qnav-legend-item { display: flex; align-items: center; gap: 7px; line-height: 1.3; }
+.qnav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.qnav-dot.dot-correct    { background: var(--success); }
+.qnav-dot.dot-wrong      { background: var(--danger);  }
+.qnav-dot.dot-unanswered { background: var(--border); border: 1.5px solid var(--border); }
+.qnav-dot.dot-active     { background: var(--primary); }
+
+/* Section label dalam qnav (opsional) */
+.qnav-section-label {
+    grid-column: 1 / -1;
+    font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--text-muted);
+    padding: 4px 2px 2px;
+    border-top: 1px solid var(--border);
+    margin-top: 2px;
+}
+.qnav-section-label:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+
+/* ============================================================
+   PANEL KANAN — Area Soal (READ-ONLY)
+   ============================================================ */
+.question-panel {
+    padding: 36px 40px;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+}
+@media (max-width: 640px) { .question-panel { padding: 24px 20px; } }
+
+/* Meta row: nomor soal + badge mode */
+.question-meta-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.question-number-tag { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; }
+.question-flags { display: flex; align-items: center; gap: 8px; }
+
+/* Teks soal — identik ujian.css */
+.question-text { font-size: 1.2rem; line-height: 1.8; color: var(--text-main); margin-bottom: 28px; }
+.question-text ruby { ruby-align: center; }
+.question-text rt { font-size: 0.55em; color: var(--text-muted); }
+.question-image { max-width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 28px; display: block; }
+
+/* Audio block — identik ujian.css */
+.audio-block { margin-bottom: 28px; padding: 16px; background: var(--hover-bg); border-radius: var(--radius-md); border: 1px solid var(--border); }
+.audio-block-label { font-weight: 600; color: var(--text-main); font-size: 0.9rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.audio-plays-left { font-weight: 500; color: var(--text-muted); font-size: 0.75rem; }
+
+/* Video block — identik ujian.css */
+.video-block { margin-bottom: 28px; padding: 16px; background: var(--hover-bg); border-radius: var(--radius-md); border: 1px solid var(--border); }
+.video-block-label { font-weight: 600; color: var(--text-main); font-size: 0.9rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.video-block-meta { font-weight: 500; color: var(--text-muted); font-size: 0.75rem; }
+
+/* CVP — Custom Video Player (identik ujian.css) */
+.cvp { display:flex; flex-direction:column; gap:0; background-color:var(--hover-bg); border:1px solid var(--border); border-radius:10px; overflow:hidden; width:100%; }
+.cvp-screen-wrap { position:relative; width:100%; background:#000; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:10px 10px 0 0; }
+.cvp-canvas { display:block; width:100%; height:100%; object-fit:contain; }
+.cvp-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:transparent; transition:background var(--transition); }
+.cvp-overlay.show-overlay { background:rgba(0,0,0,0.35); }
+.cvp-big-play { display:flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,0.15); backdrop-filter:blur(4px); border:2px solid rgba(255,255,255,0.6); color:#fff; transition:transform var(--transition), opacity var(--transition), background var(--transition); opacity:0; pointer-events:none; }
+.cvp-big-play svg { width:26px; height:26px; fill:#fff; stroke:none; margin-left:3px; }
+.cvp-overlay.show-overlay .cvp-big-play { opacity:1; pointer-events:auto; }
+.cvp-big-play:hover { transform:scale(1.12); background:rgba(255,255,255,0.25); }
+.cvp-controls { display:flex; align-items:center; gap:12px; padding:6px 14px 6px 6px; border-top:1px solid var(--border); }
+.cvp-play-btn { flex-shrink:0; }
+
+/* CAP — Custom Audio Player (identik ujian.css) */
+.cap { display:flex; align-items:center; gap:12px; background-color:var(--hover-bg); border:1px solid var(--border); border-radius:40px; padding:6px 16px 6px 6px; width:100%; transition:all var(--transition); }
+.cap-btn { flex-shrink:0; width:34px; height:34px; border-radius:50%; background-color:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; transition:all var(--transition); }
+.cap-btn:hover { background-color:var(--primary-hover); transform:scale(1.05); }
+.cap-btn svg { width:15px; height:15px; }
+.cap-btn .cap-icon-play { margin-left:2px; }
+.cap-btn.is-playing .cap-icon-play { display:none; }
+.cap-btn:not(.is-playing) .cap-icon-pause { display:none; }
+.cap-time { font-size:0.78rem; font-weight:600; color:var(--text-muted); font-variant-numeric:tabular-nums; flex-shrink:0; min-width:34px; }
+.cap-time.cap-current { color:var(--text-main); text-align:right; }
+.cap-seek-wrap { flex:1; display:flex; align-items:center; min-width:0; }
+.cap-seek { -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:2px; background:linear-gradient(to right,var(--primary) 0%,var(--border) 0%); outline:none; cursor:pointer; margin:0; }
+.cap-seek::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:13px; height:13px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 3px var(--surface); cursor:pointer; }
+.cap-seek::-moz-range-thumb { width:13px; height:13px; border:none; border-radius:50%; background:var(--primary); box-shadow:0 0 0 3px var(--surface); cursor:pointer; }
+.cap-vol-wrap { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.cap-vol-btn { color:var(--text-muted); display:flex; align-items:center; justify-content:center; width:24px; height:24px; transition:color var(--transition); }
+.cap-vol-btn:hover { color:var(--text-main); }
+.cap-vol-btn svg { width:16px; height:16px; }
+.cap-vol-btn .cap-icon-mute { display:none; }
+.cap-vol-btn.is-muted .cap-icon-vol { display:none; }
+.cap-vol-btn.is-muted .cap-icon-mute { display:flex; }
+.cap-volume { -webkit-appearance:none; appearance:none; width:60px; height:4px; border-radius:2px; background:var(--border); outline:none; cursor:pointer; }
+.cap-volume::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:11px; height:11px; border-radius:50%; background:var(--text-muted); cursor:pointer; }
+.cap-volume::-moz-range-thumb { width:11px; height:11px; border:none; border-radius:50%; background:var(--text-muted); cursor:pointer; }
+@media(max-width:640px){ .cap-vol-wrap { display:none; } }
+
+/* ============================================================
+   PILIHAN JAWABAN — READ-ONLY (reuse dari ujian.css + state hasil)
+   ============================================================ */
+.choices-list { display:flex; flex-direction:column; gap:10px; }
+
+/* Base choice — identik ujian.css tapi non-interactive */
+.choice-option {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    min-height: 56px;
+    pointer-events: none;    /* read-only */
+    user-select: text;       /* admin boleh copy teks */
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+/* Jawaban peserta (yang dipilih peserta) */
+.choice-option.is-peserta {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 1.5px var(--primary), 0 3px 12px rgba(26,115,232,0.10);
+}
+
+/* Jawaban benar */
+.choice-option.is-correct {
+    border-color: var(--success);
+    background: var(--bg-success);
+    box-shadow: 0 0 0 1.5px var(--success), 0 3px 12px rgba(52,168,83,0.10);
+}
+
+/* Jawaban peserta sekaligus benar */
+.choice-option.is-peserta.is-correct {
+    border-color: var(--success);
+    background: var(--bg-success);
+    box-shadow: 0 0 0 2px var(--success), 0 3px 12px rgba(52,168,83,0.16);
+}
+
+/* Jawaban peserta tapi salah */
+.choice-option.is-peserta.is-wrong {
+    border-color: var(--danger);
+    background: var(--bg-danger);
+    box-shadow: 0 0 0 2px var(--danger), 0 3px 12px rgba(217,48,37,0.12);
+}
+
+/* Letter badge */
+.choice-letter {
+    font-weight: 800; font-size: 0.82rem; color: var(--text-muted);
+    width: 28px; height: 28px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px; background: var(--hover-bg); border: 1.5px solid var(--border);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.choice-option.is-peserta .choice-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+.choice-option.is-correct .choice-letter { background: var(--success); border-color: var(--success); color: #fff; }
+.choice-option.is-peserta.is-wrong .choice-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+.choice-content { flex: 1; display:flex; flex-direction:column; gap:8px; }
+.choice-text { color: var(--text-main); line-height: 1.6; font-size: 0.98rem; }
+.choice-img { max-width:100%; height:auto; border-radius:var(--radius-sm); border:1px solid var(--border); display:block; }
+
+/* Status icon di ujung kanan pilihan */
+.choice-status-icon {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--border);
+    transition: all 0.15s ease;
+}
+.choice-option.is-correct .choice-status-icon { border-color: var(--success); background: var(--success); }
+.choice-option.is-peserta.is-wrong .choice-status-icon { border-color: var(--danger); background: var(--danger); }
+.choice-status-icon svg { width: 12px; height: 12px; color: #fff; opacity: 0; }
+.choice-option.is-correct .choice-status-icon svg,
+.choice-option.is-peserta.is-wrong .choice-status-icon svg { opacity: 1; }
+
+/* Tag label di samping pilihan (untuk "Jawaban Peserta" / "Kunci Jawaban") */
+.choice-tags { display: flex; flex-direction: column; gap: 5px; margin-left: 2px; flex-shrink: 0; }
+.choice-tag {
+    font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 2px 7px; border-radius: 10px; white-space: nowrap;
+}
+.choice-tag.tag-peserta { background: var(--primary-light); color: var(--primary); border: 1px solid rgba(26,115,232,0.2); }
+.choice-tag.tag-correct { background: var(--bg-success); color: var(--success); border: 1px solid rgba(52,168,83,0.2); }
+.choice-tag.tag-wrong   { background: var(--bg-danger); color: var(--danger); border: 1px solid rgba(217,48,37,0.2); }
+
+/* Essay area — read only */
+.essay-answer-area {
+    width: 100%; padding: 14px 16px;
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--hover-bg); color: var(--text-main);
+    font-family: var(--font-main); font-size: 0.95rem;
+    line-height: 1.7; min-height: 140px;
+    resize: none; pointer-events: none;
+}
+.essay-meta { display:flex; justify-content:space-between; margin-top:8px; font-size:0.78rem; color:var(--text-muted); }
+.essay-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; display: flex; align-items: center; gap: 6px; background: var(--hover-bg); border-radius: var(--radius-sm); padding: 10px 12px; }
+.essay-note svg { flex-shrink: 0; color: var(--warning); }
+
+/* Status soal di question-meta-row */
+.soal-status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.soal-status-badge.benar  { background: var(--bg-success); color: var(--success); }
+.soal-status-badge.salah  { background: var(--bg-danger);  color: var(--danger); }
+.soal-status-badge.kosong { background: var(--hover-bg);   color: var(--text-muted); }
+.soal-status-badge svg { width: 13px; height: 13px; }
+
+/* ============================================================
+   BOTTOM NAV — navigasi antar soal (read-only version)
+   ============================================================ */
+.detail-bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 12px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    z-index: 80; box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+.bottom-nav-center { display: flex; align-items: center; gap: 10px; }
+.bottom-nav-progress { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+@media (max-width: 640px) { .detail-bottom-nav { padding: 10px 14px; } }
+
+/* ── Animasi soal berganti ── */
+@keyframes questionSlideLeft  { from{opacity:0;transform:translateX(18px)} to{opacity:1;transform:translateX(0)} }
+@keyframes questionSlideRight { from{opacity:0;transform:translateX(-18px)} to{opacity:1;transform:translateX(0)} }
+.question-panel.anim-slide-left  { animation: questionSlideLeft  0.22s cubic-bezier(.22,.68,0,1.2) forwards; }
+.question-panel.anim-slide-right { animation: questionSlideRight 0.22s cubic-bezier(.22,.68,0,1.2) forwards; }
+
+/* ============================================================
+   DARK MODE TOPBAR
+   ============================================================ */
+[data-theme="dark"] .detail-topbar { background-color: rgba(17,17,17,0.92); border-bottom-color: rgba(34,34,34,0.6); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+    .left-panel { position: static; max-height: none; overflow-y: visible; }
+    .detail-content { padding: 14px 14px 80px; }
+}
+@media (max-width: 640px) {
+    .question-panel { padding: 20px 18px 24px; }
+    .question-text  { font-size: 1.08rem; }
+    .detail-topbar  { padding: 0 14px; }
+    .topbar-title   { max-width: 200px; font-size: 0.85rem; }
+    .topbar-subtitle { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOPBAR ================= -->
+<div class="detail-wrapper">
+<header class="detail-topbar">
+    <div class="topbar-left">
+        <a href="../hasil-ujian/" class="topbar-back">
+            <svg class="icon-sm icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Kembali
+        </a>
+        <div class="topbar-divider"></div>
+        <div class="topbar-title-wrap">
+            <div class="topbar-title" id="topbarTitle">Memuat…</div>
+            <div class="topbar-subtitle" id="topbarSubtitle"></div>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <div class="admin-badge">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Mode Lihat
+        </div>
+        <button class="btn btn-outline" id="btnPrint" style="padding:8px 14px; font-size:0.82rem;" onclick="window.print()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Cetak
+        </button>
+        <!-- Theme toggle -->
+        <button class="btn btn-ghost" id="btnTheme" title="Toggle tema" style="padding:8px; border-radius:50%; width:36px; height:36px;">
+            <svg class="icon icon-sm" id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+    </div>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="detail-content">
+    <div class="detail-grid">
+
+        <!-- ===== PANEL KIRI ===== -->
+        <div class="left-panel">
+
+            <!-- Info Peserta & Ujian -->
+            <div class="panel-card peserta-card">
+                <div class="peserta-info-row">
+                    <div class="peserta-avatar" id="pesertaAvatar">?</div>
+                    <div>
+                        <div class="peserta-name" id="pesertaNama">—</div>
+                        <div class="peserta-meta" id="pesertaNisn">—</div>
+                    </div>
+                </div>
+                <div class="info-grid">
+                    <div class="info-cell">
+                        <div class="info-cell-label">Kelas</div>
+                        <div class="info-cell-val" id="pesertaKelas">—</div>
+                    </div>
+                    <div class="info-cell">
+                        <div class="info-cell-label">Ujian</div>
+                        <div class="info-cell-val" id="infoUjian">—</div>
+                    </div>
+                    <div class="info-cell">
+                        <div class="info-cell-label">Tanggal</div>
+                        <div class="info-cell-val" id="infoTanggal">—</div>
+                    </div>
+                    <div class="info-cell">
+                        <div class="info-cell-label">Durasi</div>
+                        <div class="info-cell-val" id="infoDurasi">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Nilai -->
+            <div class="panel-card summary-card">
+                <div class="summary-header">Ringkasan Hasil</div>
+
+                <div class="nilai-display">
+                    <div>
+                        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:4px;">Total Nilai</div>
+                        <div class="nilai-angka lulus" id="nilaiAngka">—</div>
+                    </div>
+                    <div class="nilai-right">
+                        <div id="nilaiStatusBadge"><span class="badge badge-success">Lulus</span></div>
+                        <div class="nilai-passing" id="nilaiPassing">Passing grade: —</div>
+                    </div>
+                </div>
+
+                <div class="stat-rows">
+                    <div class="stat-row correct">
+                        <span class="stat-row-label">
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Benar
+                        </span>
+                        <span class="stat-row-val" id="statBenar">0</span>
+                    </div>
+                    <div class="stat-row wrong">
+                        <span class="stat-row-label">
+                            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            Salah
+                        </span>
+                        <span class="stat-row-val" id="statSalah">0</span>
+                    </div>
+                    <div class="stat-row unanswered">
+                        <span class="stat-row-label">
+                            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                            Tidak Dijawab
+                        </span>
+                        <span class="stat-row-val" id="statKosong">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi Nomor Soal -->
+            <div class="panel-card qnav-panel">
+                <div class="qnav-header">Navigasi Soal</div>
+                <div class="qnav-grid" id="qnavGrid"></div>
+                <div class="qnav-legend">
+                    <div class="qnav-legend-item"><span class="qnav-dot dot-correct"></span> Benar</div>
+                    <div class="qnav-legend-item"><span class="qnav-dot dot-wrong"></span> Salah</div>
+                    <div class="qnav-legend-item"><span class="qnav-dot dot-unanswered"></span> Tidak dijawab</div>
+                    <div class="qnav-legend-item"><span class="qnav-dot dot-active"></span> Soal aktif</div>
+                </div>
+            </div>
+
+        </div><!-- /left-panel -->
+
+        <!-- ===== PANEL KANAN ===== -->
+        <div class="panel-card question-panel" id="questionPanel">
+
+            <div class="question-meta-row">
+                <div class="question-number-tag" id="questionNumberTag">Soal No. 1</div>
+                <div class="question-flags" id="questionFlags"></div>
+            </div>
+
+            <!-- Audio -->
+            <div id="audioBlockWrap"></div>
+
+            <!-- Video -->
+            <div id="videoBlockWrap"></div>
+
+            <!-- Teks soal + gambar -->
+            <div id="questionBodyWrap"></div>
+
+            <!-- Pilihan jawaban / essay -->
+            <div id="answerAreaWrap" style="flex:1;"></div>
+
+        </div><!-- /question-panel -->
+
+    </div><!-- /detail-grid -->
+</main>
+
+<!-- ================= BOTTOM NAV ================= -->
+<div class="detail-bottom-nav">
+    <button class="btn btn-outline" id="btnPrevSoal">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        Sebelumnya
+    </button>
+    <div class="bottom-nav-center">
+        <span class="bottom-nav-progress" id="bottomNavProgress">1 / 6</span>
+    </div>
+    <button class="btn btn-primary" id="btnNextSoal">
+        Berikutnya
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+</div>
+
+</div><!-- /detail-wrapper -->
+
+<script>
+/* ==========================================================================
+   DATA DUMMY — ganti dengan data dari backend (struktur mengikuti ujian.js)
+   ========================================================================== */
+const PESERTA_DATA = {
+    nama:     'Hana Nakamura',
+    nisn:     '0098765432',
+    kelas:    'XII IPA 2',
+    tanggal:  '14 Juli 2025',
+    durasi:   '45 menit',
+    ujian:    'JFT Basic A2',
+    passingGrade: 60
+};
+
+// questionsData: struktur identik dengan EXAM_DATA.questionsData di ujian.js
+const questionsData = {
+    1: {
+        id: 1, tipe: 'pg', sectionLabel: 'Bagian 1 — Tata Bahasa',
+        audio: false, hasAudioFile: false, audioUrl: null, maxPutarAudio: '1',
+        hasImage: false, imgUrl: null, imgPosition: 'bawah',
+        pertanyaan: 'Pilih jawaban yang paling tepat untuk kalimat berikut: watashi wa {学生|がくせい} desu. Kalimat ini berarti…',
+        pilihan: ['Saya adalah guru', 'Saya adalah pelajar', 'Saya adalah dokter', 'Saya adalah pegawai'],
+        pilihanImg: [null, null, null, null],
+        kunciJawaban: 'B',   // indeks jawaban benar (A/B/C/D)
+        nilai: 10
+    },
+    2: {
+        id: 2, tipe: 'pg', sectionLabel: 'Bagian 2 — Listening',
+        audio: true, hasAudioFile: true,
+        audioUrl: 'https://latihansoalsswpengolahanmakanan.vercel.app/latihan001/assets/audio001.mp3',
+        audioName: 'listening_02.mp3', audioSize: 512000, audioDuration: 24, maxPutarAudio: '2',
+        hasImage: false, imgUrl: null, imgPosition: 'bawah',
+        pertanyaan: 'Dengarkan audio berikut, kemudian pilih jawaban yang sesuai dengan percakapan yang Anda dengar.',
+        pilihan: ['Di stasiun', 'Di restoran', 'Di sekolah', 'Di rumah sakit'],
+        pilihanImg: [null, null, null, null],
+        kunciJawaban: 'A',
+        nilai: 10
+    },
+    3: {
+        id: 3, tipe: 'pg', sectionLabel: 'Bagian 1 — Tata Bahasa',
+        audio: false, hasAudioFile: false, audioUrl: null, maxPutarAudio: '1',
+        hasImage: true, imgUrl: 'https://placehold.co/600x340?text=Gambar+Soal', imgPosition: 'bawah',
+        pertanyaan: 'Perhatikan gambar di bawah ini. Kata yang tepat untuk menyebut benda tersebut dalam bahasa Jepang adalah…',
+        pilihan: ['{机|つくえ}', '{椅子|いす}', '{本|ほん}', '{窓|まど}'],
+        pilihanImg: [null, null, null, null],
+        kunciJawaban: 'A',
+        nilai: 10
+    },
+    4: {
+        id: 4, tipe: 'essay', sectionLabel: 'Bagian 3 — Essay',
+        audio: false, hasAudioFile: false, audioUrl: null, maxPutarAudio: '1',
+        hasImage: false, imgUrl: null, imgPosition: 'bawah',
+        pertanyaan: 'Jelaskan secara singkat perbedaan penggunaan partikel {は|wa} dan {が|ga} dalam kalimat bahasa Jepang. Berikan masing-masing satu contoh kalimat.',
+        pilihan: ['','','',''], pilihanImg: [null, null, null, null],
+        kunciJawaban: null,
+        nilai: 20
+    },
+    5: {
+        id: 5, tipe: 'pg', sectionLabel: 'Bagian 1 — Tata Bahasa',
+        audio: false, hasAudioFile: false, audioUrl: null, maxPutarAudio: '1',
+        hasImage: false, imgUrl: null, imgPosition: 'bawah',
+        pertanyaan: 'Manakah bentuk lampau (past tense) yang tepat dari kata kerja {食べる|たべる} (makan)?',
+        pilihan: ['{食べます|たべます}', '{食べた|たべた}', '{食べない|たべない}', '{食べて|たべて}'],
+        pilihanImg: [null, null, null, null],
+        kunciJawaban: 'B',
+        nilai: 10
+    },
+    6: {
+        id: 6, tipe: 'pg', sectionLabel: 'Bagian 2 — Listening',
+        audio: false, video: true, hasAudioFile: false, audioUrl: null,
+        hasVideoFile: true, videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+        videoName: 'listening_video_01.mp4', videoSize: 2048000, videoDuration: null,
+        hasImage: false, imgUrl: null, imgPosition: 'bawah', maxPutarAudio: '1', maxPutarVideo: '0',
+        pertanyaan: 'Perhatikan video berikut dengan seksama, kemudian jawab pertanyaan di bawah ini. Apa yang dilakukan karakter utama dalam video tersebut?',
+        pilihan: ['Bermain musik', 'Memasak makanan', 'Berolahraga', 'Membaca buku'],
+        pilihanImg: [null, null, null, null],
+        kunciJawaban: 'A',
+        nilai: 10
+    }
+};
+
+// Jawaban peserta — struktur { [id]: 'A'|'B'|'C'|'D'|string essay|null }
+const jawabanPeserta = {
+    1: 'B',   // benar
+    2: 'C',   // salah (kunci A)
+    3: 'A',   // benar
+    4: 'Partikel は digunakan untuk menandai topik kalimat yang sudah dikenal, sedangkan が menandai subjek baru atau fokus informasi. Contoh: 私はがくせいです (Saya adalah pelajar). 彼が来た (Dia yang datang).',
+    5: null,  // tidak dijawab
+    6: 'A'    // benar
+};
+
+/* ==========================================================================
+   UTILITAS — identik dengan ujian.js
+   ========================================================================== */
+function parseFurigana(text) {
+    if (!text) return '';
+    let parsed = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    parsed = parsed.replace(/\n/g, '<br>');
+    parsed = parsed.replace(/\{([^|]+)\|([^}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+    return parsed;
+}
+function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/(1024*1024)).toFixed(1) + ' MB';
+}
+function formatDuration(seconds) {
+    if (!isFinite(seconds) || isNaN(seconds)) return '00:00';
+    const m = Math.floor(seconds/60), s = Math.floor(seconds%60);
+    return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+/* ==========================================================================
+   STATE
+   ========================================================================== */
+const questionIds = Object.keys(questionsData).map(Number).sort((a,b)=>a-b);
+const totalQuestions = questionIds.length;
+let activeQuestionId = questionIds[0];
+
+/* ==========================================================================
+   HITUNG STATUS SETIAP SOAL
+   ========================================================================== */
+function getSoalStatus(id) {
+    const data = questionsData[id];
+    const jawaban = jawabanPeserta[id];
+    if (data.tipe === 'essay') return 'essay';
+    if (!jawaban) return 'kosong';
+    return jawaban === data.kunciJawaban ? 'benar' : 'salah';
+}
+
+/* ==========================================================================
+   INISIALISASI INFO PESERTA & RINGKASAN
+   ========================================================================== */
+function initPesertaInfo() {
+    const p = PESERTA_DATA;
+    const initials = p.nama.split(' ').slice(0,2).map(w=>w[0].toUpperCase()).join('');
+    document.getElementById('pesertaAvatar').textContent = initials;
+    document.getElementById('pesertaNama').textContent = p.nama;
+    document.getElementById('pesertaNisn').textContent = 'NISN: ' + p.nisn;
+    document.getElementById('pesertaKelas').textContent = p.kelas;
+    document.getElementById('infoUjian').textContent = p.ujian;
+    document.getElementById('infoTanggal').textContent = p.tanggal;
+    document.getElementById('infoDurasi').textContent = p.durasi;
+    document.getElementById('topbarTitle').textContent = 'Detail Hasil — ' + p.nama;
+    document.getElementById('topbarSubtitle').textContent = p.ujian + ' · ' + p.kelas;
+}
+
+function initRingkasan() {
+    let totalNilai = 0, benar = 0, salah = 0, kosong = 0;
+    questionIds.forEach(id => {
+        const status = getSoalStatus(id);
+        const nilaiSoal = questionsData[id].nilai || 0;
+        if (status === 'benar') { benar++; totalNilai += nilaiSoal; }
+        else if (status === 'salah') salah++;
+        else if (status === 'kosong') kosong++;
+        // essay: tidak dihitung otomatis, tidak masuk salah/kosong secara otomatis
+    });
+
+    const pg = PESERTA_DATA.passingGrade;
+    const lulus = totalNilai >= pg;
+    const nilaiEl = document.getElementById('nilaiAngka');
+    nilaiEl.textContent = totalNilai;
+    nilaiEl.className = 'nilai-angka ' + (lulus ? 'lulus' : 'gagal');
+    document.getElementById('nilaiStatusBadge').innerHTML =
+        lulus ? '<span class="badge badge-success">Lulus</span>'
+              : '<span class="badge badge-danger">Tidak Lulus</span>';
+    document.getElementById('nilaiPassing').textContent = 'Passing grade: ' + pg;
+    document.getElementById('statBenar').textContent = benar;
+    document.getElementById('statSalah').textContent = salah;
+    document.getElementById('statKosong').textContent = kosong;
+}
+
+/* ==========================================================================
+   RENDER NAVIGASI SOAL
+   ========================================================================== */
+function renderQNav() {
+    const grid = document.getElementById('qnavGrid');
+    grid.innerHTML = '';
+
+    let lastSection = null;
+    questionIds.forEach((id, i) => {
+        const data = questionsData[id];
+        const status = getSoalStatus(id);
+
+        // Section label (opsional)
+        if (data.sectionLabel && data.sectionLabel !== lastSection) {
+            lastSection = data.sectionLabel;
+            const lbl = document.createElement('div');
+            lbl.className = 'qnav-section-label';
+            lbl.textContent = data.sectionLabel;
+            grid.appendChild(lbl);
+        }
+
+        const btn = document.createElement('button');
+        btn.className = 'qnav-item';
+        btn.textContent = i + 1;
+        btn.title = 'Soal ' + (i+1) + ' — ' + (status === 'benar' ? 'Benar' : status === 'salah' ? 'Salah' : status === 'essay' ? 'Essay' : 'Tidak dijawab');
+
+        if (id === activeQuestionId) btn.classList.add('is-active');
+        else if (status === 'benar')       btn.classList.add('is-correct');
+        else if (status === 'salah')       btn.classList.add('is-wrong');
+        else if (status === 'essay')       btn.classList.add('is-correct'); // essay dianggap terisi
+        else                               btn.classList.add('is-unanswered');
+
+        btn.addEventListener('click', () => goToQuestion(id));
+        grid.appendChild(btn);
+    });
+}
+
+/* ==========================================================================
+   RENDER SOAL — REUSE POLA DARI ujian.js (read-only)
+   ========================================================================== */
+function renderQuestion() {
+    const id = activeQuestionId;
+    const data = questionsData[id];
+    const idx  = questionIds.indexOf(id);
+    const status = getSoalStatus(id);
+
+    // Update nomor soal
+    document.getElementById('questionNumberTag').textContent = 'Soal No. ' + (idx + 1);
+
+    // Status badge di meta row
+    const flagsEl = document.getElementById('questionFlags');
+    if (status === 'benar') {
+        flagsEl.innerHTML = `<span class="soal-status-badge benar"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Benar</span>`;
+    } else if (status === 'salah') {
+        flagsEl.innerHTML = `<span class="soal-status-badge salah"><svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Salah</span>`;
+    } else if (status === 'essay') {
+        flagsEl.innerHTML = `<span class="soal-status-badge kosong"><svg class="icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Essay</span>`;
+    } else {
+        flagsEl.innerHTML = `<span class="soal-status-badge kosong"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Tidak Dijawab</span>`;
+    }
+
+    // ── Audio Block ──
+    const audioWrap = document.getElementById('audioBlockWrap');
+    audioWrap.innerHTML = '';
+    if (data.audio && data.hasAudioFile && data.audioUrl) {
+        const maxPutar = parseInt(data.maxPutarAudio, 10);
+        const isUnlimited = isNaN(maxPutar) || maxPutar <= 0;
+        const sisaLabel = isUnlimited ? 'Tidak terbatas' : `${maxPutar}x putar`;
+        const aBlock = document.createElement('div');
+        aBlock.className = 'audio-block';
+        aBlock.innerHTML = `
+            <div class="audio-block-label">
+                <span>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right:5px;vertical-align:middle;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    ${data.audioName || 'Audio Soal'}
+                </span>
+                <span class="audio-plays-left">${data.audioSize ? formatBytes(data.audioSize) : ''} · Batas: ${sisaLabel}</span>
+            </div>
+            <audio id="audioEl_${id}" src="${data.audioUrl}" preload="metadata" style="display:none;"></audio>
+            <div class="cap">
+                <button class="cap-btn" type="button">
+                    <svg class="cap-icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    <svg class="cap-icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                </button>
+                <span class="cap-time cap-current">00:00</span>
+                <div class="cap-seek-wrap"><input class="cap-seek" type="range" min="0" max="100" value="0" step="0.1"></div>
+                <span class="cap-time cap-duration">${data.audioDuration ? formatDuration(data.audioDuration) : '00:00'}</span>
+                <div class="cap-vol-wrap">
+                    <button class="cap-vol-btn" type="button">
+                        <svg class="cap-icon-vol" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        <svg class="cap-icon-mute" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    </button>
+                    <input class="cap-volume" type="range" min="0" max="1" step="0.05" value="1">
+                </div>
+            </div>`;
+        audioWrap.appendChild(aBlock);
+        initCustomAudioPlayer(document.getElementById('audioEl_' + id));
+    }
+
+    // ── Video Block ──
+    const videoWrap = document.getElementById('videoBlockWrap');
+    videoWrap.innerHTML = '';
+    if (data.video && data.hasVideoFile && data.videoUrl) {
+        const vBlock = document.createElement('div');
+        vBlock.className = 'video-block';
+        vBlock.innerHTML = `
+            <div class="video-block-label">
+                <span>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right:5px;vertical-align:middle;"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                    ${data.videoName || 'Video Soal'}
+                </span>
+                <span class="video-block-meta" id="videoPlaysLeftLabel_${id}">${data.videoSize ? formatBytes(data.videoSize) : ''}</span>
+            </div>
+            <video id="videoEl_${id}" src="${data.videoUrl}" preload="metadata" style="display:none;" playsinline></video>
+            <div class="cvp">
+                <div class="cvp-screen-wrap">
+                    <canvas class="cvp-canvas"></canvas>
+                    <div class="cvp-overlay show-overlay">
+                        <button class="cvp-big-play" type="button">
+                            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="cvp-controls cap">
+                    <button class="cap-btn cvp-play-btn" type="button">
+                        <svg class="cap-icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg class="cap-icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    </button>
+                    <span class="cap-time cap-current">00:00</span>
+                    <div class="cap-seek-wrap"><input class="cap-seek" type="range" min="0" max="100" value="0" step="0.1"></div>
+                    <span class="cap-time cap-duration">00:00</span>
+                    <div class="cap-vol-wrap">
+                        <button class="cap-vol-btn" type="button">
+                            <svg class="cap-icon-vol" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                            <svg class="cap-icon-mute" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                        </button>
+                        <input class="cap-volume" type="range" min="0" max="1" step="0.05" value="1">
+                    </div>
+                    <button class="cvp-fullscreen-btn btn-ghost" type="button" style="padding:4px;border-radius:4px;" title="Layar penuh">
+                        <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                    </button>
+                </div>
+            </div>`;
+        videoWrap.appendChild(vBlock);
+        initCustomVideoPlayer(document.getElementById('videoEl_' + id));
+    }
+
+    // ── Teks soal + gambar ──
+    const bodyWrap = document.getElementById('questionBodyWrap');
+    const questionHtml = `<div class="question-text">${parseFurigana(data.pertanyaan)}</div>`;
+    const imgHtml = (data.hasImage && data.imgUrl)
+        ? `<img class="question-image" src="${data.imgUrl}" alt="Gambar soal">`
+        : '';
+    bodyWrap.innerHTML = (data.hasImage && data.imgUrl && data.imgPosition === 'atas')
+        ? imgHtml + questionHtml
+        : questionHtml + imgHtml;
+
+    // ── Area jawaban ──
+    const answerWrap = document.getElementById('answerAreaWrap');
+    answerWrap.innerHTML = '';
+
+    if (data.tipe === 'pg') {
+        const list = document.createElement('div');
+        list.className = 'choices-list';
+        const jawaban = jawabanPeserta[id];
+        const kunci   = data.kunciJawaban;
+
+        data.pilihan.forEach((teks, i) => {
+            const hasText = (teks || '').trim() !== '';
+            const choiceImg = data.pilihanImg ? data.pilihanImg[i] : null;
+            const hasImg = choiceImg !== null && choiceImg !== undefined;
+            if (!hasText && !hasImg) return;
+
+            const letter = String.fromCharCode(65 + i);
+            const isPeserta = jawaban === letter;
+            const isKunci   = kunci   === letter;
+            const isPesertaBenar = isPeserta && isKunci;
+            const isPesertaSalah = isPeserta && !isKunci;
+
+            const opt = document.createElement('div');
+            opt.className = 'choice-option';
+            if (isPeserta) opt.classList.add('is-peserta');
+            if (isKunci)   opt.classList.add('is-correct');
+            if (isPesertaSalah) opt.classList.add('is-wrong');
+
+            // Content: letter + teks + status icon + tags
+            let contentHtml = '<div class="choice-content">';
+            if (hasText) contentHtml += `<div class="choice-text">${parseFurigana(teks)}</div>`;
+            if (hasImg) {
+                const src = (typeof choiceImg === 'object' && choiceImg.url) ? choiceImg.url : '';
+                contentHtml += `<img class="choice-img" src="${src}" alt="Gambar pilihan ${letter}">`;
+            }
+            contentHtml += '</div>';
+
+            // Status icon
+            let statusIconHtml = '';
+            if (isKunci) {
+                statusIconHtml = `<div class="choice-status-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></div>`;
+            } else if (isPesertaSalah) {
+                statusIconHtml = `<div class="choice-status-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round"></line><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="3" stroke-linecap="round"></line></svg></div>`;
+            } else {
+                statusIconHtml = `<div class="choice-status-icon"></div>`;
+            }
+
+            // Tags
+            let tagsHtml = '';
+            const tags = [];
+            if (isPeserta && !isKunci) tags.push('<span class="choice-tag tag-wrong">Jawaban Peserta</span>');
+            if (isPesertaBenar)        tags.push('<span class="choice-tag tag-correct">Jawaban Peserta</span>');
+            if (isKunci)               tags.push('<span class="choice-tag tag-correct">Kunci Jawaban</span>');
+            if (tags.length) tagsHtml = `<div class="choice-tags">${tags.join('')}</div>`;
+
+            opt.innerHTML = `
+                <div class="choice-letter">${letter}</div>
+                ${contentHtml}
+                ${tagsHtml}
+                ${statusIconHtml}`;
+            list.appendChild(opt);
+        });
+        answerWrap.appendChild(list);
+
+        // Jika peserta tidak menjawab, tampilkan keterangan
+        if (!jawaban) {
+            const note = document.createElement('div');
+            note.className = 'essay-note';
+            note.style.marginTop = '14px';
+            note.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Peserta tidak menjawab soal ini.`;
+            answerWrap.appendChild(note);
+        }
+
+    } else {
+        // Essay
+        const essayVal = jawabanPeserta[id] || '';
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `
+            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px;">Jawaban Peserta</div>
+            <textarea class="essay-answer-area" readonly>${essayVal || ''}</textarea>
+            <div class="essay-meta">
+                <span>${essayVal ? essayVal.length + ' karakter' : 'Tidak dijawab'}</span>
+                <span>Penilaian manual oleh Sensei</span>
+            </div>`;
+        if (!essayVal) {
+            wrapper.innerHTML += `<div class="essay-note"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Peserta tidak mengisi jawaban essay ini.</div>`;
+        } else {
+            wrapper.innerHTML += `<div class="essay-note"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Soal essay dinilai secara manual. Nilai belum tercermin dalam total otomatis.</div>`;
+        }
+        answerWrap.appendChild(wrapper);
+    }
+
+    // Update bottom nav
+    const isFirst = idx <= 0;
+    const isLast  = idx >= totalQuestions - 1;
+    document.getElementById('btnPrevSoal').disabled = isFirst;
+    document.getElementById('btnNextSoal').disabled = isLast;
+    document.getElementById('bottomNavProgress').textContent = `${idx + 1} / ${totalQuestions}`;
+
+    // Scroll ke atas panel
+    document.getElementById('questionPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ==========================================================================
+   NAVIGASI
+   ========================================================================== */
+function goToQuestion(id, dir) {
+    if (id === activeQuestionId) return;
+    const panel = document.getElementById('questionPanel');
+    const animCls = dir === 'prev' ? 'anim-slide-right' : 'anim-slide-left';
+    panel.classList.remove('anim-slide-left', 'anim-slide-right');
+    void panel.offsetWidth;
+    panel.classList.add(animCls);
+    panel.addEventListener('animationend', () => panel.classList.remove(animCls), { once: true });
+
+    activeQuestionId = id;
+    renderQuestion();
+    renderQNav();
+}
+
+function prevSoal() {
+    const idx = questionIds.indexOf(activeQuestionId);
+    if (idx > 0) goToQuestion(questionIds[idx - 1], 'prev');
+}
+function nextSoal() {
+    const idx = questionIds.indexOf(activeQuestionId);
+    if (idx < totalQuestions - 1) goToQuestion(questionIds[idx + 1], 'next');
+}
+
+document.getElementById('btnPrevSoal').addEventListener('click', prevSoal);
+document.getElementById('btnNextSoal').addEventListener('click', nextSoal);
+
+// Keyboard navigation (← →)
+document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); prevSoal(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); nextSoal(); }
+});
+
+/* ==========================================================================
+   CUSTOM AUDIO PLAYER — identik dengan ujian.js
+   ========================================================================== */
+function setCapSeekFill(seekEl, pct) {
+    pct = Math.max(0, Math.min(100, pct || 0));
+    seekEl.style.background = `linear-gradient(to right, var(--primary) ${pct}%, var(--border) ${pct}%)`;
+}
+
+function initCustomAudioPlayer(audioEl) {
+    if (!audioEl) return;
+    const wrap = audioEl.nextElementSibling;
+    if (!wrap || !wrap.classList.contains('cap')) return;
+    const playBtn = wrap.querySelector('.cap-btn');
+    const curEl   = wrap.querySelector('.cap-current');
+    const durEl   = wrap.querySelector('.cap-duration');
+    const seek    = wrap.querySelector('.cap-seek');
+    const volBtn  = wrap.querySelector('.cap-vol-btn');
+    const volSlider = wrap.querySelector('.cap-volume');
+
+    playBtn.addEventListener('click', () => {
+        if (!audioEl.src) return;
+        if (audioEl.paused) audioEl.play(); else audioEl.pause();
+    });
+    audioEl.addEventListener('play', ()  => playBtn.classList.add('is-playing'));
+    audioEl.addEventListener('pause', () => playBtn.classList.remove('is-playing'));
+    audioEl.addEventListener('ended', () => playBtn.classList.remove('is-playing'));
+    audioEl.addEventListener('loadedmetadata', () => { durEl.textContent = formatDuration(audioEl.duration); });
+    audioEl.addEventListener('timeupdate', () => {
+        curEl.textContent = formatDuration(audioEl.currentTime);
+        const pct = audioEl.duration ? (audioEl.currentTime/audioEl.duration)*100 : 0;
+        seek.value = pct; setCapSeekFill(seek, pct);
+    });
+    // Seek interaktif untuk admin (bisa scrub)
+    seek.style.pointerEvents = 'auto';
+    seek.addEventListener('input', () => {
+        audioEl.currentTime = (seek.value / 100) * audioEl.duration;
+    });
+    if (volBtn && volSlider) {
+        volSlider.addEventListener('input', () => {
+            audioEl.volume = volSlider.value;
+            volBtn.classList.toggle('is-muted', audioEl.volume === 0);
+        });
+        volBtn.addEventListener('click', () => {
+            audioEl.muted = !audioEl.muted;
+            volBtn.classList.toggle('is-muted', audioEl.muted);
+        });
+    }
+}
+
+/* ==========================================================================
+   CUSTOM VIDEO PLAYER — identik pola dengan ujian.js
+   ========================================================================== */
+function initCustomVideoPlayer(videoEl) {
+    if (!videoEl) return;
+    const wrap = videoEl.nextElementSibling;
+    if (!wrap || !wrap.classList.contains('cvp')) return;
+
+    const canvas  = wrap.querySelector('.cvp-canvas');
+    const overlay = wrap.querySelector('.cvp-overlay');
+    const bigPlay = wrap.querySelector('.cvp-big-play');
+    const playBtn = wrap.querySelector('.cvp-play-btn');
+    const curEl   = wrap.querySelector('.cap-current');
+    const durEl   = wrap.querySelector('.cap-duration');
+    const seek    = wrap.querySelector('.cap-seek');
+    const muteBtn = wrap.querySelector('.cap-vol-btn');
+    const volume  = wrap.querySelector('.cap-volume');
+    const fullBtn = wrap.querySelector('.cvp-fullscreen-btn');
+    const ctx     = canvas ? canvas.getContext('2d') : null;
+    let rafId     = null;
+
+    function tryPlay() {
+        if (videoEl.paused || videoEl.ended) videoEl.play(); else videoEl.pause();
+    }
+    function drawFrame() {
+        if (!ctx || videoEl.paused || videoEl.ended) return;
+        canvas.width  = videoEl.videoWidth  || canvas.offsetWidth;
+        canvas.height = videoEl.videoHeight || canvas.offsetHeight;
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+        rafId = requestAnimationFrame(drawFrame);
+    }
+    function stopDraw() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+    function syncOverlay() {
+        overlay.classList.toggle('show-overlay', videoEl.paused || videoEl.ended || videoEl.readyState < 2);
+    }
+
+    overlay.addEventListener('click', e => { if (e.target === bigPlay || bigPlay.contains(e.target)) return; tryPlay(); });
+    bigPlay.addEventListener('click', tryPlay);
+    playBtn.addEventListener('click', tryPlay);
+
+    videoEl.addEventListener('play', () => { playBtn.classList.add('is-playing'); overlay.classList.remove('show-overlay'); drawFrame(); });
+    videoEl.addEventListener('playing', syncOverlay);
+    videoEl.addEventListener('pause', () => { playBtn.classList.remove('is-playing'); stopDraw(); syncOverlay(); });
+    videoEl.addEventListener('ended', () => { playBtn.classList.remove('is-playing'); stopDraw(); syncOverlay(); });
+    videoEl.addEventListener('loadedmetadata', () => { durEl.textContent = formatDuration(videoEl.duration); });
+    videoEl.addEventListener('timeupdate', () => {
+        curEl.textContent = formatDuration(videoEl.currentTime);
+        const pct = videoEl.duration ? (videoEl.currentTime/videoEl.duration)*100 : 0;
+        seek.value = pct; setCapSeekFill(seek, pct);
+    });
+    videoEl.addEventListener('waiting', syncOverlay);
+    videoEl.addEventListener('canplay', syncOverlay);
+
+    // Seek interaktif untuk admin
+    seek.style.pointerEvents = 'auto';
+    seek.addEventListener('input', () => { videoEl.currentTime = (seek.value/100)*videoEl.duration; });
+
+    if (muteBtn && volume) {
+        volume.addEventListener('input', () => {
+            videoEl.volume = volume.value;
+            muteBtn.classList.toggle('is-muted', videoEl.volume === 0);
+        });
+        muteBtn.addEventListener('click', () => {
+            videoEl.muted = !videoEl.muted;
+            muteBtn.classList.toggle('is-muted', videoEl.muted);
+        });
+    }
+    if (fullBtn) {
+        fullBtn.addEventListener('click', () => {
+            const target = wrap;
+            const req = target.requestFullscreen || target.webkitRequestFullscreen;
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (document.fullscreenElement) { try { exit.call(document); } catch(_){} }
+            else { try { req.call(target); } catch(_){} }
+        });
+    }
+}
+
+/* ==========================================================================
+   THEME TOGGLE
+   ========================================================================== */
+document.getElementById('btnTheme').addEventListener('click', () => {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+});
+
+/* ==========================================================================
+   INIT
+   ========================================================================== */
+initPesertaInfo();
+initRingkasan();
+renderQuestion();
+renderQNav();
+</script>
+
+</body>
+</html>

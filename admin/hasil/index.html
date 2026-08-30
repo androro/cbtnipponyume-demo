@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Ujian | Nipponyume CBT</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="hasil.css">
+</head>
+<body>
+
+    <!-- Peringatan Akses Mobile -->
+    <div class="desktop-restriction">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <h2>Akses Dibatasi</h2>
+        <p>Dashboard Admin CBT saat ini hanya dapat diakses melalui perangkat Desktop atau Laptop (Resolusi layar minimal 1024px) untuk menjaga pengalaman kerja yang optimal.</p>
+    </div>
+
+    <aside class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header" id="sidebarToggle" title="Sembunyikan/Tampilkan Menu" style="cursor: pointer;">
+            <div class="logo-icon-wrapper">
+                <svg class="logo-original" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <path d="m9 14 2 2 4-4"></path></svg>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><polyline points="14 17 9 12 14 7"></polyline></svg>
+            </div>
+            <div class="logo-text-wrapper">
+                <div class="logo-title">Nipponyume CBT</div>
+                <div class="logo-subtitle">Administrator</div>
+            </div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../dashboard/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="../ujian/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <span class="menu-text">Daftar Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../peserta/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <span class="menu-text">Peserta</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <span class="menu-text">Hasil Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../sensei/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                    </div>
+                    <span class="menu-text">Sensei</span>
+                </a>
+            </li>
+            <li>
+                <a href="../pengumuman/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </div>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="../pengaturan/" class="menu-item">
+                <div class="menu-icon">
+                    <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+                <span class="menu-text">Pengaturan</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper expanded" id="mainWrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title">Hasil Ujian</div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="digital-clock" id="liveClock">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity: 0.2;"></circle><circle id="hourProgress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 12 12)" style="transition: stroke-dashoffset 1s linear;"></circle></svg>
+                    <span>00:00:00</span>
+                </div>
+
+                <div class="action-buttons">
+                    <div class="dropdown-container" id="profileContainer">
+                        <div class="avatar" id="profileToggle" title="Akun">Ad</div>
+                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+                            <div style="padding: 12px 20px; border-bottom: 1px solid var(--border); margin-bottom: 4px;">
+                                <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Administrator</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">Administrator</div>
+                            </div>
+                            <a href="../pengaturan/#profil" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Profil Saya
+                            </a>
+                            <a href="../pengaturan/#tampilan" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                Pengaturan Tema
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../../login/" class="dropdown-item text-danger">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Keluar Sistem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content" id="mainContentArea">
+            
+            <section class="hero-section">
+                <div class="hero-greeting">
+                    <h1>Hasil Ujian</h1>
+                    <p class="hero-subtitle">Kelola dan tinjau hasil ujian seluruh peserta.</p>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="exportExcelBtn">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Export Excel
+                    </button>
+                </div>
+            </section>
+
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--primary-light); color: var(--primary);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Total Peserta Ujian</h4>
+                        <div class="value" id="summaryTotal">320</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-info); color: var(--info);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Rata-rata Nilai</h4>
+                        <div class="value" id="summaryAvg">78.5</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-success); color: var(--success);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Persentase Kelulusan</h4>
+                        <div class="value" id="summaryPassRate">82%</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon" style="background-color: var(--bg-warning); color: var(--warning);">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Ujian Selesai</h4>
+                        <div class="value" id="summaryCompleted">18</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="panel-card">
+                <div class="table-toolbar">
+                    <div class="table-search-container">
+                        <svg class="icon search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="searchInput" class="table-search-input" placeholder="Cari nama peserta atau ujian...">
+                    </div>
+                    
+                    <div class="toolbar-group">
+                        <div class="filter-select-wrap">
+                            <select id="filterJenis" class="filter-select">
+                                <option value="all">Semua Kategori Ujian</option>
+                                <option value="jlpt">JLPT</option>
+                                <option value="jft">JFT</option>
+                                <option value="ssw">SSW</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        
+                        <div class="filter-select-wrap">
+                            <select id="filterStatus" class="filter-select">
+                                <option value="all">Semua Status</option>
+                                <option value="menunggu_penilaian">Menunggu Penilaian</option>
+                                <option value="lulus">Lulus</option>
+                                <option value="tidak_lulus">Tidak Lulus</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        
+                        <div class="filter-select-wrap">
+                            <input type="date" id="filterDate" class="filter-input" title="Filter Tanggal Ujian">
+                        </div>
+                        
+                        <div class="filter-select-wrap">
+                            <select id="sortData" class="filter-select">
+                                <option value="terbaru">Terbaru</option>
+                                <option value="terlama">Terlama</option>
+                                <option value="nilai_tertinggi">Nilai Tertinggi</option>
+                                <option value="nilai_terendah">Nilai Terendah</option>
+                            </select>
+                            <svg class="icon filter-select-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive" id="tableWrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Peserta & Ujian</th>
+                                <th>Kategori</th>
+                                <th>Nilai & Skor</th>
+                                <th>Status</th>
+                                <th>Waktu Pelaksanaan</th>
+                                <th>Percobaan Ke-</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultTableBody">
+                            <!-- Skeleton Rows Initial Load -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <svg class="icon icon-xl" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                    </div>
+                    <div class="empty-title" id="emptyTitle">Belum ada hasil ujian.</div>
+                    <div class="empty-desc" id="emptyDesc">Hasil akan muncul setelah peserta menyelesaikan ujian.</div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container" id="paginationWrapper" style="display: none;">
+                    <div class="pagination-info" id="paginationInfo">Menampilkan 0–0 dari 0 hasil ujian</div>
+                    <div class="pagination-controls">
+                        <button class="page-btn" id="prevPage" disabled>Previous</button>
+                        <div id="pageNumbers" style="display: flex; gap: 4px;"></div>
+                        <button class="page-btn" id="nextPage" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Modal Detail Hasil Ujian & Penilaian Essay -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div style="display:flex; align-items:center; gap:16px;">
+                    <div class="modal-icon icon-primary">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <div>
+                        <h3 id="modalPesertaName">Nama Peserta</h3>
+                        <p id="modalExamMeta">Nama Ujian</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="modalCloseBtn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Diisi dinamis via JS -->
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <div id="modalFooterInfo" style="font-size: 0.85rem; color: var(--text-muted);"></div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <button class="btn-modal-cancel" id="modalSaveClose">Tutup</button>
+                    <button class="btn btn-primary" id="saveEssayBtn" style="display:none;">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        Simpan Penilaian
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reset Ujian -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal-box modal-form-box">
+            <div class="modal-form-header">
+                <div class="modal-form-title-group">
+                    <div class="modal-icon icon-warning">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg>
+                    </div>
+                    <div class="modal-form-title-text">
+                        <div class="modal-title">Reset Ujian</div>
+                        <div class="modal-subtitle">Peserta: <strong id="resetModalPeserta"></strong> &mdash; <span id="resetModalUjian"></span></div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-form-body">
+                <div class="confirm-info-box confirm-info-warning">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <div>Konfirmasi Reset Percobaan Ke-<strong id="resetModalPercobaan"></strong>. Peserta akan diizinkan mengerjakan ujian kembali.</div>
+                </div>
+                <div class="confirm-info-box confirm-info-safe">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <div>Riwayat percobaan sebelumnya <strong>tetap tersimpan</strong> dan tidak akan terpengaruh.</div>
+                </div>
+                <div class="confirm-info-box confirm-info-neutral">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <div>Percobaan baru akan tercatat di Hasil Ujian setelah peserta menyelesaikan dan mengirimkan jawaban.</div>
+                </div>
+            </div>
+            <div class="modal-form-footer">
+                <button class="btn-modal-cancel" id="cancelResetBtn">Batal</button>
+                <button class="btn-modal-confirm confirm-warning" id="confirmResetBtn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg>
+                    Reset Ujian
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus Hasil Ujian -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-box modal-form-box">
+            <div class="modal-form-header">
+                <div class="modal-form-title-group">
+                    <div class="modal-icon icon-danger">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </div>
+                    <div class="modal-form-title-text">
+                        <div class="modal-title">Hapus Hasil Ujian</div>
+                        <div class="modal-subtitle">Peserta: <strong id="deleteModalPeserta"></strong> &mdash; <span id="deleteModalUjian"></span></div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-form-body">
+                <div class="confirm-info-box confirm-info-danger">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <div>Hasil percobaan ke-<strong id="deleteModalPercobaan"></strong> akan <strong>dihapus secara permanen</strong> dan tidak dapat dikembalikan.</div>
+                </div>
+                <div class="confirm-info-box confirm-info-safe">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <div>Percobaan dan riwayat lain milik peserta ini <strong>tidak akan terpengaruh</strong>.</div>
+                </div>
+                <div class="confirm-info-box confirm-info-neutral">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <div>Penghapusan ini tidak memberikan kesempatan mengerjakan ulang. Gunakan <strong>Reset Ujian</strong> untuk itu.</div>
+                </div>
+            </div>
+            <div class="modal-form-footer">
+                <button class="btn-modal-cancel" id="cancelDeleteBtn">Batal</button>
+                <button class="btn-modal-confirm confirm-danger" id="confirmDeleteBtn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Hapus Hasil
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../../assets/js/theme.js"></script>
+    <script src="hasil.js" defer></script>
+</body>
+</html>

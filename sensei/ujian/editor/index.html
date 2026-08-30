@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Ujian Sensei | Nipponyume CBT</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    
+    <!-- CSS & JS Modular -->
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+
+    <!-- Peringatan Akses Mobile -->
+    <div class="desktop-restriction">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <h2>Akses Dibatasi</h2>
+        <p>Editor Ujian hanya tersedia melalui komputer atau laptop. Silakan gunakan perangkat desktop untuk membuat atau mengedit ujian.</p>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header" id="sidebarToggle" title="Sembunyikan/Tampilkan Menu">
+            <div class="logo-icon-wrapper">
+                <svg class="logo-original" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><polyline points="14 17 9 12 14 7"></polyline></svg>
+            </div>
+            <div class="logo-text-wrapper">
+                <div class="logo-title">Nipponyume CBT</div>
+                <div class="logo-subtitle">Sensei</div>
+            </div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../../dashboard/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="../../ujian/" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Daftar Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../../peserta/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Peserta</span>
+                </a>
+            </li>
+            <li>
+                <a href="../../hasil/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Hasil Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../../pengumuman/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="../../pengaturan/" class="menu-item">
+                <div class="menu-icon">
+                    <svg class="icon icon-md" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </div>
+                <span class="menu-text">Pengaturan</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper expanded" id="mainWrapper">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title">
+                    <span style="color: var(--text-muted); font-weight: 500; font-size: 1rem; margin-right: 8px;">Manajemen Ujian /</span> Editor Ujian
+                </div>
+            </div>
+            <div class="topbar-right">
+                <!-- Jam Digital -->
+                <div class="digital-clock" id="liveClock">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity: 0.2;"></circle>
+                        <circle id="hourProgress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 12 12)" style="transition: stroke-dashoffset 1s linear;"></circle>
+                    </svg>
+                    <span>00:00:00</span>
+                </div>
+                <div class="action-buttons">
+                    <div class="dropdown-container" id="profileContainer">
+                        <div class="avatar" id="profileToggle" title="Akun">Se</div>
+                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+                            <div style="padding: 12px 20px; border-bottom: 1px solid var(--border); margin-bottom: 4px;">
+                                <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Sensei</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">Sensei</div>
+                            </div>
+                            <a href="../../pengaturan/#profil" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Profil Saya
+                            </a>
+                            <a href="../../pengaturan/#tampilan" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                Pengaturan Tema
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../../../login/" class="dropdown-item text-danger" id="logoutBtn">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Keluar Sistem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px;">
+                <div>
+                    <h1 style="font-size: 1.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Editor Ujian</h1>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Kelola informasi ujian dan seluruh soal dalam satu halaman.</p>
+                </div>
+                <div class="header-actions">
+                    <!-- QoL Shortcut Button -->
+                    <button class="btn btn-outline" onclick="openShortcutModal()" title="Lihat Keyboard Shortcut">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2" ry="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h.01M16 14h.01M6 14h.01M12 14h4"></path></svg>
+                        Shortcut
+                    </button>
+                    <!-- QoL Preview Button -->
+                    <button class="btn btn-outline" onclick="openPreviewModal()">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        Preview
+                    </button>
+                    <button class="btn btn-primary" id="btnSimpan">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        Simpan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upper Section: Info & Settings -->
+            <div class="info-grid">
+                
+                <!-- Kiri: Informasi Ujian -->
+                <div class="panel-card" style="display: flex; flex-direction: column;">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg class="icon icon-md" style="color: var(--primary);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            Informasi Ujian
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nama Ujian</label>
+                        <input type="text" class="form-control" id="inputNamaUjian" value="Tryout JFT Basic A2 - Sesi Pagi" placeholder="Masukkan nama ujian">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Kategori</label>
+                        <label class="select-wrapper">
+                            <select class="form-select" id="selectKategori">
+                                <option value="jft-basic">JFT Basic</option>
+                                <option value="jlpt">JLPT</option>
+                                <option value="ssw">SSW</option>
+                                <option value="tryout">Tryout</option>
+                                <option value="latihan">Latihan</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                            <svg class="icon icon-sm select-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </label>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Waktu Mulai</label>
+                            <label class="datetime-wrapper">
+                                <div class="datetime-bg"></div>
+                                <input type="datetime-local" id="inputWaktuMulai" class="form-control" value="2026-08-01T08:00">
+                                <svg class="icon icon-md datetime-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Waktu Selesai</label>
+                            <label class="datetime-wrapper">
+                                <div class="datetime-bg"></div>
+                                <input type="datetime-local" id="inputWaktuSelesai" class="form-control" value="2026-08-01T12:00">
+                                <svg class="icon icon-md datetime-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Durasi (Menit)</label>
+                            <input type="number" id="inputDurasiUtama" class="form-control" value="90" min="1" max="1440" placeholder="Maks. 1440 menit (24 jam)">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <label class="select-wrapper">
+                                <select class="form-select" id="selectStatusUjian">
+                                    <option value="draft">Draft (Sembunyikan)</option>
+                                    <option value="aktif">Aktif (Dipublikasikan)</option>
+                                    <option value="selesai">Selesai (Ditutup)</option>
+                                </select>
+                                <svg class="icon icon-sm select-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 16px; flex: 1; display: flex; flex-direction: column;">
+                        <label class="form-label">Deskripsi / Petunjuk</label>
+                        <textarea class="form-control" id="inputDeskripsi" placeholder="Tuliskan petunjuk pengerjaan ujian..." style="flex: 1; min-height: 80px; resize: none;">Kerjakan soal dengan teliti. Dilarang menggunakan kamus.</textarea>
+                    </div>
+
+                    <!-- Identitas Pembuat -->
+                    <div class="info-readonly" style="margin-top: auto;">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Dibuat Oleh: <strong>Sensei</strong>
+                    </div>
+                </div>
+
+                <!-- Kanan: Pengaturan & Ringkasan -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    
+                    <!-- Ringkasan -->
+                    <div class="panel-card" style="padding: 20px;">
+                        <div class="card-header" style="margin-bottom: 16px;">
+                            <div class="card-title" style="font-size: 0.95rem;">
+                                <svg class="icon icon-md" style="color: var(--primary);" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                                Ringkasan
+                            </div>
+                            <span class="badge badge-warning" id="badgeStatusUjian">Draft</span>
+                        </div>
+                        <div class="summary-list">
+                            <div class="summary-item">
+                                <span class="summary-label">Waktu Mulai</span>
+                                <span class="summary-val" id="summaryWaktuMulai">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Waktu Selesai</span>
+                                <span class="summary-val" id="summaryWaktuSelesai">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Jumlah Soal</span>
+                                <span class="summary-val"><span id="summaryCount">5</span> Soal</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Jenis Soal</span>
+                                <span class="summary-val" id="summaryJenisSoal" style="display: flex; gap: 12px;"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Total Poin</span>
+                                <span class="summary-val"><span id="summaryTotalPoin">0</span> Poin</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Passing Grade</span>
+                                <span class="summary-val"><span id="summaryPassingGrade">60</span>% <span style="font-weight: 500; color: var(--text-muted);">(Min. <span id="summaryPassingGradePoin">0</span> Poin)</span></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Total Durasi</span>
+                                <span class="summary-val" id="summaryDurasi">90 Menit</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Terakhir Diubah</span>
+                                <span class="summary-val" id="summaryTime">Baru saja</span>
+                            </div>
+                        </div>
+                        <!-- Info: Nilai Sementara (ditampilkan dinamis jika ada soal Essay) -->
+                        <div id="summaryEssayWarning" style="display: none; margin-top: 14px; padding: 10px 12px; background-color: var(--bg-warning); border: 1px solid var(--warning); border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--text-main); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px;">
+                            <svg class="icon icon-sm" style="color: var(--warning); flex-shrink: 0; margin-top: 1px;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <span><strong>Nilai Akhir Menunggu Sensei</strong><br>Ujian ini memiliki soal Essay. Nilai akhir peserta baru dapat ditentukan setelah seluruh jawaban Essay selesai dikoreksi oleh Sensei.</span>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Ujian -->
+                    <div class="panel-card" style="padding: 20px;">
+                        <div class="card-title" style="font-size: 0.95rem; margin-bottom: 12px;">
+                            <svg class="icon icon-md" style="color: var(--primary);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            Pengaturan Ujian
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label class="form-label">Passing Grade (%)</label>
+                            <input type="number" id="inputPassingGrade" class="form-control" value="60" min="0" max="100" placeholder="Contoh: 60">
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">Persentase minimal skor peserta untuk dinyatakan Lulus.</div>
+                        </div>
+
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label-text">Acak Urutan Soal</span>
+                            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label-text">Acak Pilihan Jawaban</span>
+                            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label-text">Tampilkan Nilai Setelah Ujian</span>
+                            <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label-text">Izinkan Review Jawaban</span>
+                            <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                        </div>
+                        <div class="toggle-wrapper">
+                            <span class="toggle-label-text">Tampilkan Pembahasan</span>
+                            <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Lower Section: Workspace -->
+            <div class="workspace-grid">
+                
+                <!-- Panel Kiri: Daftar Soal -->
+                <div class="panel-card" style="padding: 20px 16px; display: flex; flex-direction: column;">
+                    <div style="font-weight: 700; color: var(--text-main); margin-bottom: 16px; padding: 0 8px; display: flex; justify-content: space-between; align-items: center;">
+                        Daftar Soal
+                        <span style="font-size: 0.75rem; font-weight: 500; color: var(--text-muted);">Tarik ikon (⋮⋮) untuk pindah</span>
+                    </div>
+                    <div class="question-list-container" id="questionList" style="flex: 1;">
+                        <!-- List Soal Di-render via JS -->
+                    </div>
+                </div>
+
+                <!-- Panel Kanan: Editor Soal -->
+                <div class="panel-card" style="padding: 30px; position: relative; min-height: 600px;">
+                    
+                    <!-- Loading State -->
+                    <div id="editorSkeleton" style="display: none; flex-direction: column; gap: 20px; position: absolute; top: 30px; left: 30px; right: 30px; bottom: 30px; background: var(--surface); z-index: 10;">
+                        <div class="skeleton" style="width: 30%; height: 28px;"></div>
+                        <div class="skeleton" style="width: 100%; height: 120px;"></div>
+                        <div class="skeleton" style="width: 100%; height: 48px;"></div>
+                        <div class="skeleton" style="width: 100%; height: 48px;"></div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="editorEmpty" style="display: none;">
+                        <div class="empty-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg></div>
+                        <div class="empty-title">Belum ada soal.</div>
+                        <div class="empty-desc">Tekan tombol "Tambah Soal" di bawah untuk membuat soal pertama Anda.</div>
+                        <button class="btn btn-primary" style="margin-top: 16px;" onclick="tambahSoal()">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Tambah Soal
+                        </button>
+                    </div>
+
+                    <!-- Editor Form -->
+                    <div id="editorForm">
+                        <div class="editor-header-meta">
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div class="editor-title" id="editorTitle">Edit Soal 1</div>
+                                <!-- QoL Autosave Status -->
+                                <div class="autosave-indicator" id="autosaveStatus">
+                                    <span style="color: var(--success);"><svg class="icon icon-sm" style="vertical-align: middle; margin-right: 4px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>Tersimpan</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <button class="btn btn-outline" title="Duplikat Soal" onclick="duplikatSoal()">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Duplikat Soal
+                                </button>
+                                <button class="btn btn-danger-ghost" title="Hapus Soal" onclick="hapusSoalConfirm()">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Disclaimer Furigana -->
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.4; background-color: var(--hover-bg); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px dashed var(--border);">
+                            <strong style="color: var(--text-main);">Furigana:</strong> Gunakan format {Kanji|Furigana}. Jika tidak memerlukan furigana, cukup tulis teks biasa.<br>
+                            Contoh: <code style="color: var(--primary); font-weight: 600; font-family: var(--font-main); font-size: 0.85rem;">{一般|いっぱん}{衛生|えいせい}{管理|かんり}</code>
+                        </div>
+
+                        <!-- Baris Tipe & Switch Audio -->
+                        <div class="form-grid-2" style="align-items: center; margin-bottom: 24px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Tipe Soal</label>
+                                <select class="form-select" id="selectTipeSoal">
+                                    <option value="pg">Pilihan Ganda</option>
+                                    <option value="essay">Essay</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                                <span class="form-label" style="margin-bottom: 0;">Soal Audio (Listening)</span>
+                                <label class="switch"><input type="checkbox" id="switchAudio"><span class="slider"></span></label>
+                            </div>
+                        </div>
+
+                        <!-- Audio Section (QoL Dropzone) -->
+                        <div class="audio-section" id="audioSection">
+                            <input type="file" id="audioFileInput" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" style="display:none">
+                            <div class="dropzone-area" id="audioUploadArea" onclick="document.getElementById('audioFileInput').click()">
+                                <svg class="icon icon-lg" style="color: var(--primary);" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                                <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">Drag & Drop file audio ke sini</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">atau klik untuk memilih file (Format .mp3, .wav Max 5MB)</div>
+                                <button type="button" class="btn btn-outline" style="margin-top: 4px;" onclick="event.stopPropagation(); document.getElementById('audioFileInput').click()">Pilih File</button>
+                            </div>
+                            <div class="error-msg" id="errAudio"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> File audio wajib diupload jika Listening aktif.</div>
+                            
+                            <!-- Audio Preview -->
+                            <div class="audio-preview" id="audioPreviewArea" style="display: none; flex-direction: column; align-items: stretch; gap: 10px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                                    <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                                        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                            <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-left: 2px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                        </div>
+                                        <div style="display: flex; flex-direction: column; min-width: 0;">
+                                            <span style="font-weight: 600; font-size: 0.9rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" id="audioFileName">-</span>
+                                            <span style="font-size: 0.75rem; color: var(--text-muted);" id="audioFileMeta">-</span>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                                        <button type="button" class="btn btn-ghost" onclick="document.getElementById('audioFileInput').click()">Ganti</button>
+                                        <button type="button" class="btn btn-danger-ghost" onclick="removeAudio()">Hapus</button>
+                                    </div>
+                                </div>
+                                <audio id="audioPlayerReal" preload="metadata" style="display:none;"></audio>
+                                <div class="cap" id="capEditor">
+                                    <button type="button" class="cap-btn" id="capEditorPlayBtn" aria-label="Putar audio">
+                                        <svg class="icon cap-icon-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                        <svg class="icon cap-icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                                    </button>
+                                    <span class="cap-time cap-current" id="capEditorCurrent">0:00</span>
+                                    <div class="cap-seek-wrap">
+                                        <input type="range" class="cap-seek" id="capEditorSeek" min="0" max="100" value="0" step="0.1">
+                                    </div>
+                                    <span class="cap-time cap-duration" id="capEditorDuration">0:00</span>
+                                    <div class="cap-vol-wrap">
+                                        <button type="button" class="cap-vol-btn" id="capEditorMuteBtn" aria-label="Bisukan">
+                                            <svg class="icon cap-icon-vol" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                                            <svg class="icon cap-icon-mute" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                                        </button>
+                                        <input type="range" class="cap-volume" id="capEditorVolume" min="0" max="1" step="0.01" value="1">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- QoL: Batas Maksimal Mendengarkan Audio -->
+                            <div class="form-group" style="margin-top: 16px; margin-bottom: 0;">
+                                <label class="form-label">Maksimal Mendengarkan</label>
+                                <select class="form-select" id="selectMaxPutarAudio">
+                                    <option value="1">1 Kali</option>
+                                    <option value="2">2 Kali</option>
+                                    <option value="unlimited">Tanpa Batas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan (QoL Counter & Val) -->
+                        <div class="form-group" style="margin-bottom: 24px;">
+                            <label class="form-label">Pertanyaan</label>
+                            <textarea id="inputPertanyaan" class="form-control" style="min-height: 120px;" placeholder="Tuliskan pertanyaan di sini..."></textarea>
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div class="error-msg" id="errPertanyaan"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Pertanyaan wajib diisi.</div>
+                                <div class="char-counter" id="countPertanyaan">0 / 5000 karakter</div>
+                            </div>
+                            
+                            <!-- Tambahan Gambar Soal (Konsisten dengan Audio) -->
+                            <div style="margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 16px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                    <label class="form-label" style="margin-bottom: 0;">Gambar Soal</label>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="font-size: 0.8rem; color: var(--text-muted);">Posisi:</span>
+                                        <select id="selectImgPosition" class="form-select" style="padding: 4px 8px; font-size: 0.8rem; width: auto; min-width: 160px; height: auto;">
+                                            <option value="bawah">Di bawah pertanyaan</option>
+                                            <option value="atas">Di atas pertanyaan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Dropzone Gambar -->
+                                <input type="file" id="imgFileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none">
+                                <div class="dropzone-area" id="imgUploadArea" onclick="document.getElementById('imgFileInput').click()">
+                                    <svg class="icon icon-lg" style="color: var(--primary);" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                    <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">Drag & Drop file gambar ke sini</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">atau klik untuk memilih file (JPG, PNG, WEBP Max 2MB)</div>
+                                    <button type="button" class="btn btn-outline" style="margin-top: 4px;" onclick="event.stopPropagation(); document.getElementById('imgFileInput').click()">Pilih Gambar</button>
+                                </div>
+                                <div class="error-msg" id="errImg"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Format file tidak didukung. Gunakan JPG, PNG, atau WEBP.</div>
+                                
+                                <!-- Preview Gambar -->
+                                <div class="audio-preview" id="imgPreviewArea" style="display: none; flex-direction: column; align-items: flex-start; gap: 12px;">
+                                    <div style="width: 100%; text-align: center; background: var(--hover-bg); padding: 12px; border-radius: var(--radius-sm); border: 1px dashed var(--border);">
+                                        <img id="imgPreviewImg" src="" alt="Preview Gambar" style="max-width: 100%; max-height: 250px; border-radius: 4px;">
+                                    </div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                                        <div style="display: flex; flex-direction: column; min-width: 0;">
+                                            <span style="font-weight: 600; font-size: 0.9rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; display: inline-block;" id="imgFileName">-</span>
+                                            <span style="font-size: 0.75rem; color: var(--text-muted);" id="imgFileMeta">-</span>
+                                        </div>
+                                        <div style="display: flex; gap: 8px;">
+                                            <button type="button" class="btn btn-ghost" onclick="document.getElementById('imgFileInput').click()">Ganti</button>
+                                            <button type="button" class="btn btn-danger-ghost" onclick="removeImage()">Hapus</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Container Pilihan Ganda -->
+                        <div id="pgContainer">
+                            <label class="form-label">Pilihan Jawaban <span style="font-weight: 400; color: var(--text-muted); font-size: 0.8rem; margin-left: 8px;">(Pilih radio button untuk jawaban benar)</span></label>
+                            <div class="error-msg" id="errPg"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Minimal isi 2 pilihan jawaban & pilih jawaban yang benar.</div>
+                            
+                            <div class="choices-container" id="choicesContainer">
+                                <!-- Opsi Jawaban dirender secara dinamis oleh JavaScript -->
+                            </div>
+
+                            <button type="button" class="btn btn-outline" style="margin-top: 16px; border-style: dashed; width: 100%; justify-content: center;" onclick="tambahOpsi()">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Tambah Opsi
+                            </button>
+                        </div>
+
+                        <!-- Container Essay -->
+                        <div id="essayContainer" style="display: none;">
+                            <!-- Info: Soal Essay dinilai manual oleh Sensei -->
+                            <div style="display: flex; align-items: flex-start; gap: 10px; background-color: var(--bg-info); border: 1px solid var(--info); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px;">
+                                <svg class="icon icon-sm" style="color: var(--info); flex-shrink: 0; margin-top: 1px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="8"></line><line x1="12" y1="12" x2="12" y2="16"></line></svg>
+                                <div style="font-size: 0.82rem; color: var(--text-main); line-height: 1.5;">
+                                    <strong style="color: var(--info);">Penilaian Manual oleh Sensei</strong><br>
+                                    Soal Essay <strong>tidak dinilai secara otomatis</strong>. Jawaban peserta akan dikoreksi dan diberi nilai oleh Sensei setelah ujian selesai.
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Jawaban (Panduan Koreksi)</label>
+                                <textarea id="inputEssay" class="form-control" style="min-height: 100px;" placeholder="Tuliskan kata kunci atau panduan jawaban yang benar..."></textarea>
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <div class="char-counter" id="countEssay">0 / 5000 karakter</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2" style="margin-top: 24px;">
+                            <div class="form-group">
+                                <label class="form-label">Pembahasan (Opsional)</label>
+                                <textarea id="inputPembahasan" class="form-control" style="min-height: 80px;" placeholder="Penjelasan jawaban..."></textarea>
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <div class="char-counter" id="countPembahasan">0 / 5000 karakter</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nilai / Bobot Soal</label>
+                                <input id="inputNilai" type="text" inputmode="decimal" class="form-control" value="10" placeholder="Contoh: 3,75">
+                                <div class="error-msg" id="errNilai"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg> Format nilai tidak valid. Gunakan koma untuk desimal, misal 3,75.</div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Nav Buttons -->
+                        <div style="margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--border); display: flex; gap: 12px; align-items: center; justify-content: space-between;">
+                            <button class="btn btn-primary" id="btnPrevSoal" onclick="prevSoal()">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                Sebelumnya
+                            </button>
+                            <button class="btn btn-success" style="flex: 1; justify-content: center; box-shadow: var(--shadow-sm);" onclick="tambahSoal()">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Tambah Soal
+                            </button>
+                            <button class="btn btn-primary" id="btnNextSoal" onclick="nextSoal()">
+                                Selanjutnya
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Modal Keyboard Shortcut -->
+    <div class="shortcut-modal-overlay" id="shortcutModal" onclick="handleShortcutOverlayClick(event)">
+        <div class="shortcut-modal">
+            <div class="shortcut-modal-header">
+                <div class="shortcut-modal-title">
+                    <div class="modal-icon-wrap" style="display: flex; align-items: center; justify-content: center;">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2" ry="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h.01M16 14h.01M6 14h.01M12 14h4"></path></svg>
+                    </div>
+                    Keyboard Shortcut
+                </div>
+                <button class="btn btn-ghost" style="padding: 6px;" onclick="closeShortcutModal()">
+                    <svg class="icon icon-md" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="shortcut-list">
+                <div class="shortcut-item">
+                    <div class="shortcut-desc">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        Simpan perubahan
+                    </div>
+                    <div class="shortcut-keys">
+                        <span class="kbd">Ctrl</span>
+                        <span class="kbd-plus">+</span>
+                        <span class="kbd">S</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <div class="shortcut-desc">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Duplikasi soal yang dipilih
+                    </div>
+                    <div class="shortcut-keys">
+                        <span class="kbd">Ctrl</span>
+                        <span class="kbd-plus">+</span>
+                        <span class="kbd">D</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <div class="shortcut-desc">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+                        Undo perubahan terakhir
+                    </div>
+                    <div class="shortcut-keys">
+                        <span class="kbd">Ctrl</span>
+                        <span class="kbd-plus">+</span>
+                        <span class="kbd">Z</span>
+                    </div>
+                </div>
+            </div>
+            <div class="shortcut-disclaimer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span><strong>Tips:</strong> Gunakan keyboard shortcut untuk mempercepat proses pembuatan dan pengeditan soal.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Peringatan Navigasi -->
+    <div class="modal-overlay" id="confirmNavModal">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <svg class="icon" style="width: 32px; height: 32px; stroke-width: 2.5px;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <h3 class="modal-title">Apakah Anda yakin?</h3>
+            <p class="modal-desc">Data soal atau ujian yang belum Anda klik tombol "Simpan" di pojok kanan atas tidak akan tersimpan. Yakin ingin meninggalkan halaman ini?</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="btnCancelNav">Batal</button>
+                <button class="btn btn-danger" id="btnConfirmNav">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal QoL: Konfirmasi Hapus Soal -->
+    <div class="modal-overlay" id="deleteConfirmModal">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <svg class="icon" style="width: 32px; height: 32px; stroke-width: 2.5px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </div>
+            <h3 class="modal-title">Hapus soal?</h3>
+            <p class="modal-desc">Soal yang dihapus tidak dapat dikembalikan. Anda yakin ingin menghapus soal ini secara permanen?</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeDeleteConfirmModal()">Batal</button>
+                <button class="btn btn-danger" onclick="executeHapusSoal()">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal QoL: Preview Ujian -->
+    <div class="modal-overlay" id="previewModal">
+        <div class="modal-card preview-modal-card">
+            <div class="preview-header">
+                <div>
+                    <h2 class="modal-title" style="margin: 0;" id="previewTitle">Preview Ujian</h2>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Tampilan ini bersifat read-only. Mensimulasikan pandangan peserta ujian.</div>
+                </div>
+                <button class="btn btn-ghost" style="padding: 8px; align-self: flex-start;" onclick="closePreviewModal()">
+                    <svg class="icon icon-md" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="preview-body" id="previewBody">
+                <!-- Konten dinamis dari JS -->
+            </div>
+            <div style="padding: 16px 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--surface); z-index: 10;">
+                <button class="btn btn-outline" id="btnPrevPreview" onclick="prevPreviewSoal()">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    Sebelumnya
+                </button>
+                <div style="font-weight: 600; color: var(--text-muted); font-size: 0.9rem;" id="previewProgress">Soal 1 dari 5</div>
+                <button class="btn btn-primary" id="btnNextPreview" onclick="nextPreviewSoal()">
+                    Berikutnya
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal QoL: Checklist Kesiapan Publish -->
+    <div class="modal-overlay" id="publishChecklistModal">
+        <div class="modal-card checklist-modal-card" id="publishChecklistCard">
+            <div class="modal-icon" id="publishChecklistIcon">
+                <svg class="icon" style="width: 32px; height: 32px; stroke-width: 2.5px;" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </div>
+            <h3 class="modal-title" id="publishChecklistTitle">Memeriksa Kesiapan Publish...</h3>
+            <p class="modal-desc" id="publishChecklistDesc" style="display: none;"></p>
+            <ul class="checklist-list" id="publishChecklistList" style="display: none;"></ul>
+            <div class="modal-actions" id="publishChecklistActions" style="display: none;">
+                <button class="btn btn-primary" style="flex: none; width: 100%;" onclick="closePublishChecklistModal()">Mengerti, Saya Akan Perbaiki</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../assets/js/theme.js"></script>
+    <script src="editor.js" defer></script>
+</body>
+</html>

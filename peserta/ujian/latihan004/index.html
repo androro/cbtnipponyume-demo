@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAL NGUYEN 4 - Latihan Soal SSW PM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+JP:wght@100..900&display=swap');
+        :root {
+            /* Dynamic variables for Accent Color */
+            --primary-color: #638c2b;
+            --primary-color-rgb: 99, 140, 43;
+            --primary-light: rgba(var(--primary-color-rgb), 0.1);
+
+            /* Danger color */
+            --danger-color: #d32f2f;
+            --danger-light: rgba(211, 47, 47, 0.1);
+
+            /* Flag (Ragu-ragu) color */
+            --flag-color: #f9a825;
+            --flag-light: rgba(249, 168, 37, 0.15);
+
+            /* Base Canvas */
+            --html-bg: #ffffff;
+            
+            /* Latar belakang (Light Mode) */
+            --bg-color: rgba(var(--primary-color-rgb), 0.08);
+
+            /* Glassmorphism Variables Light */
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: rgba(0, 0, 0, 0.06);
+            --glass-warning-bg: rgba(253, 236, 234, 0.75);
+
+            /* Light Theme Default Variables */
+            --card-bg: #ffffff;
+            --text-color: #202124;
+            --text-muted: #5f6368;
+            --border-color: #dadce0;
+            --hover-bg: rgba(var(--primary-color-rgb), 0.05);
+            --table-th-bg: #f1f3f4;
+            --correct-bg: #e6f4ea;
+            --correct-text: #137333;
+            --wrong-bg: #fce8e6;
+            --wrong-text: #c5221f;
+            --overlay-bg: rgba(0,0,0,0.4);
+            --sidebar-bg: #ffffff;
+        }
+
+        body.dark-mode {
+            /* Base Canvas Mode Gelap */
+            --html-bg: #121212;
+            
+            /* Latar belakang mode gelap */
+            --bg-color: #121212;
+
+            /* Danger Colors Dark */
+            --danger-color: #ef5350;
+            --danger-light: rgba(239, 83, 80, 0.1);
+
+            /* Flag Colors Dark */
+            --flag-color: #fbc02d;
+            --flag-light: rgba(251, 192, 45, 0.2);
+
+            /* Glassmorphism Variables Dark */
+            --glass-bg: rgba(30, 30, 30, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: rgba(0, 0, 0, 0.2);
+            --glass-warning-bg: rgba(197, 34, 31, 0.25);
+
+            /* Dark Theme Variables */
+            --card-bg: #1e1e1e;
+            --text-color: #e8eaed;
+            --text-muted: #9aa0a6;
+            --border-color: #3c4043;
+            --hover-bg: rgba(255, 255, 255, 0.05); 
+            --table-th-bg: #2d2d30;
+            --correct-bg: rgba(19, 115, 51, 0.2);
+            --correct-text: #81c995;
+            --wrong-bg: rgba(197, 34, 31, 0.2);
+            --wrong-text: #f28b82;
+            --overlay-bg: rgba(0,0,0,0.6);
+            --sidebar-bg: #1e1e1e;
+        }
+
+        html {
+            background-color: var(--html-bg);
+            transition: background-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', 'Roboto', 'Noto Sans JP', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px 10px;
+            min-height: 100vh;
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        .top-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            pointer-events: none; 
+        }
+
+        .top-bar > * {
+            pointer-events: auto; 
+        }
+        
+        .left-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Glassmorphism Elements */
+        .glass-btn {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            color: var(--primary-color);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--glass-shadow);
+            transition: all 0.2s ease;
+        }
+
+        .glass-btn:hover {
+            background-color: var(--primary-light);
+            transform: scale(1.05);
+        }
+
+        .timer-box {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            color: var(--primary-color);
+            padding: 6px 16px 6px 12px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px var(--glass-shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .timer-box.warning {
+            color: #d93025;
+            border-color: rgba(217, 48, 37, 0.3);
+            background-color: var(--glass-warning-bg);
+            animation: softPulse 1.5s infinite alternate;
+        }
+
+        @keyframes softPulse {
+            from { box-shadow: 0 4px 10px rgba(217,48,37,0.1); }
+            to { box-shadow: 0 4px 15px rgba(217,48,37,0.25); transform: translateY(-1px); }
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1s linear, stroke 0.5s ease;
+        }
+
+        /* Enforce Fullscreen Overlay */
+        .cheat-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .cheat-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cheat-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 85%;
+            width: 380px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            color: var(--text-color);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cheat-overlay.active .cheat-box {
+            transform: scale(1);
+        }
+
+        /* Generic App Modal System */
+        .app-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: var(--overlay-bg);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .app-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .app-modal-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            width: 320px;
+            max-width: 85%;
+            text-align: center;
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px var(--glass-shadow);
+            color: var(--text-color);
+        }
+
+        .app-modal-overlay.active .app-modal-box {
+            transform: scale(1);
+        }
+
+        .app-modal-icon {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .app-modal-title {
+            margin: 0 0 12px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .app-modal-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .app-modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .app-modal-btn {
+            flex: 1;
+            padding: 12px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .app-modal-btn.cancel {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .app-modal-btn.cancel:hover {
+            background: var(--hover-bg);
+        }
+
+        .app-modal-btn.confirm {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px var(--primary-light);
+        }
+
+        .app-modal-btn.confirm:hover {
+            filter: brightness(0.9);
+            transform: translateY(-1px);
+        }
+
+        .app-modal-box.danger .app-modal-icon {
+            color: var(--danger-color);
+        }
+
+        .app-modal-box.danger .app-modal-btn.confirm {
+            background: var(--danger-color);
+            box-shadow: 0 4px 10px var(--danger-light);
+        }
+
+        /* Calculator Modal Styles */
+        .calc-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: var(--overlay-bg);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .calc-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .calc-modal {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            width: 280px;
+            z-index: 2001;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px var(--glass-shadow);
+        }
+
+        .calc-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .calc-display-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 15px;
+            text-align: right;
+            margin-bottom: 15px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 75px;
+        }
+
+        .calc-history {
+            font-size: 14px;
+            color: var(--text-muted);
+            min-height: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            margin-bottom: 4px;
+        }
+
+        .calc-main {
+            font-size: 32px;
+            color: var(--text-color);
+            overflow-x: auto;
+            white-space: nowrap;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 0;
+            font-size: 18px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .calc-btn:hover {
+            background: var(--hover-bg);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .calc-btn.op {
+            color: var(--primary-color);
+            font-weight: bold;
+            background: var(--primary-light);
+            border-color: transparent;
+        }
+        
+        .calc-btn.op:hover {
+            filter: brightness(0.95);
+        }
+
+        .calc-btn.eq {
+            background: var(--primary-color);
+            color: white;
+            border-color: transparent;
+        }
+
+        .calc-btn.eq:hover {
+            filter: brightness(0.9);
+            color: white;
+        }
+
+        /* Sidebar Menu Styles */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: var(--overlay-bg);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0; left: -320px; width: 300px; height: 100vh;
+            background: var(--glass-bg); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border-right: 1px solid var(--glass-border); 
+            z-index: 1000;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+
+        .sidebar.active { left: 0; }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex; justify-content: space-between; align-items: center;
+            background-color: transparent; 
+            color: var(--text-color); 
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-header h2 { margin: 0; font-size: 16px; font-weight: 600; }
+        
+        .close-btn { 
+            background: none; border: none; color: var(--text-color); 
+            font-size: 24px; cursor: pointer; padding: 0; line-height: 1; 
+        }
+
+        .sidebar-content { padding: 20px; overflow-y: auto; flex-grow: 1; }
+
+        /* Gaya Tombol Kartu Sidebar */
+        .sidebar-card-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            background: transparent;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .sidebar-card-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-card-btn .icon-wrapper {
+            margin-top: 2px;
+            display: flex;
+            transition: color 0.2s;
+        }
+
+        .sidebar-card-btn .icon-wrapper svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .sidebar-card-btn .text-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-card-btn strong {
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .sidebar-card-btn span {
+            font-size: 11px;
+            line-height: 1.4;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .sidebar-card-primary {
+            border: 1px solid var(--primary-light);
+            background-color: var(--primary-light);
+            margin-bottom: 24px; 
+        }
+
+        .sidebar-card-primary .icon-wrapper { color: var(--primary-color); }
+        .sidebar-card-primary strong { color: var(--primary-color); }
+        .sidebar-card-primary:hover { background: var(--primary-color); border-color: var(--primary-color); }
+        .sidebar-card-primary:hover .icon-wrapper,
+        .sidebar-card-primary:hover strong,
+        .sidebar-card-primary:hover span { color: #ffffff; }
+
+        .sidebar-card-danger { border: 1px solid var(--danger-light); }
+        .sidebar-card-danger .icon-wrapper { color: var(--danger-color); }
+        .sidebar-card-danger strong { color: var(--danger-color); }
+        .sidebar-card-danger:hover { background: var(--danger-color); border-color: var(--danger-color); }
+        .sidebar-card-danger:hover .icon-wrapper,
+        .sidebar-card-danger:hover strong,
+        .sidebar-card-danger:hover span { color: #ffffff; }
+
+        /* Grid Navigasi Soal */
+        .sidebar-grid-title {
+            font-size: 13px; color: var(--text-muted); margin-bottom: 12px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .sidebar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+        .grid-item {
+            display: flex; justify-content: center; align-items: center;
+            aspect-ratio: 1; background-color: var(--card-bg);
+            border: 1px solid var(--border-color); border-radius: 6px;
+            color: var(--text-color); text-decoration: none; font-size: 14px;
+            font-weight: 500; transition: all 0.2s;
+        }
+        .grid-item:hover { background-color: var(--primary-light); border-color: var(--primary-color); color: var(--primary-color); }
+        
+        .grid-item.answered { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+        /* Flagged overrides answered visually */
+        .grid-item.flagged { background-color: var(--flag-color); color: white; border-color: var(--flag-color); }
+        .grid-item.active-question { border: 2px solid var(--primary-color); transform: scale(1.05); font-weight: bold; }
+
+        /* Settings in Sidebar */
+        .settings-container { border-top: 1px solid var(--border-color); padding-top: 20px; }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; color: var(--text-color); font-size: 14px; font-weight: 500; }
+        .setting-item-col { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary-color); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .color-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .color-btn { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.2s; }
+        .color-btn:hover { transform: scale(1.1); }
+        .color-picker { width: 28px; height: 28px; padding: 0; border: none; border-radius: 50%; cursor: pointer; overflow: hidden; background: none; }
+        .color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-picker::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: background-color 0.3s, border-color 0.3s, box-shadow 0.2s;
+            scroll-margin-top: 80px; 
+        }
+
+        .header-card { border-top: 8px solid var(--primary-color); }
+        .header-card h1 { font-size: 22px; margin-top: 0; margin-bottom: 8px; font-weight: 600; color: var(--text-color); }
+        .header-card p { color: var(--text-muted); margin: 0; font-size: 14px; }
+
+        .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        .question-number { font-weight: 600; color: var(--primary-color); font-size: 15px; }
+        .question-title { font-size: 15px; margin-bottom: 20px; color: var(--text-color); line-height: 1.6; }
+        .points { color: var(--text-muted); font-size: 13px; font-weight: 500; background: var(--table-th-bg); padding: 4px 8px; border-radius: 4px; }
+
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-color); transition: all 0.2s; }
+        .option-label:hover { background-color: var(--hover-bg); border-color: var(--primary-color); }
+        .option-label.selected { background-color: var(--primary-light); border-color: var(--primary-color); }
+
+        input[type="radio"] { margin-top: 3px; accent-color: var(--primary-color); width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; }
+        ruby { ruby-position: over; }
+        rt { font-size: 0.65em; color: var(--text-muted); }
+
+        /* Bottom Navigation Buttons */
+        .bottom-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; padding-bottom: 40px; }
+        .btn-nav { flex: 1; background-color: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); padding: 14px 20px; font-size: 14px; font-weight: 500; border-radius: 8px; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); text-align: center; }
+        .btn-nav:hover { background-color: var(--hover-bg); border-color: var(--primary-color); color: var(--primary-color); }
+        .btn-primary { background-color: var(--primary-color); color: white; border: none; box-shadow: 0 4px 10px var(--primary-light); }
+        .btn-primary:hover { background-color: var(--primary-color); color: white; filter: brightness(0.9); transform: translateY(-2px); }
+
+        /* Button Ragu-ragu (Flag) Styles */
+        .btn-flag {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            background-color: var(--card-bg); /* Explicitly set the base background */
+        }
+        .btn-flag svg {
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+        }
+        
+        /* Remove hover confusion for inactive state */
+        .btn-flag:hover {
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--text-muted);
+        }
+        .btn-flag:hover svg {
+            color: var(--text-muted);
+        }
+
+        /* Active Flagged State: Solid Background, White Text & Icon, No Hover Effects */
+        .btn-flag.flagged,
+        .btn-flag.flagged:hover {
+            background-color: var(--flag-color) !important;
+            border-color: var(--flag-color) !important;
+            color: #ffffff !important;
+        }
+        .btn-flag.flagged svg,
+        .btn-flag.flagged:hover svg {
+            color: #ffffff !important;
+        }
+
+        /* Mobile adjustments for 3 buttons */
+        @media (max-width: 480px) {
+            .bottom-nav { gap: 8px; }
+            .btn-nav { padding: 12px 6px; font-size: 12px; }
+            .btn-flag { gap: 4px; }
+        }
+
+        /* Result Styles */
+        .result-header { text-align: center; }
+        .score-display { font-size: 36px; font-weight: 700; color: var(--primary-color); margin: 12px 0; }
+        .feedback-box { margin-top: 16px; padding: 14px; border-radius: 6px; font-size: 14px; display: none; }
+        .feedback-box.correct { display: block; background-color: var(--correct-bg); color: var(--correct-text); border-left: 4px solid var(--correct-text); }
+        .feedback-box.wrong { display: block; background-color: var(--wrong-bg); color: var(--wrong-text); border-left: 4px solid var(--wrong-text); }
+        .correct-answer-text { font-weight: 500; margin-top: 8px; display: block; }
+
+        /* Styles for Tables & Images */
+        .data-table { border-collapse: collapse; width: 100%; max-width: 300px; margin: 12px auto; background: var(--card-bg); color: var(--text-color); }
+        .data-table th, .data-table td { border: 1px solid var(--border-color); padding: 8px 12px; text-align: center; font-size: 14px; }
+        .data-table th { background-color: var(--table-th-bg); font-weight: 600; }
+        .img-container img { max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 8px; background-color: white; padding: 5px; box-sizing: border-box; }
+
+        /* Icon Helper Classes */
+        .svg-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMenu()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Pengaturan Tampilan</h2>
+            <button class="close-btn" onclick="toggleMenu()">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="sidebar-content">
+            
+            <button class="sidebar-card-btn sidebar-card-primary" id="sidebarHomeLink" onclick="window.location.href='https://latihansoalsswpengolahanmakanan.vercel.app'">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <div class="text-wrapper">
+                    <strong>Beranda</strong>
+                    <span>Kembali ke daftar paket latihan.</span>
+                </div>
+            </button>
+            
+            <div id="sidebarGridArea">
+                <div class="sidebar-grid-title">Navigasi Soal</div>
+                <div class="sidebar-grid" id="sidebarGrid">
+                    </div>
+            </div>
+
+            <div class="settings-container">
+                <div class="sidebar-grid-title">Tema Aplikasi</div>
+                <div class="setting-item">
+                    <span>Mode Gelap</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item setting-item-col" style="margin-bottom: 24px;">
+                    <span>Warna Aksen</span>
+                    <div class="color-options">
+                        <button class="color-btn" style="background: #638c2b;" onclick="applyAccentColor('#638c2b')" title="Hijau Prometric (Default)"></button>
+                        <button class="color-btn" style="background: #1a73e8;" onclick="applyAccentColor('#1a73e8')" title="Biru"></button>
+                        <button class="color-btn" style="background: #e53935;" onclick="applyAccentColor('#e53935')" title="Merah"></button>
+                        <button class="color-btn" style="background: #673ab7;" onclick="applyAccentColor('#673ab7')" title="Ungu"></button>
+                        <button class="color-btn" style="background: #f48fb1;" onclick="applyAccentColor('#f48fb1')" title="Pink"></button>
+                        <input type="color" class="color-picker" id="customColorPicker" value="#638c2b" onchange="applyAccentColor(this.value)" title="Pilih Warna Sendiri">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal-overlay" id="appModalOverlay">
+        <div class="app-modal-box" id="appModalBox">
+            <div class="app-modal-icon" id="appModalIcon"></div>
+            <h3 class="app-modal-title" id="appModalTitle">Judul</h3>
+            <p class="app-modal-desc" id="appModalDesc">Deskripsi</p>
+            <div class="app-modal-actions">
+                <button class="app-modal-btn cancel" id="appModalCancelBtn" style="display: none;">Batal</button>
+                <button class="app-modal-btn confirm" id="appModalConfirmBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cheat-overlay" id="cheatOverlay">
+        <div class="cheat-box">
+            <svg viewBox="0 0 24 24" width="50" height="50" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color: var(--danger-color); margin-bottom: 16px;">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <h3 style="margin-top: 0; font-size: 18px; color: var(--text-color);">Mode Layar Penuh Tidak Aktif</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;">
+                Mode layar penuh diperlukan selama latihan berlangsung. Aktifkan kembali mode layar penuh untuk melanjutkan latihan.
+            </p>
+            <button class="btn-nav btn-primary" style="padding: 12px 30px; width: 100%; border:none; border-radius:8px;" onclick="resumeFullscreen()">Aktifkan Layar Penuh</button>
+        </div>
+    </div>
+
+    <div class="calc-overlay" id="calcOverlay" onclick="toggleCalc()"></div>
+    <div class="calc-modal" id="calcModal">
+        <div class="calc-header">
+            <h3 style="margin:0; font-size:16px; font-weight:600;">Kalkulator</h3>
+            <button class="close-btn" style="color:var(--text-color);" onclick="toggleCalc()">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="calc-display-wrapper">
+            <div class="calc-history" id="calcHistory">&nbsp;</div>
+            <div class="calc-main" id="calcMain">0</div>
+        </div>
+        <div class="calc-grid">
+            <button class="calc-btn op" onclick="clearCalc()">C</button>
+            <button class="calc-btn op" onclick="inputCalc('()')">(&nbsp;)</button>
+            <button class="calc-btn op" onclick="inputCalc('%')">%</button>
+            <button class="calc-btn op" onclick="inputCalc('/')">÷</button>
+            
+            <button class="calc-btn" onclick="inputCalc('7')">7</button>
+            <button class="calc-btn" onclick="inputCalc('8')">8</button>
+            <button class="calc-btn" onclick="inputCalc('9')">9</button>
+            <button class="calc-btn op" onclick="inputCalc('*')">×</button>
+            
+            <button class="calc-btn" onclick="inputCalc('4')">4</button>
+            <button class="calc-btn" onclick="inputCalc('5')">5</button>
+            <button class="calc-btn" onclick="inputCalc('6')">6</button>
+            <button class="calc-btn op" onclick="inputCalc('-')">−</button>
+            
+            <button class="calc-btn" onclick="inputCalc('1')">1</button>
+            <button class="calc-btn" onclick="inputCalc('2')">2</button>
+            <button class="calc-btn" onclick="inputCalc('3')">3</button>
+            <button class="calc-btn op" onclick="inputCalc('+')">+</button>
+            
+            <button class="calc-btn" style="grid-column: span 2;" onclick="inputCalc('0')">0</button>
+            <button class="calc-btn" onclick="inputCalc('.')">.</button>
+            <button class="calc-btn eq" onclick="evalCalc()">=</button>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="top-bar" id="mainTopBar">
+            <div class="left-controls" style="pointer-events: auto;">
+                <button class="glass-btn" onclick="toggleMenu()" title="Buka Navigasi">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <button class="glass-btn" onclick="toggleCalc()" title="Buka Kalkulator">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="16" y1="14" x2="16" y2="14.01"></line>
+                        <line x1="16" y1="10" x2="16" y2="10.01"></line>
+                        <line x1="12" y1="10" x2="12" y2="10.01"></line>
+                        <line x1="12" y1="14" x2="12" y2="14.01"></line>
+                        <line x1="8" y1="10" x2="8" y2="10.01"></line>
+                        <line x1="8" y1="14" x2="8" y2="14.01"></line>
+                        <line x1="8" y1="18" x2="16" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="timerBox" class="timer-box" style="pointer-events: auto;">
+                <svg class="progress-ring" width="20" height="20" style="flex-shrink: 0;">
+                    <circle stroke="var(--border-color)" stroke-width="2.5" fill="transparent" r="8" cx="10" cy="10"/>
+                    <circle id="progressCircle" class="progress-ring__circle" stroke="var(--primary-color)" stroke-width="2.5" fill="transparent" r="8" cx="10" cy="10" stroke-dasharray="50.26" stroke-dashoffset="0" stroke-linecap="round"/>
+                </svg>
+                <span id="timerText" style="white-space: nowrap;">Belum dimulai</span>
+            </div>
+        </div>
+
+        <div id="appContent">
+            </div>
+    </div>
+
+    <script>
+               // --- CONSTANTS & DATA ---
+        const paketId = "paket004"; 
+        const resultKey = "sswResult_004"; 
+        const EXAM_DURATION_MINUTES = 70; 
+
+        const rawQuestions = [
+    {
+        id: 1,
+        question: `1. {物理的危害要因|ぶつりてききがいよういん}の{中|なか}で{代表的|だいひょうてき}な{物|もの}は{何|なん}ですか。{正|ただ}しいものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{石|いし}`,
+            `{虫|むし}`,
+            `ヒスタミン`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 2,
+        question: `2. {以下|いか}の{写真|しゃしん}は{何|なん}といいますか。{正|ただ}しいものを{選|えら}びなさい。<br><img src="assets/l004_11.png" alt="HACCPピラミッド" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 8px;">`,
+        points: `3.75 điểm`,
+        options: [
+            `HACCP による{安全管理|あんぜんかんり}`,
+            `HACCP による{衛生管理|えいせいかんり}`,
+            `{重要管理店|じゅうようかんりてん}の{確認|かくにん}`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 3,
+        question: `3. 5Sの{中|なか}で{清掃|せいそう}は{何|なん}ですか。{正|ただ}しいものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{要|い}らない{器具|きぐ}や{道具|どうぐ}をなくして、{必要|ひつよう}な{器具|きぐ}や{道具|どうぐ}だけにすること`,
+            `{器具|きぐ}や{道具|どうぐ}を、{必要|ひつよう}なときにすぐに{取|と}り{出|だ}せるようにすること。`,
+            `{設備|せつび}や{器具|きぐ}、{道具|どうぐ}を、{洗|あら}ったり、{磨|みが}いたり、{拭|ふ}いたりしてきれいな{状態|じょうたい}にすること。`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 4,
+        question: `4. {以下|いか}の{食|しょく}はアレルギーを{含|ふく}まるものはどれですか。{正|ただ}しいものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `<img src="assets/l004_06.jpeg" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="assets/l004_09.png" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="assets/l004_08.jpg" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 5,
+        question: `5. {特定原材料|とくていげんざいりょう}の{中|なか}で{表示|ひょうじ}を{推奨|すいしょう}する{物|もの}はどれですか。{間違|まちが}っているものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `<img src="assets/l004_07.jpeg" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="assets/l004_04.jpeg" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="assets/l004_05.jpg" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 6,
+        question: `6. 「ソラニン」はどこにありますか。`,
+        points: `3.75 điểm`,
+        options: [
+            `じゃがいもの{芽|め}`,
+            `いか`,
+            `じゃがいも`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 7,
+        question: `7. ボツリヌス{菌|きん}の{特徴|とくちょう}はなんですか。{正|ただ}しくないものをひとつえらびなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{熱|ねつ}に{強|つよ}い{芽胞|がほう}を{作|つく}る。`,
+            `{食品|しょくひん}の{中|なか}で{菌|きん}が{増|ふ}えて{毒|どく}`,
+            `{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}する。`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 8,
+        question: `8. ノロウイルスはどこにありますか。{謝|あやま}るものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{二枚貝|にまいがい}`,
+            `トイレ`,
+            `{腹痛|ふくつう}や{下痢|げり}`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 9,
+        question: `9. いつ{手洗|てあら}いしなければなりませんか。{謝|あやま}るものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{作業場|さぎょうば}で{作業|さぎょう}を{始|はじ}める{直前|ちょくぜん}`,
+            `{汚染作業区域|おせんさぎょうくいき}から{非汚染作業区域|ひおせんさぎょうくいき}に{移動|いどう}するとき`,
+            `{作業場|さぎょうば}に{入|はい}る{後|あと}`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 10,
+        question: `10. 「{清潔作業区域|せいけつさぎょうくいき}」では{何|なに}ができますか。{正|ただ}しいものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{下処理|したしょり}や{加熱調理|かねつちょうり}などの{作業中|さぎょうちゅう}の{食品|しょくひん}が、{作業前|さぎょうまえ}の{原材料|げんざいりょう}と{触|ふ}れないようにしなければいけません。`,
+            `{加熱|かねつ}や{薬剤|やくざい}による{殺菌|さっきん}が{終|お}わった{食品|しょくひん}を{取|と}り{扱|あつか}います。`,
+            `{原材料|げんざいりょう}の{受入|うけいれ}れなど、{作業場|さぎょうば}の{外|そと}から{持|も}ち{込|こ}まれた{原材料|げんざいりょう}などを{扱|あつか}う{区域|くいき}です。`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 11,
+        question: `11. {加熱調理|かねつちょうり}を{終|お}わった{食品|しょくひん}は、すぐに{冷|ひ}やすことが{重要|じゅうよう}です。どの{方法|ほうほう}を{使|つか}いますか。{謝|あやま}るものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{風|かぜ}をあてて{冷|ひ}やす{方法|ほうほう}`,
+            `{冷水|れいすい}で{冷|ひ}やす{方法|ほうほう}`,
+            `{冷凍|れいとう}で{冷|ひ}やす{方法|ほうほう}`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 12,
+        question: `12. {以下|いか}の{機会|きかい}が{何|なに}ができますか。{正|ただ}しいものを{選|えら}びなさい。<br><img src="assets/l004_01.jpg" alt="金属探知機" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 8px;">`,
+        points: `3.75 điểm`,
+        options: [
+            `{金属|きんぞく}`,
+            `ウイルス`,
+            `プラスチック`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 13,
+        question: `13. HACCPに{関|かん}する{記述|きじゅつ}について、{誤|あやま}っているものを1つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{食品衛生法|しょくひんえいせいほう}においても{重要視|じゅうようし}されており、{営業者|えいぎょうしゃ}の{自主管理手法|じしゅかんりしゅほう}として{導入|どうにゅう}・{普及|ふきゅう}がすすんでいる。`,
+            `{導入|どうにゅう}することで、{記録文書|きろくぶんしょ}の{作成|さくせい}および{保管|ほかん}を{省略|しょうりゃく}することが{出来|でき}る。`,
+            `できるだけ{凍結温度|とうけつおんど}を{低温|ていおん}にして、{短時間|たんじかん}で{凍結|とうけつ}する。`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 14,
+        question: `14. HACCPには7つの{原則|げんそく}があります。{間違|まちが}っている{原則|げんそく}を1つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{検証方法|けんしょうほうほう}の{設定|せってい}`,
+            `{管理基準|かんりきじゅん}の{設定|せってい}`,
+            `{施設基準|しせつきじゅん}の{設定|せってい}`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 15,
+        question: `15. HACCPは7{原則|げんそく}があります。{原則|げんそく}3は{何|なん}ですか。`,
+        points: `3.75 điểm`,
+        options: [
+            `{管理基準|かんりきじゅん}の{設定|せってい}`,
+            `{監視|かんし}（モニタリング）の{方法|ほうほう}の{設定|せってい}`,
+            `{記録|きろく}`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 16,
+        question: `16. 10℃{以下|いか}で{保存|ほぞん}する{原材料|げんざいりょう}について{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{野菜|やさい}`,
+            `{食肉|しょくにく}`,
+            `{生鮮魚介類|せいせんぎょかいるい}`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 17,
+        question: `17. ヒスタミンは、{保存状態|ほぞんじょうたい}が{悪|わる}いと{増|ふ}えるので、{原材料|げんざいりょう}として{受入|うけい}れた{魚|さかな}はなにをしますか。{謝|あやま}る{物|もの}を{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `すぐに{冷蔵|れいぞう}`,
+            `すぐ{冷凍|れいとう}`,
+            `ゆっくり{冷凍|れいとう}`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 18,
+        question: `18. サルモネラ{属菌|ぞくきん}の{特徴|とくちょう}はなんですか。{正|ただ}しものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{人|ひと}の{皮膚|ひふ}や{傷口|きずぐち}にいる。`,
+            `{体|からだ}の{中|なか}で{菌|きん}が{増|ふ}えて{発症|はっしょう}する`,
+            `{熱|ねつ}に{強|つよ}い{芽胞|がほう}を{作|つく}る`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 19,
+        question: `19. {作業|さぎょう}を{始|はじ}める{前|まえ}に{何|なん}の{症状|しょうじょう}を{確認|かくにん}しなければなりませんか。{間違|まちが}っている{原則|げんそく}を1つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{下痢|げり}、{発熱|はつねつ}`,
+            `{体重|たいじゅう}`,
+            `{吐|は}き{気|け}、{手指|てゆび}の{傷|きず}`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 20,
+        question: `20. {香水|こうすい}などは{食品製造工場|しょくひんせいぞうこうじょう}で{使用|しよう}を{禁止|きんし}される{理由|りゆう}は{何|なん}ですか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{食品|しょくひん}の{品質|ひんしつ}に{悪|わる}い{影響|えいきょう}があるため`,
+            `{香水|こうすい}は{物理危害要因|ぶつりきがいよういん}なので、{気|き}をつける`,
+            `{異物混入|いぶつこんにゅう}の{恐|おそ}れがあるため`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 21,
+        question: `21. {賞味期限|しょうみきげん}とは{何|なん}ですか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{原材料|げんざいりょう}を{使|つか}ってもいい{期間|きかん}の{最後|さいご}の{日|ひ}です`,
+            `{未開封|みかいふう}で{美味|おい}しく{食|た}べられる{期間|きかん}の{最後|さいご}の{日|ひ}です`,
+            `{未開封|みかいふう}で{食|た}べたり、{使|つか}ったりできる{期間|きかん}の{最後|さいご}の{日|ひ}です`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 22,
+        question: `22. {一般衛生管理|いっぱんえいせいかんり}は{何|なに}を{含|ふく}まれますか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `「{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理|えいせいかんり}」、「{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}」、「{原材料|げんざいりょう}・{食品|しょくひん}の{衛生管理|えいせいかんり}」`,
+            `「{施設|しせつ}、{設備|せつび}、{器具|きぐ}などの{衛生管理|えいせいかんり}」、「{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}」、「5{S管理|えすかんり}」`,
+            `「{作業者|さぎょうしゃ}の{衛生管理|えいせいかんり}」、「{原材料|げんざいりょう}・{食品|しょくひん}の{衛生管理|えいせいかんり}」、「{健康管理|けんこうかんり}」`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 23,
+        question: `23. 「つけない」は{何|なに}をしますか。{誤|あやま}るものをえらびなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{作業開始前|さぎょうかいしまえ}や{必要|ひつよう}なときに、{決|き}められたとおりに{手洗|てあら}いをします`,
+            `{機械|きかい}や{調理器具|ちょうりきぐ}は{洗浄|せんじょう}し、{殺菌|さっきん}します。`,
+            `30から40℃で{細菌|さいきん}の{増|ふ}え{方|かた}は{速|はや}くなります。`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 24,
+        question: `24. 「{先入|さきい}れ、{先出|さきだ}し」はどんなことですか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{消費期限|しょうひきげん}を{過|す}ぎた{食品|しょくひん}は{使|つか}わないこと`,
+            `{先|さき}に{納品|のうひん}されたものから{先|さき}に{使|つか}います`,
+            `{先|さき}に{来|き}た{原材料|げんざいりょう}は{食中毒|しょくちゅうどく}の{原因|げんいん}になる{可能性|かのうせい}があるので、{先|さき}に{捨|す}てる`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 25,
+        question: `25. {作業者|さぎょうしゃ}は{守|まも}らなければならないことについて{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{鼻|はな}が{詰|つ}まったので、{鼻|はな}をかんで、{作業|さぎょう}を{続|つづ}ける`,
+            `{作業中|さぎょうちゅう}{口|くち}の{周|まわ}りに{触|ふ}ってしまったら、{手洗|てあら}いを{行|おこな}い、{手袋|てぶくろ}を{交換|こうかん}する`,
+            `{時間|じかん}を{見|み}たいので、{腕時計|うでどけい}を{工場内|こうじょうない}に{持|も}ち{込|こ}んだ`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 26,
+        question: `26. {手袋|てぶくろ}とエプロンの{交換|こうかん}はいつ{行|おこな}いますか。{誤|あやま}るものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{殺菌済|さっきんず}みの{原材料|げんざいりょう}に{触|ふ}れるとき`,
+            `{取|と}り{扱|あつか}う{原材料|げんざいりょう}を{変|か}えるとき`,
+            `ダンボール{箱|ばこ}やコンテナに{触|ふ}れた{後|あと}、トイレに{行|い}く{前|まえ}`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 27,
+        question: `27. KYT はどの{意味|いみ}を{示|しめ}しているか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{潜在的|せんざいてき}な{危険|きけん}`,
+            `{危険予知訓練|きけんよちくんれん}`,
+            `{老働災害|ろうどうさいがい}の{訓練|くんれん}`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 28,
+        question: `28. {原材料|げんざいりょう}の{開封|かいふう}する{時|とき}、どんなことを{注意|ちゅうい}しなければなりませんか。{誤|あやま}るものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{切|き}れ{口|くち}と{切|き}れ{端|はし}があってないか{確認|かくにん}が{必要|ひつよう}です`,
+            `{開封|かいふう}した{袋|ふくろ}や{容器|ようき}の{切|き}れ{端|はし}がきれいにきられたか{確認|かくにん}する`,
+            `{食品|しょくひん}に{混入|こんにゅう}しないように{開封|かいふう}した{袋|ふくろ}や{容器|ようき}の{数|かず}と{切|き}れ{端|はし}の{数|かず}があっているか{確認|かくにん}する`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 29,
+        question: `29. ノロウイルスを{加熱|かねつ}でやっつけるためには、{原材料|げんざいりょう}や{食品|しょくひん}の{中心温度|ちゅうしんおんど}は{何度何分|なんどなんぷん}ですか。{正|ただ}しものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `85℃から90℃で90{秒以上|びょういじょう}`,
+            `{中心温度|ちゅうしんおんど} 120℃ 4{分以上|ふんいじょう}`,
+            `{中心温度|ちゅうしんおんど} 75℃ 1{分以上|ふんいじょう}`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 30,
+        question: `30. {薬剤|やくざい}の{濃度|のうど}と{処理時間|しょりじかん}について{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `200ppm で 5{分間以内|ふんかんいない}`,
+            `100ppm で 10{分間|ふんかん}`,
+            `100ppm で 8{分|ふん}`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 31,
+        question: `31. {食品製造工場|しょくひんせいぞうこうじょう}で{起|お}きる{労働災害|ろうどうさいがい}は一番{多|おお}いのは{何|なん}ですか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{転倒|てんとう}`,
+            `はさまれ`,
+            `{切|き}れ、こすれ`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 32,
+        question: `32. やけど{防止|ぼうし}する{保護具|ほごぐ}はどれですか。{誤|あやま}るものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `<img src="assets/l004_12.webp" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="assets/l004_10.jpg" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="assets/l004_03.jpg" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 33,
+        question: `33. {保護|ほご}メガネは{何|なに}ができますか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `{眼|め}のケガの{防止|ぼうし}`,
+            `{頭傷防止|とうしょうぼうし}`,
+            `{指|ゆび}の{切傷防止|きりきずぼうし}`
+        ],
+        correctIndex: 0
+    },
+    {
+        id: 34,
+        question: `34. {以下|いか}のマークの{意味|いみ}は{何|なん}ですか。{正|ただ}しいものを一つ{選|えら}びなさい。<br><img src="assets/l004_02.png" alt="走ることを禁止する標識" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 8px;">`,
+        points: `3.75 điểm`,
+        options: [
+            `{入|はい}ることを{禁止|きんし}する{標識|ひょうしき}`,
+            `{走|はし}ることを{禁止|きんし}する{標識|ひょうしき}`,
+            `{挟|はさ}まれる{危険|きけん}を{知|し}らせる{標識|ひょうしき}`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 35,
+        question: `35. これはなんのいみですか。<br><img src="../latihan003/assets/l003_09.jpg" alt="消火器" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 8px;">`,
+        points: `3.75 điểm`,
+        options: [
+            `{消火器|しょうかき}を{紹介|しょうかい}します`,
+            `{避難|ひなん}するための{非常口|ひじょうぐち}の{場所|ばしょ}を{知|し}らせる{標識|ひょうしき}`,
+            `{消火器|しょうかき}の{場所|ばしょ}を{知|し}らせる{標識|ひょうしき}`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 36,
+        question: `36. 「{落|お}ちる」{災害|さいがい}の{原因|げんいん}はなんですか。ただしいものを{選|えら}びなさい。<br><img src="../latihan003/assets/l003_07.webp" alt="落ちる災害" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 8px;">`,
+        points: `3.75 điểm`,
+        options: [
+            `{脚立|きゃたつ}が{動|うご}いてバランスを{崩|くず}して、{落|お}ちそうになった`,
+            `{脚立|きゃたつ}の「{開|ひら}き{止|ど}め{金具|かなぐ}」をセットしていなかった`,
+            `{脚立|きゃたつ}は、{必|かなら}ず「{開|ひら}き{止|ど}め{金具|かなぐ}」をセットして{使|つか}う`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 37,
+        question: `37. 「やけど」{災害|さいがい}の{対策|たいさく}はなんですか。<br><img src="../latihan002/assets/l002_6.webp" alt="やけど災害" style="max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 8px;">`,
+        points: `3.75 điểm`,
+        options: [
+            `{鉄板|てっぱん}の{温度|おんど}を{確認|かくにん}しないで{素手|すで}で{運|はこ}ぼうとした。`,
+            `{鉄板|てっぱん}が{高温|こうおん}であることが{分|わ}からないで{素手|すで}で{触|さわ}りそうになった`,
+            `{鉄板|てっぱん}、{鍋|なべ}、{釜|かま}などを{持|も}って{運|はこ}ぶときは、{保護手袋|ほごてぶくろ}を{着用|ちゃくよう}する`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 38,
+        question: `38. 「{腰痛|ようつう}」{災害|さいがい}の【{状況|じょうきょう}】はどれですか。{正|ただ}しいものを{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `<img src="../latihan002/assets/l002_4.png" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="../latihan003/assets/l003_03.png" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`,
+            `<img src="../latihan002/assets/l002_5.png" alt="写真" style="max-width: 100px; height: auto; border-radius: 4px;">`
+        ],
+        correctIndex: 1
+    },
+    {
+        id: 39,
+        question: `39. {次亜塩素酸|じあえんそさん}ナトリウム 10.2CC と{水|みず} 1.5L で、{濃度|のうど}が 250ppm の{殺菌|さっきん}えきを{作|つく}ります。{同|おな}じ{次亜塩素酸|じあえんそさん}ナトリウム 10.2CC で、{濃度|のうど}が 50ppm の{殺菌液|さっきんえき}を{作|つく}る{場合|ばあい}、{水|みず}は{何|なん}L{必要|ひつよう}ですか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `0.75L`,
+            `3L`,
+            `7.5L`
+        ],
+        correctIndex: 2
+    },
+    {
+        id: 40,
+        question: `40. 450g のうどんは 300g{小麦粉|こむぎこ}が{必要|ひつよう}です。{同|おな}じ{配合|はいごう}で{作|つく}るときに 9kg のうどんを{作|つく}りたいときには{小麦粉|こむぎこ}は{何|なん}kg が{必要|ひつよう}ですか。{正|ただ}しいものを一つ{選|えら}びなさい。`,
+        points: `3.75 điểm`,
+        options: [
+            `4kg`,
+            `5kg`,
+            `6kg`
+        ],
+        correctIndex: 2
+    }
+];
+
+        
+        const appContainer = document.getElementById('appContent');
+        let timerInterval = null;
+        let isSubmittingExam = false;
+
+        // --- TAMENG PELINDUNG LOCALSTORAGE ---
+        const SafeStorage = {
+            get: function(key) {
+                try { return localStorage.getItem(key); } catch(e) { return null; }
+            },
+            set: function(key, value) {
+                try { localStorage.setItem(key, value); } catch(e) {}
+            },
+            remove: function(key) {
+                try { localStorage.removeItem(key); } catch(e) {}
+            }
+        };
+
+        // --- State Management Progress Terpusat ---
+        let progressData = {};
+        const savedData = SafeStorage.get('sswProgress');
+        if (savedData) {
+            try {
+                progressData = JSON.parse(savedData);
+            } catch(e) {}
+        }
+
+        if (!progressData[paketId]) {
+            progressData[paketId] = {
+                status: "belum", 
+                score: 0,
+                answered: 0,
+                total: rawQuestions.length,
+                lastAccess: new Date().toISOString(),
+                answers: {},
+                flags: {}, // Fitur Ragu-ragu
+                endTime: null,
+                lastQuestion: 1
+            };
+        } else {
+            progressData[paketId].total = rawQuestions.length; 
+            if (!progressData[paketId].flags) progressData[paketId].flags = {};
+        }
+
+        let currentPacket = progressData[paketId];
+        let userAnswers = currentPacket.answers || {};
+
+        function saveProgressData() {
+            currentPacket.lastAccess = new Date().toISOString();
+            currentPacket.answers = userAnswers;
+            currentPacket.answered = Object.keys(userAnswers).length;
+            progressData[paketId] = currentPacket;
+            SafeStorage.set('sswProgress', JSON.stringify(progressData));
+        }
+
+        // --- Fitur Jam Global ---
+        setInterval(() => {
+            const nowTime = new Date();
+            const hh = String(nowTime.getHours()).padStart(2, '0');
+            const mm = String(nowTime.getMinutes()).padStart(2, '0');
+            const formattedClock = `${hh}:${mm}`;
+            const timerTextElement = document.getElementById('timerText');
+
+            if (currentPacket.status === "belum") {
+                if (timerTextElement) timerTextElement.innerHTML = `Belum dimulai &bull; ${formattedClock}`;
+            } else if (currentPacket.status === "selesai") {
+                if (timerTextElement) timerTextElement.innerHTML = `Selesai &bull; ${formattedClock}`;
+            }
+            // Jika "sedang", fungsi updateTimerDisplay dari startTimer yang akan meng-handle 
+            // agar tetap sinkron secara sempurna dengan countdown.
+        }, 1000);
+
+        // --- Appearance & Settings Logic ---
+        function hexToRgb(hex) {
+            var shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+            hex = hex.replace(shorthandRegex, function(m, r, g, b) { return r + r + g + g + b + b; });
+            var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : null;
+        }
+
+        function applyAccentColor(hexCode) {
+            document.documentElement.style.setProperty('--primary-color', hexCode);
+            const rgb = hexToRgb(hexCode);
+            if(rgb) document.documentElement.style.setProperty('--primary-color-rgb', rgb);
+            SafeStorage.set('sswAccentColor', hexCode);
+            document.getElementById('customColorPicker').value = hexCode;
+        }
+
+        function toggleDarkMode(isDark) {
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                SafeStorage.set('sswTheme', 'dark');
+            } else {
+                document.body.classList.remove('dark-mode');
+                SafeStorage.set('sswTheme', 'light');
+            }
+        }
+
+        function loadSavedSettings() {
+            const savedColor = SafeStorage.get('sswAccentColor');
+            if (savedColor) applyAccentColor(savedColor);
+            
+            const savedTheme = SafeStorage.get('sswTheme');
+            if (savedTheme === 'dark') {
+                document.getElementById('darkModeToggle').checked = true;
+                toggleDarkMode(true);
+            }
+        }
+
+        // --- SISTEM MODAL REUSABLE ---
+        let currentModalCallback = null;
+        function openAppModal(options) {
+            const overlay = document.getElementById('appModalOverlay');
+            const box = document.getElementById('appModalBox');
+            
+            document.getElementById('appModalTitle').innerText = options.title || 'Informasi';
+            document.getElementById('appModalDesc').innerHTML = options.message || '';
+            
+            if (options.icon) {
+                document.getElementById('appModalIcon').innerHTML = options.icon;
+            } else {
+                document.getElementById('appModalIcon').innerHTML = `<svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+            }
+
+            const cancelBtn = document.getElementById('appModalCancelBtn');
+            if (options.cancelText) {
+                cancelBtn.style.display = 'block';
+                cancelBtn.innerText = options.cancelText;
+            } else {
+                cancelBtn.style.display = 'none';
+            }
+            
+            const confirmBtn = document.getElementById('appModalConfirmBtn');
+            confirmBtn.innerText = options.confirmText || 'OK';
+
+            if (options.dangerMode) {
+                box.classList.add('danger');
+            } else {
+                box.classList.remove('danger');
+            }
+
+            currentModalCallback = options.onConfirm || null;
+            overlay.classList.add('active');
+        }
+
+        function closeAppModal() {
+            document.getElementById('appModalOverlay').classList.remove('active');
+            currentModalCallback = null;
+        }
+
+        document.getElementById('appModalCancelBtn').addEventListener('click', closeAppModal);
+        document.getElementById('appModalConfirmBtn').addEventListener('click', () => {
+            if (currentModalCallback) currentModalCallback();
+            closeAppModal();
+        });
+        
+        // --- Sidebar & UI Updates ---
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+        
+        function updateSidebarVisibility() {
+            const isOngoing = currentPacket.status === "sedang";
+            const isResult = currentPacket.status === "selesai";
+            
+            const gridArea = document.getElementById('sidebarGridArea');
+            const homeLink = document.getElementById('sidebarHomeLink');
+            
+            if (isOngoing && !isResult) {
+                if(gridArea) gridArea.style.display = 'block';
+                if(homeLink) homeLink.style.display = 'none'; 
+            } else if (isResult) {
+                if(gridArea) gridArea.style.display = 'none';
+                if(homeLink) homeLink.style.display = 'flex'; 
+            } else {
+                if(gridArea) gridArea.style.display = 'none';
+                if(homeLink) homeLink.style.display = 'flex'; 
+            }
+        }
+
+        // --- Timer Logic ---
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            const durationMs = EXAM_DURATION_MINUTES * 60 * 1000;
+            
+            if (!currentPacket.endTime) {
+                currentPacket.endTime = Date.now() + durationMs;
+                saveProgressData();
+            }
+
+            const timerTextElement = document.getElementById('timerText');
+            const progressCircle = document.getElementById('progressCircle');
+            const timerBox = document.getElementById('timerBox');
+            const circumference = 2 * Math.PI * 8; 
+
+            function updateTimerDisplay() {
+                const now = Date.now();
+                const timeLeft = currentPacket.endTime - now;
+
+                const nowTime = new Date();
+                const hh = String(nowTime.getHours()).padStart(2, '0');
+                const mm = String(nowTime.getMinutes()).padStart(2, '0');
+                const formattedClock = `${hh}:${mm}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    if(timerTextElement) timerTextElement.innerHTML = `Waktu Habis &bull; ${formattedClock}`;
+                    if(timerBox) timerBox.classList.add('warning');
+                    if(progressCircle) {
+                        progressCircle.style.strokeDashoffset = circumference;
+                        progressCircle.style.stroke = '#d93025';
+                    }
+                    location.hash = '#result';
+                    return;
+                }
+
+                const h = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
+                const m = Math.floor((timeLeft / 1000 / 60) % 60);
+                const s = Math.floor((timeLeft / 1000) % 60);
+
+                const paddedH = String(h).padStart(2, '0');
+                const paddedM = String(m).padStart(2, '0');
+                const paddedS = String(s).padStart(2, '0');
+                const formattedTime = `${paddedH}:${paddedM}:${paddedS}`;
+
+                if (timerTextElement) {
+                    timerTextElement.innerHTML = `${formattedTime} &bull; ${formattedClock}`;
+                }
+
+                if (progressCircle) {
+                    const percentLeft = Math.max(0, timeLeft / durationMs);
+                    const offset = circumference - (percentLeft * circumference);
+                    progressCircle.style.strokeDashoffset = offset;
+                }
+
+                if (timerBox) {
+                    if (h === 0 && m < 5) {
+                        timerBox.classList.add('warning');
+                        if(progressCircle) progressCircle.style.stroke = '#d93025';
+                        if(timerTextElement) timerTextElement.style.color = '#d93025';
+                    } else {
+                        timerBox.classList.remove('warning');
+                        if(progressCircle) progressCircle.style.stroke = 'var(--primary-color)';
+                        if(timerTextElement) timerTextElement.style.color = 'var(--primary-color)';
+                    }
+                }
+            }
+
+            updateTimerDisplay();
+            timerInterval = setInterval(updateTimerDisplay, 1000);
+        }
+
+        // --- Fitur Memulai Ujian ---
+        function startExam() {
+            try {
+                if (document.fullscreenEnabled) {
+                    document.documentElement.requestFullscreen().catch(err => {});
+                }
+            } catch(e) {}
+            
+            currentPacket.status = "sedang";
+            if (!currentPacket.endTime) {
+                currentPacket.endTime = Date.now() + (EXAM_DURATION_MINUTES * 60 * 1000);
+            }
+            saveProgressData();
+            
+            startTimer();
+
+            const targetHash = '#' + (currentPacket.lastQuestion || 1);
+            if (location.hash === targetHash) {
+                handleRouting(); 
+            } else {
+                location.hash = targetHash;
+            }
+        }
+
+        function checkFullscreen() {
+            if (!document.fullscreenEnabled) return; 
+
+            const isOngoing = currentPacket.status === "sedang";
+            const cheatOverlay = document.getElementById('cheatOverlay');
+            
+            if (isOngoing && location.hash !== '#result' && location.hash !== '' && location.hash !== '#') {
+                if (!document.fullscreenElement) {
+                    cheatOverlay.classList.add('active');
+                } else {
+                    cheatOverlay.classList.remove('active');
+                }
+            } else {
+                cheatOverlay.classList.remove('active');
+            }
+        }
+        
+        document.addEventListener('fullscreenchange', checkFullscreen);
+        
+        window.resumeFullscreen = function() {
+            try {
+                if (document.fullscreenEnabled) {
+                    document.documentElement.requestFullscreen().then(() => {
+                        document.getElementById('cheatOverlay').classList.remove('active');
+                    }).catch(err => {
+                        openAppModal({
+                            title: "Akses Ditolak",
+                            message: "Browser mencegah mode layar penuh. Silakan berikan izin melalui pengaturan browser.",
+                            confirmText: "Tutup",
+                            dangerMode: true,
+                            icon: `<svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`
+                        });
+                    });
+                } else {
+                    document.getElementById('cheatOverlay').classList.remove('active');
+                }
+            } catch(e) {}
+        }
+
+
+        // --- Calculator Logic ---
+        function toggleCalc() {
+            const modal = document.getElementById('calcModal');
+            const overlay = document.getElementById('calcOverlay');
+            modal.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        let calcExpression = "";
+        let calcHistoryStr = "";
+        let isCalcEvaluated = false;
+        
+        function inputCalc(val) {
+            if (calcExpression === "Error") {
+                calcExpression = ""; calcHistoryStr = ""; isCalcEvaluated = false;
+            }
+            if (isCalcEvaluated) {
+                if (['+', '-', '*', '/', '%'].includes(val)) {
+                    isCalcEvaluated = false;
+                } else {
+                    calcExpression = ""; calcHistoryStr = ""; isCalcEvaluated = false;
+                }
+            }
+            
+            if (val === '()') {
+                const openCount = (calcExpression.match(/\(/g) || []).length;
+                const closeCount = (calcExpression.match(/\)/g) || []).length;
+                if (openCount > closeCount && /[0-9\)]$/.test(calcExpression)) {
+                    calcExpression += ')';
+                } else {
+                    if (/[0-9\)]$/.test(calcExpression)) {
+                        calcExpression += '*(';
+                    } else {
+                        calcExpression += '(';
+                    }
+                }
+            } else {
+                calcExpression += val;
+            }
+            updateCalcDisplay();
+        }
+        
+        function clearCalc() {
+            calcExpression = ""; calcHistoryStr = ""; isCalcEvaluated = false; updateCalcDisplay();
+        }
+        
+        function evalCalc() {
+            try {
+                if(!calcExpression) return;
+                let evalStr = calcExpression.replace(/×/g, '*').replace(/÷/g, '/');
+                evalStr = evalStr.replace(/([\d.]+)\%/g, '($1/100)');
+                
+                const openCount = (evalStr.match(/\(/g) || []).length;
+                const closeCount = (evalStr.match(/\)/g) || []).length;
+                for (let i = 0; i < openCount - closeCount; i++) { evalStr += ')'; }
+                
+                let result = new Function('return ' + evalStr)();
+                if (!Number.isFinite(result)) throw new Error("Invalid");
+                if(!Number.isInteger(result)) result = parseFloat(result.toFixed(6));
+                
+                let visualMain = calcExpression.replace(/\*/g, '×').replace(/\//g, '÷');
+                calcHistoryStr = visualMain + " =";
+                calcExpression = String(result);
+                isCalcEvaluated = true;
+                updateCalcDisplay();
+            } catch(e) {
+                calcExpression = "Error"; isCalcEvaluated = false; updateCalcDisplay();
+            }
+        }
+        
+        function updateCalcDisplay() {
+            const displayMain = document.getElementById('calcMain');
+            const displayHistory = document.getElementById('calcHistory');
+            let visualMain = calcExpression.replace(/\*/g, '×').replace(/\//g, '÷');
+            let visualHistory = calcHistoryStr.replace(/\*/g, '×').replace(/\//g, '÷');
+            displayMain.innerText = visualMain || "0";
+            displayHistory.innerText = visualHistory || "\u00A0";
+        }
+
+        // --- Fitur Flag (Ragu-ragu) Logic ---
+        window.toggleFlag = function(qId) {
+            if (!currentPacket.flags) currentPacket.flags = {};
+            currentPacket.flags[qId] = !currentPacket.flags[qId];
+            saveProgressData();
+
+            // Update button visual langsung
+            const btn = document.getElementById('flagBtn');
+            if (btn) {
+                if (currentPacket.flags[qId]) {
+                    btn.classList.add('flagged');
+                } else {
+                    btn.classList.remove('flagged');
+                }
+            }
+
+            // Update sidebar navigation grid
+            setupSidebarGrid(currentPacket.lastQuestion - 1);
+        };
+
+        // --- Render Logic ---
+        function saveAnswer(questionId, value) {
+            userAnswers[questionId] = parseInt(value);
+            saveProgressData(); 
+            setupSidebarGrid(currentPacket.lastQuestion - 1); 
+            
+            const options = document.querySelectorAll(`input[name="q${questionId}"]`);
+            options.forEach(opt => {
+                if(opt.checked) {
+                    opt.closest('.option-label').classList.add('selected');
+                } else {
+                    opt.closest('.option-label').classList.remove('selected');
+                }
+            });
+        }
+
+        function setupSidebarGrid(currentIndex) {
+            const gridContainer = document.getElementById('sidebarGrid');
+            if(!gridContainer) return;
+            
+            gridContainer.innerHTML = '';
+            
+            rawQuestions.forEach((q, i) => {
+                const link = document.createElement('a');
+                link.href = `#${q.id}`;
+                link.className = 'grid-item';
+                link.textContent = q.id;
+                
+                // Urutan prioritas CSS sangat menentukan: .flagged ditulis setelah .answered di style
+                if (userAnswers[q.id] !== undefined) link.classList.add('answered');
+                if (currentPacket.flags && currentPacket.flags[q.id]) link.classList.add('flagged');
+                if (i === currentIndex) link.classList.add('active-question');
+                
+                link.onclick = toggleMenu;
+                gridContainer.appendChild(link);
+            });
+        }
+
+        window.showSubmitConfirmation = function() {
+            let answeredCount = Object.keys(userAnswers).length;
+            let total = rawQuestions.length;
+            let text = "Apakah Anda yakin ingin menyelesaikan latihan dan mengumpulkan jawaban?";
+            
+            if (answeredCount < total) {
+                let unans = total - answeredCount;
+                text = `Terdapat <strong>${unans} soal</strong> yang belum dijawab.<br><br>Apakah Anda yakin ingin menyelesaikan latihan sekarang?`;
+            }
+
+            openAppModal({
+                title: "Konfirmasi Penyelesaian",
+                message: text,
+                icon: `<svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+                confirmText: "Selesaikan Latihan",
+                cancelText: "Batal",
+                onConfirm: () => {
+                    isSubmittingExam = true;
+                    location.hash = '#result';
+                }
+            });
+        }
+
+        function renderQuestion(index) {
+            updateSidebarVisibility();
+            const q = rawQuestions[index];
+            setupSidebarGrid(index);
+            window.scrollTo(0, 0);
+
+            let html = `
+                <div class="card header-card" style="margin-bottom: 24px;">
+                    <div class="question-header">
+                        <span class="question-number">Soal ${index + 1} dari ${rawQuestions.length}</span>
+                        <span class="points">Poin: ${q.points.replace(' điểm', '')}</span>
+                    </div>
+                    <div class="question-title">
+                        ${parseFurigana(q.question.replace(/^\d+:\s*/, ''))} 
+                    </div>
+                    <div class="options">
+            `;
+            
+            q.options.forEach((opt, optIndex) => {
+                const isSelected = userAnswers[q.id] === optIndex;
+                html += `
+                    <label class="option-label ${isSelected ? 'selected' : ''}">
+                        <input type="radio" name="q${q.id}" value="${optIndex}" 
+                            onchange="saveAnswer(${q.id}, this.value)" ${isSelected ? 'checked' : ''}>
+                        <span>${parseFurigana(opt)}</span>
+                    </label>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            // Status bendera (ragu-ragu)
+            const isFlagged = currentPacket.flags && currentPacket.flags[q.id];
+
+            html += `
+                <div class="bottom-nav">
+                    <button id="flagBtn" class="btn-nav btn-flag ${isFlagged ? 'flagged' : ''}" onclick="toggleFlag(${q.id})">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                            <line x1="4" y1="22" x2="4" y2="15"></line>
+                        </svg>
+                        Ragu-ragu
+                    </button>
+                    ${index > 0 ? `<button class="btn-nav" onclick="location.hash='#${index}'">Sebelumnya</button>` : `<div class="btn-nav" style="visibility:hidden;"></div>`}
+                    ${index < rawQuestions.length - 1 
+                        ? `<button class="btn-nav btn-primary" onclick="location.hash='#${index + 2}'">Selanjutnya</button>` 
+                        : `<button class="btn-nav btn-primary" style="background:#137333; color:white; border:none;" onclick="showSubmitConfirmation()">Selesai</button>`
+                    }
+                </div>
+            `;
+
+            appContainer.innerHTML = html;
+        }
+
+        function renderIntro() {
+            updateSidebarVisibility();
+            setupSidebarGrid(-1);
+            
+            let btnText = "Mulai Latihan";
+            if (currentPacket.status === "sedang") btnText = "Lanjutkan Latihan";
+            else if (currentPacket.status === "selesai") btnText = "Lihat Hasil Latihan";
+
+            let html = `
+                <div class="card header-card" style="text-align:center; padding: 40px 20px;">
+                    <h1 style="font-size:28px; margin-bottom:16px;">SOAL NGUYEN 4</h1>
+                    <p style="font-size:16px; margin-bottom:24px;">Source: TRUNG TÂM ĐÀO TẠO ĐÔNG ANH</p>
+                    
+                    <div style="background: var(--primary-light); padding:16px; border-radius:8px; margin-bottom:30px; text-align:left;">
+                        <ul style="margin:0; padding-left:20px; font-size:14px; color: var(--text-color);">
+                            <li style="margin-bottom:8px;">Terdiri dari <strong>40 soal</strong> pilihan ganda.</li>
+                            <li style="margin-bottom:8px;">Total poin maksimal adalah <strong>150 poin</strong>.</li>
+                            <li style="margin-bottom:8px;">Waktu pengerjaan <strong>70 menit</strong>.</li>
+                            <li>Jawaban akan otomatis tersimpan.</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-nav btn-primary" style="font-size:18px; padding:16px 40px; margin-bottom: 20px;" 
+                        onclick="${currentPacket.status === 'selesai' ? "location.hash='#result'" : "startExam()"}">${btnText}</button>
+                </div>
+            `;
+            appContainer.innerHTML = html;
+        }
+        
+        function parseFurigana(text) {
+            if (!text) return "";
+            return text.replace(/\{([^|]+)\|([^}]*)\}/g, function(match, kanji, furigana) {
+                if (furigana === "") {
+                    return `<ruby>${kanji}<rt></rt></ruby>`;
+                }
+                return `<ruby>${kanji}<rt>${furigana}</rt></ruby>`;
+            });
+        }
+        
+        function renderResults() {
+            try {
+                if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+            } catch(e) {}
+            
+            if (timerInterval) clearInterval(timerInterval);
+
+            window.scrollTo(0, 0);
+
+            let correctCount = 0;
+            const pointsPerQuestion = 3.75;
+            const totalQuestions = rawQuestions.length;
+
+            rawQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+
+            let totalScore = correctCount * pointsPerQuestion;
+            totalScore = parseFloat(totalScore.toFixed(2));
+            const percentage = parseFloat(((correctCount / totalQuestions) * 100).toFixed(1));
+            const wrongCount = totalQuestions - correctCount;
+            
+            // Hitung jumlah soal ragu-ragu jika masih ada
+            const flaggedCount = Object.values(currentPacket.flags || {}).filter(val => val === true).length;
+
+            // --- SISTEM RIWAYAT PERCOBAAN AMAN DATA LAMA ---
+            let resultHistory = {
+                score: 0,
+                highestScore: 0,
+                averageScore: 0,
+                totalAttempts: 0,
+                attempts: []
+            };
+            
+            const savedResult = SafeStorage.get(resultKey);
+            
+            if (savedResult) {
+                try {
+                    const parsed = JSON.parse(savedResult);
+                    
+                    if (parsed && typeof parsed === "object") {
+                        resultHistory = {
+                            score: parsed.score ?? parsed.lastScore ?? 0,
+                            highestScore: parsed.highestScore ?? parsed.score ?? parsed.lastScore ?? 0,
+                            averageScore: parsed.averageScore ?? parsed.score ?? parsed.lastScore ?? 0,
+                            totalAttempts: parsed.totalAttempts ?? 0,
+                            attempts: Array.isArray(parsed.attempts) ? parsed.attempts : []
+                        };
+                        
+                        if (resultHistory.attempts.length === 0 && (parsed.score !== undefined || parsed.lastScore !== undefined)) {
+                            const oldScore = parsed.score ?? parsed.lastScore ?? 0;
+                            
+                            resultHistory.attempts.push({
+                                score: oldScore,
+                                correct: parsed.correct ?? null,
+                                wrong: parsed.wrong ?? null,
+                                percentage: parsed.percentage ?? null,
+                                timestamp: parsed.timestamp ?? new Date().toISOString()
+                            });
+                        }
+                    }
+                } catch(e) {}
+            }
+
+            if (isSubmittingExam) {
+                const newAttempt = {
+                    score: totalScore,
+                    correct: correctCount,
+                    wrong: wrongCount,
+                    percentage: percentage,
+                    timestamp: new Date().toISOString()
+
+                };
+
+                resultHistory.attempts.push(newAttempt);
+                resultHistory.score = totalScore;
+                resultHistory.totalAttempts = resultHistory.attempts.length;
+                resultHistory.highestScore = Math.max(...resultHistory.attempts.map(a => Number(a.score) || 0));
+
+                const sumScores = resultHistory.attempts.reduce((sum, a) => sum + (Number(a.score) || 0), 0);
+                resultHistory.averageScore = parseFloat((sumScores / resultHistory.totalAttempts).toFixed(1));
+
+                SafeStorage.set(resultKey, JSON.stringify(resultHistory));
+                isSubmittingExam = false;
+            }
+            
+            // Ubah status jadi selesai lebih dulu agar UI menyesuaikan
+            currentPacket.status = "selesai";
+            currentPacket.score = totalScore;
+            currentPacket.endTime = null; 
+            saveProgressData();
+
+            updateSidebarVisibility(); // Dipanggil di sini setelah status "selesai" tersimpan
+            setupSidebarGrid(-1); 
+
+            const nowTime = new Date();
+            const hh = String(nowTime.getHours()).padStart(2, '0');
+            const mm = String(nowTime.getMinutes()).padStart(2, '0');
+            
+            document.getElementById('timerText').innerHTML = `Selesai &bull; ${hh}:${mm}`;
+            document.getElementById('timerBox').style.borderColor = 'var(--correct-text)';
+            document.getElementById('timerBox').style.color = 'var(--correct-text)';
+            document.getElementById('progressCircle').style.stroke = 'var(--correct-text)';
+            document.getElementById('timerBox').classList.remove('warning');
+
+            let html = `
+                <div class="card header-card result-header">
+                    <h1>Hasil Latihan</h1>
+                    <div class="score-display">${totalScore} / 150</div>
+                    <p style="margin-top: 8px;">Jawaban Benar: <strong>${correctCount}</strong> dari <strong>${rawQuestions.length}</strong> soal (${percentage}%)</p>
+                    ${flaggedCount > 0 ? `<p style="margin-top: 4px; color: var(--flag-color); font-weight: 500;">Soal ditandai ragu-ragu: <strong>${flaggedCount}</strong></p>` : ''}
+                    
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px; margin-bottom: 10px; align-items: center;">
+                        <button class="btn-nav btn-primary" style="padding: 12px 30px; width: 100%; max-width: 280px;" onclick="window.location.href='https://latihansoalsswpengolahanmakanan.vercel.app'">Beranda</button>
+                        <button class="btn-nav" style="padding: 12px 30px; width: 100%; max-width: 280px; background: transparent; border: 1px solid var(--border-color); color: var(--text-color);" onclick="triggerResetExam()">Ulangi Latihan</button>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px; margin-bottom: 10px; color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Detail Riwayat Latihan:</h3>
+            `;
+
+            const iconCorrect = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+            const iconWrong = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+            rawQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[q.id];
+                const isCorrect = userAnswer === q.correctIndex;
+                const isUnanswered = userAnswer === undefined;
+
+                html += `
+                    <div class="card" style="border: 1px solid ${isCorrect ? 'var(--correct-text)' : 'var(--wrong-text)'}; padding: 20px;">
+                        <div style="font-size:13px; margin-bottom:12px; color: var(--text-muted); font-weight: 500;">Soal ${index + 1}</div>
+                        <div class="question-title" style="margin-bottom: 16px;">
+                            ${parseFurigana(q.question.replace(/^\d+:\s*/, ''))}
+                        </div>
+                        <div class="options">
+                `;
+
+                q.options.forEach((opt, optIndex) => {
+                    let icon = ''; let colorStyle = ''; let fontWeight = 'normal';
+
+                    if (optIndex === q.correctIndex) {
+                        icon = iconCorrect; colorStyle = 'color: var(--correct-text);'; fontWeight = 'bold';
+                    } else if (optIndex === userAnswer) {
+                        icon = iconWrong; colorStyle = 'color: var(--wrong-text);';
+                    }
+
+                    html += `
+                        <div class="option-label" style="${colorStyle} font-weight: ${fontWeight}; cursor: default; padding: 10px 12px; align-items: flex-start;">
+                            <input type="radio" disabled ${optIndex === userAnswer ? 'checked' : ''}>
+                            <div style="display: flex; gap: 8px; align-items: flex-start;">
+                                ${icon ? `<span class="svg-icon" style="margin-top:2px;">${icon}</span>` : ''}
+                                <span>${parseFurigana(opt)}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+
+                if (!isCorrect) {
+                    let correctText = q.correctIndex !== null ? parseFurigana(q.options[q.correctIndex]) : "Kunci jawaban belum tersedia";
+                    let userText = isUnanswered ? "Belum dijawab" : parseFurigana(q.options[userAnswer]);
+                    html += `
+                        <div class="feedback-box wrong">
+                            Jawaban Anda: ${userText} <br>
+                            <span class="correct-answer-text">Kunci Jawaban: <br>${correctText}</span>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="feedback-box correct" style="padding: 8px 14px; margin-top: 12px;">
+                            Jawaban Benar (+3.75)
+                        </div>
+                    `;
+                }
+
+                html += `</div>`;
+            });
+            
+            html += `
+                <div style="text-align: center; margin: 40px 0;">
+                    <button class="btn-nav btn-primary" style="padding: 12px 40px;" onclick="window.scrollTo(0, 0)">Kembali ke Atas</button>
+                </div>
+            `;
+
+            appContainer.innerHTML = html;
+        }
+
+        // --- Router ---
+        function handleRouting() {
+            const hash = location.hash;
+            const isOngoing = currentPacket.status === "sedang";
+            const isSelesai = currentPacket.status === "selesai";
+            
+            if (isSelesai && hash !== '#result') {
+                location.hash = '#result';
+                return;
+            }
+
+            if (hash === '' || hash === '#') {
+                if (isOngoing) {
+                    location.hash = '#' + (currentPacket.lastQuestion || 1);
+                    return;
+                }
+                renderIntro();
+            } else if (hash === '#result') {
+                if (!isSelesai && !isOngoing) {
+                    location.hash = ''; return;
+                }
+                renderResults();
+            } else {
+                const numStr = hash.replace('#', '');
+                const index = parseInt(numStr) - 1;
+                
+                if (!isNaN(index) && index >= 0 && index < rawQuestions.length) {
+                    if (!isOngoing) {
+                        location.hash = ''; return;
+                    }
+                    
+                    currentPacket.lastQuestion = index + 1;
+                    saveProgressData();
+
+                    if(!timerInterval) startTimer();
+                    renderQuestion(index);
+                    checkFullscreen(); 
+                } else {
+                    location.hash = '';
+                }
+            }
+        }
+
+        window.triggerResetExam = function() {
+            openAppModal({
+                title: "Ulangi Latihan",
+                message: "Jawaban aktif dan waktu berjalan pada sesi ini akan dihapus. Riwayat hasil sebelumnya tetap tersimpan.",
+                icon: `<svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
+                confirmText: "Ulangi Latihan",
+                cancelText: "Batal",
+                dangerMode: true,
+                onConfirm: () => {
+                    if (timerInterval) clearInterval(timerInterval);
+
+                    delete progressData[paketId];
+                    SafeStorage.set('sswProgress', JSON.stringify(progressData));
+                    
+                    currentPacket = {
+                        status: "belum", score: 0, answered: 0, total: rawQuestions.length,
+                        lastAccess: new Date().toISOString(), answers: {}, flags: {}, endTime: null, lastQuestion: 1
+                    };
+                    userAnswers = {};
+                    
+                    const nowTime = new Date();
+                    const hh = String(nowTime.getHours()).padStart(2, '0');
+                    const mm = String(nowTime.getMinutes()).padStart(2, '0');
+                    
+                    document.getElementById('timerText').innerHTML = `Belum dimulai &bull; ${hh}:${mm}`;
+                    document.getElementById('timerBox').style.borderColor = 'var(--glass-border)';
+                    document.getElementById('timerBox').style.color = 'var(--primary-color)';
+                    document.getElementById('progressCircle').style.strokeDashoffset = '0';
+                    document.getElementById('progressCircle').style.stroke = 'var(--primary-color)';
+                    document.getElementById('timerBox').classList.remove('warning');
+                    
+                    document.getElementById('sidebar').classList.remove('active');
+                    document.getElementById('sidebarOverlay').classList.remove('active');
+                    location.hash = ''; 
+                }
+            });
+        };
+
+        window.addEventListener('hashchange', handleRouting);
+
+        function initApp() {
+            loadSavedSettings();
+            handleRouting();
+            if (currentPacket.status === "sedang") {
+                startTimer();
+                checkFullscreen();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        
+    </script>
+</body>
+</html>

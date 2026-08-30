@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peserta | Nipponyume CBT</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="peserta.css">
+</head>
+<body>
+
+    <!-- Peringatan Akses Mobile -->
+    <div class="desktop-restriction">
+        <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+        <h2>Akses Dibatasi</h2>
+        <p>Dashboard Admin CBT saat ini hanya dapat diakses melalui perangkat Desktop atau Laptop (Resolusi layar minimal 1024px) untuk menjaga pengalaman kerja yang optimal.</p>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar collapsed" id="sidebar">
+        <div class="sidebar-header" id="sidebarToggle" title="Sembunyikan/Tampilkan Menu" style="cursor: pointer;">
+            <div class="logo-icon-wrapper">
+                <svg class="logo-original" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <path d="m9 14 2 2 4-4"></path>
+                </svg>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <polyline points="14 17 9 12 14 7"></polyline>
+                </svg>
+            </div>
+            <div class="logo-text-wrapper">
+                <div class="logo-title">Nipponyume CBT</div>
+                <div class="logo-subtitle">Administrator</div>
+            </div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li>
+                <a href="../dashboard/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="../ujian/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <span class="menu-text">Daftar Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="menu-item active">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <span class="menu-text">Peserta</span>
+                </a>
+            </li>
+            <li>
+                <a href="../hasil/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <span class="menu-text">Hasil Ujian</span>
+                </a>
+            </li>
+            <li>
+                <a href="../sensei/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                    </div>
+                    <span class="menu-text">Sensei</span>
+                </a>
+            </li>
+            <li>
+                <a href="../pengumuman/" class="menu-item">
+                    <div class="menu-icon">
+                        <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </div>
+                    <span class="menu-text">Pengumuman</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="../pengaturan/" class="menu-item">
+                <div class="menu-icon">
+                    <svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+                <span class="menu-text">Pengaturan</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper expanded" id="mainWrapper">
+        
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title">Manajemen Peserta</div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="digital-clock" id="liveClock">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" style="opacity: 0.2;"></circle>
+                        <circle id="hourProgress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 12 12)" style="transition: stroke-dashoffset 1s linear;"></circle>
+                    </svg>
+                    <span>00:00:00</span>
+                </div>
+
+                <div class="action-buttons">
+                    <div class="dropdown-container" id="profileContainer">
+                        <div class="avatar" id="profileToggle" title="Akun">Ad</div>
+                        <div class="dropdown-menu profile-dropdown" id="profileDropdown">
+                            <div style="padding: 12px 20px; border-bottom: 1px solid var(--border); margin-bottom: 4px;">
+                                <div style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Administrator</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">Administrator</div>
+                            </div>
+                            <a href="../pengaturan/#profil" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                Profil Saya
+                            </a>
+                            <a href="../pengaturan/#tampilan" class="dropdown-item">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px; color: var(--text-muted);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                Pengaturan Tema
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../../login/" class="dropdown-item text-danger" id="logoutBtn">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                Keluar Sistem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <!-- Page Header -->
+            <div class="page-header-container">
+                <div class="header-title-wrapper">
+                    <h1>Peserta</h1>
+                    <p>Kelola seluruh data peserta ujian.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="openImportModal()">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Import Excel
+                    </button>
+                    <button class="btn btn-primary" onclick="openTambahModal()">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Tambah Peserta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Card (Table Area) -->
+            <div class="panel-card">
+                
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="search-wrapper">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <!-- Disesuaikan placeholder pencarian tanpa nomor peserta -->
+                        <input type="text" id="searchInput" class="search-input" placeholder="Cari nama peserta...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <div class="select-wrapper">
+                            <select id="filterKelas" class="select-input">
+                                <option value="all">Semua Kelas</option>
+                                <option value="N5">N5</option>
+                                <option value="N4">N4</option>
+                                <option value="SSW Jidousha Seibi">SSW Jidousha Seibi</option>
+                                <option value="SSW Pengolahan Makanan">SSW Pengolahan Makanan</option>
+                            </select>
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        
+                        <div class="select-wrapper">
+                            <select id="filterStatus" class="select-input">
+                                <option value="all">Semua Status</option>
+                                <option value="aktif">Aktif</option>
+                                <option value="nonaktif">Nonaktif</option>
+                            </select>
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        
+                        <div class="select-wrapper">
+                            <select id="sortData" class="select-input">
+                                <option value="terbaru">Terbaru</option>
+                                <option value="terlama">Terlama</option>
+                                <option value="az">Nama A–Z</option>
+                                <option value="za">Nama Z–A</option>
+                            </select>
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Peserta</th>
+                                <th>Kelas</th>
+                                <th>Username</th>
+                                <th>Status</th>
+                                <th>Terdaftar Sejak</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data will be populated here via JS -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- Skeleton Loader -->
+                    <table class="data-table" id="skeletonLoader" style="display: none; position: absolute; top: 0; left: 0; width: 100%; background: var(--surface);">
+                        <thead><tr><th>Peserta</th><th>Kelas</th><th>Username</th><th>Status</th><th>Terdaftar Sejak</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                            <!-- Generated via JS -->
+                        </tbody>
+                    </table>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <svg class="icon icon-xl" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <div class="empty-title" id="emptyTitle">Belum ada peserta</div>
+                        <div class="empty-desc" id="emptyDesc">Tambahkan peserta pertama atau impor data dari Excel.</div>
+                        <button class="btn btn-primary" style="margin-top: 8px;" onclick="openTambahModal()" id="emptyBtn">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span id="emptyBtnText">Tambah Peserta</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container" id="paginationWrapper">
+                    <div class="pagination-info" id="paginationInfo">
+                        Menampilkan 0-0 dari 0 peserta
+                    </div>
+                    <div class="pagination-controls" id="paginationControls">
+                        <!-- Controls generated via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tambah Peserta -->
+    <div class="modal-overlay" id="modalTambahPeserta">
+        <div class="modal-box modal-form-box">
+            <div class="modal-form-header">
+                <div class="modal-form-title-group">
+                    <div class="modal-icon icon-primary">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                    </div>
+                    <div>
+                        <div class="modal-title">Tambah Peserta Baru</div>
+                        <div class="modal-subtitle">Isi data di bawah untuk mendaftarkan peserta baru.</div>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="modalTambahClose" aria-label="Tutup">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="modal-form-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="inputNama">Nama Lengkap <span class="form-required">*</span></label>
+                        <input type="text" id="inputNama" class="form-input" placeholder="Contoh: Budi Santoso" autocomplete="off">
+                        <div class="form-error" id="errorNama"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="inputUsername">Username <span class="form-required">*</span></label>
+                        <input type="text" id="inputUsername" class="form-input" placeholder="Contoh: budi23" autocomplete="off">
+                        <div class="form-error" id="errorUsername"></div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="inputKelas">Kelas <span class="form-required">*</span></label>
+                        <div class="select-wrapper form-select-wrapper">
+                            <select id="inputKelas" class="form-input form-select">
+                                <option value="">— Pilih Kelas —</option>
+                                <option value="N5">N5</option>
+                                <option value="N4">N4</option>
+                                <option value="SSW Jidousha Seibi">SSW Jidousha Seibi</option>
+                                <option value="SSW Pengolahan Makanan">SSW Pengolahan Makanan</option>
+                            </select>
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="form-error" id="errorKelas"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="inputStatus">Status Awal <span class="form-required">*</span></label>
+                        <div class="select-wrapper form-select-wrapper">
+                            <select id="inputStatus" class="form-input form-select">
+                                <option value="aktif">Aktif</option>
+                                <option value="nonaktif">Nonaktif</option>
+                            </select>
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="form-error" id="errorStatus"></div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="inputPassword">Password <span class="form-required">*</span></label>
+                        <div class="input-password-wrapper">
+                            <input type="password" id="inputPassword" class="form-input" placeholder="Minimal 6 karakter" autocomplete="new-password">
+                            <button type="button" class="btn-toggle-password" id="btnTogglePassword" tabindex="-1" aria-label="Tampilkan password">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconShowPass"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconHidePass" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            </button>
+                        </div>
+                        <div class="form-error" id="errorPassword"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="inputKonfirmPassword">Konfirmasi Password <span class="form-required">*</span></label>
+                        <div class="input-password-wrapper">
+                            <input type="password" id="inputKonfirmPassword" class="form-input" placeholder="Ulangi password" autocomplete="new-password">
+                            <button type="button" class="btn-toggle-password" id="btnToggleKonfirm" tabindex="-1" aria-label="Tampilkan konfirmasi password">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconShowKonfirm"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconHideKonfirm" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            </button>
+                        </div>
+                        <div class="form-error" id="errorKonfirmPassword"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer modal-form-footer">
+                <button class="btn-modal-cancel" id="modalTambahCancel">Batal</button>
+                <button class="btn btn-primary" id="modalTambahSubmit">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Tambah Peserta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Toggle Status Peserta -->
+    <div class="modal-overlay" id="modalToggleStatus">
+        <div class="modal-box">
+            <div class="modal-icon" id="modalToggleIcon">
+                <!-- Icon diisi via JS -->
+            </div>
+            <div class="modal-title" id="modalToggleTitle">Nonaktifkan Peserta?</div>
+            <div class="modal-desc" id="modalToggleDesc">
+                Peserta <strong id="modalToggleNama"></strong> tidak akan dapat login dan menggunakan sistem. Data peserta tetap tersimpan dan dapat diaktifkan kembali kapan saja.
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" id="modalToggleCancel">Batal</button>
+                <button class="btn-modal-confirm" id="modalToggleConfirm">Nonaktifkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus Peserta -->
+    <div class="modal-overlay" id="modalHapusPeserta">
+        <div class="modal-box">
+            <div class="modal-icon icon-danger" id="modalHapusIcon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </div>
+            <div class="modal-title">Hapus Peserta?</div>
+            <div class="modal-desc">
+                Peserta <strong id="modalHapusNama"></strong> (<span id="modalHapusUsername" class="text-mono"></span>) akan dihapus secara permanen dan tidak dapat dikembalikan.
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-cancel" id="modalHapusCancel">Batal</button>
+                <button class="btn-modal-confirm confirm-hapus" id="modalHapusConfirm">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reset Password Peserta -->
+    <div class="modal-overlay" id="modalResetPassword">
+        <div class="modal-box modal-form-box" style="max-width: 460px;">
+            <div class="modal-form-header">
+                <div class="modal-form-title-group">
+                    <div class="modal-icon icon-warning">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                    </div>
+                    <div>
+                        <div class="modal-title">Reset Password</div>
+                        <div class="modal-subtitle">Peserta: <strong id="modalResetNama"></strong> (<span id="modalResetUsername" class="text-mono"></span>)</div>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="modalResetClose" aria-label="Tutup">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-form-body">
+                <div class="form-group">
+                    <label class="form-label" for="inputResetPassword">Password Baru <span class="form-required">*</span></label>
+                    <div class="input-password-wrapper">
+                        <input type="password" id="inputResetPassword" class="form-input" placeholder="Minimal 6 karakter" autocomplete="new-password">
+                        <button type="button" class="btn-toggle-password" id="btnToggleResetPassword" tabindex="-1" aria-label="Tampilkan password baru">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconShowResetPass"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconHideResetPass" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                        </button>
+                    </div>
+                    <div class="form-error" id="errorResetPassword"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="inputResetPasswordConfirm">Konfirmasi Password Baru <span class="form-required">*</span></label>
+                    <div class="input-password-wrapper">
+                        <input type="password" id="inputResetPasswordConfirm" class="form-input" placeholder="Ulangi password baru" autocomplete="new-password">
+                        <button type="button" class="btn-toggle-password" id="btnToggleResetConfirm" tabindex="-1" aria-label="Tampilkan konfirmasi password baru">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconShowResetConfirm"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <svg class="icon icon-sm" viewBox="0 0 24 24" id="iconHideResetConfirm" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                        </button>
+                    </div>
+                    <div class="form-error" id="errorResetPasswordConfirm"></div>
+                </div>
+            </div>
+            <div class="modal-footer modal-form-footer">
+                <button class="btn-modal-cancel" id="modalResetCancel">Batal</button>
+                <button class="btn btn-primary" id="modalResetConfirm">Reset Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (for alerts without using alert()) -->
+    <div id="appToast" class="app-toast">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span id="appToastText">Aksi berhasil.</span>
+    </div>
+
+    <!-- Modal Detail Peserta -->
+    <div class="modal-overlay" id="modalDetailPeserta">
+        <div class="modal-box modal-form-box" style="max-width: 520px;">
+            <div class="modal-form-header">
+                <div class="modal-form-title-group">
+                    <div class="modal-icon icon-primary">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <div>
+                        <div class="modal-title">Detail Peserta</div>
+                        <div class="modal-subtitle">Informasi lengkap data peserta.</div>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="modalDetailClose" aria-label="Tutup">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="modal-form-body" style="gap: 0; padding: 0;">
+                <dl class="detail-list">
+                    <div class="detail-row">
+                        <dt class="detail-label">Nama Lengkap</dt>
+                        <dd class="detail-value" id="detailNama">—</dd>
+                    </div>
+                    <div class="detail-row">
+                        <dt class="detail-label">Username</dt>
+                        <dd class="detail-value text-mono" id="detailUsername">—</dd>
+                    </div>
+                    <div class="detail-row">
+                        <dt class="detail-label">Kelas</dt>
+                        <dd class="detail-value" id="detailKelas">—</dd>
+                    </div>
+                    <div class="detail-row">
+                        <dt class="detail-label">Status</dt>
+                        <dd class="detail-value" id="detailStatus">—</dd>
+                    </div>
+                    <div class="detail-row">
+                        <dt class="detail-label">ID Peserta</dt>
+                        <dd class="detail-value text-mono" id="detailId">—</dd>
+                    </div>
+                    <div class="detail-row" style="border-bottom: none;">
+                        <dt class="detail-label">Terdaftar Sejak</dt>
+                        <dd class="detail-value" id="detailCreatedAt">—</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="modal-footer modal-form-footer">
+                <button class="btn-modal-cancel" id="modalDetailCancel">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SheetJS untuk membaca file Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- Modal Import Excel -->
+    <div class="modal-overlay" id="modalImportExcel">
+        <div class="modal-box modal-form-box" style="max-width: 580px;">
+            <div class="modal-form-header">
+                <div class="modal-form-title-group">
+                    <div class="modal-icon icon-primary">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    </div>
+                    <div>
+                        <div class="modal-title">Import Data Excel</div>
+                        <div class="modal-subtitle">Unggah file .xlsx atau .xls berisi data peserta.</div>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="modalImportClose" aria-label="Tutup">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="modal-form-body" style="gap: 20px;">
+                <!-- Drop Zone -->
+                <div class="import-dropzone" id="importDropzone">
+                    <input type="file" id="importFileInput" accept=".xlsx,.xls" style="display:none;">
+                    <div class="import-dropzone-icon">
+                        <svg class="icon" viewBox="0 0 24 24" width="40" height="40"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    </div>
+                    <div class="import-dropzone-text">
+                        <strong>Klik untuk pilih file</strong> atau seret ke sini
+                    </div>
+                    <div class="import-dropzone-hint">Format: .xlsx atau .xls — maks. 5 MB</div>
+                </div>
+
+                <!-- File Selected Info -->
+                <div class="import-file-info" id="importFileInfo" style="display:none;">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="color:var(--success,#16a34a);flex-shrink:0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span id="importFileName">—</span>
+                    <button class="import-file-remove" id="importFileRemove" title="Hapus file">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+
+                <!-- Format Guide -->
+                <div class="import-format-guide">
+                    <div class="import-guide-title">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Format kolom yang diperlukan:
+                    </div>
+                    <div class="import-guide-cols">
+                        <span class="import-col-tag">nama</span>
+                        <span class="import-col-tag">username</span>
+                        <span class="import-col-tag">kelas</span>
+                        <span class="import-col-tag optional">status <em>(opsional)</em></span>
+                        <span class="import-col-tag optional">password <em>(opsional)</em></span>
+                    </div>
+                    <div class="import-guide-note">Nilai kelas yang valid: <strong>N5</strong>, <strong>N4</strong>, <strong>SSW Jidousha Seibi</strong>, <strong>SSW Pengolahan Makanan</strong></div>
+                </div>
+
+                <!-- Error Box -->
+                <div class="import-error-box" id="importErrorBox" style="display:none;">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <div id="importErrorText"></div>
+                </div>
+
+                <!-- Preview Table -->
+                <div id="importPreviewWrap" style="display:none;">
+                    <div class="import-preview-header">
+                        <span id="importPreviewCount">0 data siap diimport</span>
+                    </div>
+                    <div class="import-preview-table-wrap">
+                        <table class="import-preview-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nama</th>
+                                    <th>Username</th>
+                                    <th>Kelas</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="importPreviewBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer modal-form-footer">
+                <button class="btn-modal-cancel" id="modalImportCancel">Batal</button>
+                <button class="btn btn-primary" id="modalImportSubmit" disabled>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Import Peserta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/theme.js"></script>
+    <script src="peserta.js" defer></script>
+</body>
+</html>

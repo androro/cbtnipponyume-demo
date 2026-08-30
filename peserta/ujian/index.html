@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian | Nipponyume CBT</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A73E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='m9 14 2 2 4-4'/></svg>">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="ujian.css">
+</head>
+<body>
+
+    <!-- ================= START SCREEN ================= -->
+    <div class="start-screen" id="startScreen">
+        <div class="panel-card start-card">
+            <div class="start-icon-wrap">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div class="start-title" id="startExamName">Memuat ujian...</div>
+            <div class="start-desc" id="startExamDesc"></div>
+            <div class="start-info-grid">
+                <div class="start-info-item">
+                    <div class="start-info-label">Jumlah Soal</div>
+                    <div class="start-info-val" id="startInfoJumlah">-</div>
+                </div>
+                <div class="start-info-item">
+                    <div class="start-info-label">Durasi</div>
+                    <div class="start-info-val" id="startInfoDurasi">-</div>
+                </div>
+            </div>
+            <div class="start-note">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span>Ujian akan berjalan dalam mode layar penuh. Jangan menutup tab atau keluar dari layar penuh selama ujian berlangsung.</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; padding: 14px;" id="btnStartExam">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Mulai Ujian
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN UJIAN ================= -->
+    <div class="exam-wrapper" id="examWrapper" style="display:none;">
+        <header class="exam-topbar">
+            <div class="exam-title-wrap">
+                <div class="exam-name" id="examName">Nama Ujian</div>
+                <div class="exam-progress-label" id="examProgressLabel">0 dari 0 soal dijawab</div>
+            </div>
+            <div class="exam-topbar-right">
+                <div class="autosave-indicator" id="autosaveStatus">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Tersimpan otomatis
+                </div>
+                <div class="exam-progress-bar-wrap">
+                    <div class="exam-progress-text-row">
+                        <div class="exam-progress-text" id="examProgressText">0 / 0 terjawab</div>
+                        <div class="exam-progress-pct" id="examProgressPct">0%</div>
+                    </div>
+                    <div class="exam-progress-track"><div class="exam-progress-fill" id="examProgressFill" style="width:0%;"></div></div>
+                </div>
+                <!-- Pill Timer: ring kiri · countdown · separator · jam realtime -->
+                <div class="exam-timer" id="examTimer">
+                    <canvas id="timerCanvas" width="32" height="32"></canvas>
+                    <div class="exam-timer-body">
+                        <span class="exam-timer-text" id="examTimerText">00:00:00</span>
+                        <span class="exam-timer-sep">•</span>
+                        <span class="exam-timer-clock" id="examTimerClock">00:00</span>
+                    </div>
+                </div>
+                <!-- Divider: memisahkan info (progress/timer) dari action buttons -->
+                <div class="topbar-divider" aria-hidden="true"></div>
+                <!-- Shortcut Keyboard hint button -->
+                <button class="btn-shortcut-hint" id="btnShortcutHint" title="Lihat Shortcut Keyboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg>
+                    Shortcut
+                </button>
+                <!-- Focus Mode toggle -->
+                <button class="btn-focus-mode" id="btnFocusMode" title="Focus Mode: sembunyikan sidebar navigasi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                    Fokus
+                </button>
+                <button class="btn btn-outline" id="btnExit" aria-label="Keluar" title="Keluar">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span class="btn-exit-label">Keluar</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="exam-content">
+            <div class="exam-grid">
+
+                <!-- Panel Kiri: Navigasi Nomor Soal -->
+                <div class="panel-card qnav-panel">
+                    <div class="section-indicator" id="sectionIndicator">
+                        <div class="section-indicator-label">Section</div>
+                        <div class="section-indicator-progress">
+                            <span class="section-indicator-current" id="sectionCurrent">1</span>
+                            <span class="section-indicator-sep">dari</span>
+                            <span class="section-indicator-total" id="sectionTotal">1</span>
+                        </div>
+                        <div class="section-indicator-name" id="sectionName">Bagian 1</div>
+                        <div class="section-indicator-bar-wrap">
+                            <div class="section-indicator-bar-fill" id="sectionBarFill" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="qnav-header">Navigasi Soal</div>
+                    <div class="qnav-grid" id="qnavGrid"></div>
+                    <div class="qnav-legend">
+                        <div class="qnav-legend-item"><span class="qnav-dot dot-answered"></span> Sudah dijawab</div>
+                        <div class="qnav-legend-item"><span class="qnav-dot dot-doubt"></span> Ragu-ragu</div>
+                        <div class="qnav-legend-item"><span class="qnav-dot dot-empty"></span> Belum dijawab</div>
+                        <div class="qnav-legend-item"><span class="qnav-dot dot-active"></span> Soal aktif</div>
+                    </div>
+                    <div class="qnav-summary">
+                        <div class="qnav-summary-row"><span>Terjawab</span><strong id="sumAnswered">0 / 0</strong></div>
+                        <div class="qnav-summary-row"><span>Ragu-ragu</span><strong id="sumDoubt">0</strong></div>
+                    </div>
+                </div>
+
+                <!-- Panel Kanan: Area Soal -->
+                <div class="panel-card question-panel">
+                    <div class="question-meta-row">
+                        <div class="question-number-tag" id="questionNumberTag">Soal No. 1</div>
+                        <div class="question-flags">
+                            <button class="btn btn-warning-outline" id="btnRaguRagu">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                Tandai Ragu-ragu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="audioBlockWrap"></div>
+
+                    <div id="videoBlockWrap"></div>
+
+                    <div id="questionBodyWrap"></div>
+
+                    <div id="answerAreaWrap" style="flex: 1;"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <div class="exam-bottom-nav">
+            <button class="btn btn-outline" id="btnPrevSoal">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Sebelumnya
+            </button>
+            <div class="exam-bottom-nav-center">
+                <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;" id="bottomNavProgress">Soal 1 dari 1</span>
+            </div>
+            <button class="btn btn-primary" id="btnNextSoal">
+                Berikutnya
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <button class="btn btn-section-next" id="btnNextSection" style="display: none;">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+                Lanjut ke Section Berikutnya
+            </button>
+            <button class="btn btn-success" id="btnOpenSubmit" style="display: none;">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                Selesai &amp; Kirim Ujian
+            </button>
+        </div>
+
+        <!-- Section Complete Overlay -->
+        <div class="section-complete-overlay" id="sectionCompleteOverlay">
+            <div class="section-complete-card">
+                <div class="section-complete-icon">
+                    <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="sc-circle" cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                        <polyline class="sc-check" points="14,27 22,35 38,19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="section-complete-title" id="sectionCompleteTitle">Section 1 Selesai!</h3>
+                <p class="section-complete-desc" id="sectionCompleteDesc">Semua soal di section ini sudah dijawab. Kamu bisa lanjut ke section berikutnya.</p>
+                <div class="section-complete-warning">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <span>Setelah lanjut, kamu tidak bisa kembali ke section ini.</span>
+                </div>
+                <div class="section-complete-actions">
+                    <button class="btn btn-outline" id="btnReviewSection">Tinjau Ulang Jawaban</button>
+                    <button class="btn btn-section-next" id="btnConfirmNextSection">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
+                        Lanjut Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Keyboard Shortcut -->
+    <div class="modal-overlay" id="shortcutModal">
+        <div class="shortcut-modal-card">
+            <div class="shortcut-modal-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg>
+                Shortcut Keyboard
+            </div>
+            <div class="shortcut-list">
+                <div class="shortcut-item">
+                    <span class="shortcut-desc">Pilih jawaban A / B / C / D</span>
+                    <div class="shortcut-keys">
+                        <span class="kbd">A</span>
+                        <span class="kbd">B</span>
+                        <span class="kbd">C</span>
+                        <span class="kbd">D</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-desc">Soal sebelumnya</span>
+                    <div class="shortcut-keys">
+                        <span class="kbd">←</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-desc">Soal berikutnya</span>
+                    <div class="shortcut-keys">
+                        <span class="kbd">→</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-desc">Lompat ke nomor soal</span>
+                    <div class="shortcut-keys">
+                        <span class="kbd">1</span> <span class="shortcut-or">–</span> <span class="kbd">N</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-desc">Tandai / batalkan ragu-ragu</span>
+                    <div class="shortcut-keys">
+                        <span class="kbd">Space</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-desc">Focus Mode (sembunyikan sidebar)</span>
+                    <div class="shortcut-keys">
+                        <span class="kbd">F</span>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-desc">Tutup modal / dialog</span>
+                    <div class="shortcut-keys">
+                        <span class="kbd">Esc</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-outline shortcut-modal-close" id="btnCloseShortcut">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Peringatan keluar dari Fullscreen -->
+    <div class="fs-warning-overlay" id="fsWarningOverlay">
+        <div class="fs-warning-card">
+            <div class="fs-warning-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+            </div>
+            <h3 class="modal-title">Anda Keluar dari Layar Penuh</h3>
+            <p class="modal-desc">Ujian tetap berjalan dan jawaban Anda tersimpan. Silakan kembali ke mode layar penuh untuk melanjutkan mengerjakan.</p>
+            <button class="btn btn-primary" style="width: 100%;" id="btnBackToFullscreen">Kembali ke Layar Penuh</button>
+        </div>
+    </div>
+
+    <!-- Popup Fullscreen Restore — tampil hanya saat session dipulihkan & belum fullscreen -->
+    <div class="fs-restore-overlay" id="fsRestoreOverlay">
+        <div class="fs-restore-card">
+            <div class="fs-restore-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+            </div>
+            <h3 class="fs-restore-title">Mode Fullscreen Diperlukan</h3>
+            <p class="fs-restore-desc">Untuk melanjutkan ujian, silakan masuk ke mode fullscreen.</p>
+            <button class="btn btn-primary fs-restore-btn" id="btnRestoreFullscreen">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                Masuk Fullscreen
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Keluar -->
+    <div class="modal-overlay" id="exitModal">
+        <div class="modal-card">
+            <div class="modal-icon is-warning">
+                <svg class="icon" style="width: 32px; height: 32px; stroke-width: 2.5px;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <h3 class="modal-title">Keluar dari ujian?</h3>
+            <p class="modal-desc">Jawaban Anda yang sudah tersimpan tidak akan hilang, namun timer akan tetap berjalan. Yakin ingin keluar sekarang?</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="btnCancelExit">Batal</button>
+                <button class="btn btn-danger" id="btnConfirmExit">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Submit -->
+    <div class="modal-overlay" id="submitModal">
+        <div class="modal-card">
+            <div class="modal-icon is-primary">
+                <svg class="icon" style="width: 32px; height: 32px; stroke-width: 2.5px;" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </div>
+            <h3 class="modal-title">Submit jawaban ujian?</h3>
+            <p class="modal-desc" id="submitModalDesc">Anda telah menjawab 0 dari 0 soal. Setelah disubmit, jawaban tidak dapat diubah kembali.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="btnCancelSubmit">Batal, Cek Lagi</button>
+                <button class="btn btn-success" id="btnConfirmSubmit">Ya, Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Waktu Habis -->
+    <div class="modal-overlay" id="timeUpModal">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <svg class="icon" style="width: 32px; height: 32px; stroke-width: 2.5px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3 class="modal-title">Waktu Habis</h3>
+            <p class="modal-desc">Waktu pengerjaan ujian telah berakhir. Jawaban Anda telah otomatis tersimpan dan dikumpulkan.</p>
+            <div class="modal-actions" style="flex-direction: column; gap: 10px;">
+                <a href="../beranda/" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ujian Berhasil Dikumpulkan -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-card success-modal-card">
+            <div class="success-modal-checkmark">
+                <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="success-circle" cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <polyline class="success-check" points="14,27 22,35 38,19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3 class="modal-title success-modal-title">Ujian Berhasil Dikumpulkan</h3>
+            <p class="modal-desc">Jawaban kamu berhasil disimpan.</p>
+            <div class="success-modal-actions">
+                <a href="../beranda/" class="btn btn-primary success-modal-btn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../../assets/js/theme.js"></script>
+    <script src="ujian.js"></script>
+</body>
+</html>

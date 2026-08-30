@@ -1,0 +1,1613 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background-color: var(--bg-body); color: var(--text-main); -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color var(--transition), color var(--transition); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { border: none; background: none; font-family: inherit; cursor: pointer; outline: none; }
+        .icon { stroke-width: 2px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-sm { width: 18px; height: 18px; }
+        .icon-md { width: 20px; height: 20px; }
+        .icon-lg { width: 24px; height: 24px; }
+
+        /* ==========================================================================
+           COMPONENTS (dipertahankan dari Editor Ujian Admin)
+           ========================================================================== */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; transition: all var(--transition); cursor: pointer; border: 1px solid transparent; }
+        .btn-primary { background-color: var(--primary); color: #fff; }
+        .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+        .btn-primary:disabled { opacity: 0.5; pointer-events: none; }
+        /* ── SUBMIT BUTTON — unified primary color across all viewports ── */
+        .btn-success {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            box-shadow: 0 2px 8px rgba(26,115,232,0.22);
+            transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease, opacity 0.15s ease;
+        }
+        .btn-success:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 16px rgba(26,115,232,0.32);
+        }
+        .btn-success:active {
+            transform: scale(0.97) translateY(0);
+            box-shadow: 0 1px 4px rgba(26,115,232,0.15);
+        }
+        .btn-success:disabled {
+            opacity: 0.45;
+            pointer-events: none;
+            box-shadow: none;
+        }
+        .btn-outline { background-color: transparent; border-color: var(--border); color: var(--text-main); }
+        .btn-outline:hover { background-color: var(--hover-bg); border-color: var(--text-muted); }
+        .btn-outline:disabled { opacity: 0.4; pointer-events: none; }
+        .btn-ghost { background-color: transparent; color: var(--text-muted); }
+        .btn-ghost:hover { background-color: var(--hover-bg); color: var(--text-main); }
+        .btn-danger { background-color: var(--danger); color: #fff; }
+        .btn-danger:hover { filter: brightness(0.92); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+        .btn-warning-outline {
+            background: transparent;
+            color: var(--warning);
+            border-color: var(--warning);
+            border-width: 1px;
+            opacity: 0.7;
+            transition: all 0.18s ease;
+        }
+        .btn-warning-outline:hover {
+            background: var(--bg-warning);
+            opacity: 1;
+            border-color: var(--warning);
+            transform: none;
+        }
+        .btn-warning-outline.is-active {
+            background: var(--warning);
+            color: #fff;
+            border-color: var(--warning);
+            opacity: 1;
+        }
+
+        .panel-card { background-color: var(--surface); border-radius: var(--radius-lg); padding: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-block; }
+        .badge-warning { background-color: var(--bg-warning); color: var(--warning); }
+        .badge-success { background-color: var(--bg-success); color: var(--success); }
+        .badge-neutral { background-color: var(--hover-bg); color: var(--text-muted); }
+        .badge-danger { background-color: var(--bg-danger); color: var(--danger); }
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-warning { color: var(--warning); }
+
+        .form-control { width: 100%; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background-color: var(--hover-bg); color: var(--text-main); font-family: var(--font-main); font-size: 0.9rem; transition: all var(--transition); }
+        .form-control:focus { background-color: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); outline: none; }
+        .form-control::placeholder { color: var(--text-muted); }
+        textarea.form-control { resize: vertical; min-height: 80px; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all var(--transition); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+        .modal-card { background-color: var(--surface); width: 100%; max-width: 420px; border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); transform: translateY(20px) scale(0.95); transition: all var(--transition-bounce); display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .modal-overlay.show .modal-card { transform: translateY(0) scale(1); }
+        .modal-icon { width: 64px; height: 64px; border-radius: 50%; background-color: var(--bg-danger); color: var(--danger); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+        .modal-icon.is-warning { background-color: var(--bg-warning); color: var(--warning); }
+        .modal-icon.is-primary { background-color: var(--primary-light); color: var(--primary); }
+        .modal-title { font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+        .modal-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+        .modal-actions { display: flex; gap: 12px; width: 100%; }
+        .modal-actions .btn { flex: 1; justify-content: center; }
+
+        /* ==========================================================================
+           CUSTOM AUDIO PLAYER (identik dengan Editor Ujian Admin)
+           ========================================================================== */
+        .cap { display: flex; align-items: center; gap: 12px; background-color: var(--hover-bg); border: 1px solid var(--border); border-radius: 40px; padding: 6px 16px 6px 6px; width: 100%; transition: all var(--transition); }
+        .cap-btn { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background-color: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; transition: all var(--transition); }
+        .cap-btn:hover { background-color: var(--primary-hover); transform: scale(1.05); }
+        .cap-btn svg { width: 15px; height: 15px; }
+        .cap-btn .cap-icon-play { margin-left: 2px; }
+        .cap-btn.is-playing .cap-icon-play { display: none; }
+        .cap-btn:not(.is-playing) .cap-icon-pause { display: none; }
+        .cap-btn.is-disabled { opacity: 0.4; pointer-events: none; }
+        .cap-time { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 34px; }
+        .cap-time.cap-current { color: var(--text-main); text-align: right; }
+        .cap-seek-wrap { flex: 1; display: flex; align-items: center; min-width: 0; }
+        .cap-seek { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--primary) 0%, var(--border) 0%); outline: none; cursor: pointer; margin: 0; }
+        .cap-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px var(--surface); cursor: pointer; transition: transform var(--transition); }
+        .cap-seek::-moz-range-track { height: 4px; border-radius: 2px; background: transparent; }
+        .cap-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--primary); }
+        .cap-seek::-moz-range-thumb { width: 13px; height: 13px; border: none; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px var(--surface); cursor: pointer; }
+        .cap-vol-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .cap-vol-btn { color: var(--text-muted); display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; transition: color var(--transition); }
+        .cap-vol-btn:hover { color: var(--text-main); }
+        .cap-vol-btn svg { width: 16px; height: 16px; }
+        .cap-vol-btn .cap-icon-mute { display: none; }
+        .cap-vol-btn.is-muted .cap-icon-vol { display: none; }
+        .cap-vol-btn.is-muted .cap-icon-mute { display: flex; }
+        .cap-volume { -webkit-appearance: none; appearance: none; width: 60px; height: 4px; border-radius: 2px; background: var(--border); outline: none; cursor: pointer; }
+        .cap-volume::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--text-muted); cursor: pointer; transition: background var(--transition); }
+        .cap-volume:hover::-webkit-slider-thumb { background: var(--primary); }
+        .cap-volume::-moz-range-thumb { width: 11px; height: 11px; border: none; border-radius: 50%; background: var(--text-muted); cursor: pointer; }
+        @media (max-width: 640px) { .cap-vol-wrap { display: none; } }
+
+        /* ==========================================================================
+           TOPBAR PESERTA — versi sederhana, fokus mengerjakan
+           ========================================================================== */
+        .exam-topbar { height: var(--header-height); background-color: rgba(255, 255, 255, 0.92); backdrop-filter: saturate(200%) blur(20px); -webkit-backdrop-filter: saturate(200%) blur(20px); border-bottom: 1px solid rgba(229, 231, 235, 0.6); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; position: sticky; top: 0; z-index: 90; transition: all var(--transition); gap: 16px; }
+        [data-theme="dark"] .exam-topbar { background-color: rgba(17, 17, 17, 0.92); border-bottom-color: rgba(34, 34, 34, 0.6); }
+        .exam-title-wrap { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+        .exam-name { font-size: 1rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; line-height: 1.3; }
+        .exam-progress-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; line-height: 1; letter-spacing: 0.01em; }
+        .exam-topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+        /* exam-progress-bar-wrap styles moved to circular timer section above */
+
+        /* ── PILL TIMER ── */
+        .exam-timer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            background: var(--hover-bg);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 5px 14px 5px 5px;
+            transition: border-color 0.4s ease, background 0.4s ease;
+        }
+        .exam-timer.is-warning { border-color: var(--warning); background: var(--bg-warning); }
+        .exam-timer.is-danger  { border-color: var(--danger);  background: var(--bg-danger); }
+
+        /* Canvas ring: ukuran tetap 32×32 */
+        .exam-timer canvas {
+            width: 32px !important;
+            height: 32px !important;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        /* Countdown + separator + jam realtime */
+        .exam-timer-body {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            font-family: 'Inter', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.02em;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .exam-timer-text {
+            transition: color 0.4s ease;
+        }
+        .exam-timer-sep {
+            margin: 0 5px;
+            color: var(--border);
+            font-weight: 400;
+        }
+        .exam-timer-clock {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+
+        .exam-timer.is-warning .exam-timer-text { color: #c77800; }
+        .exam-timer.is-danger  .exam-timer-text { color: var(--danger); animation: pulseDanger 1.2s infinite; }
+        @keyframes pulseDanger { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+        /* ── PROGRESS BAR (desktop topbar) ── */
+        .exam-progress-bar-wrap { display: none; }
+        @media (min-width: 900px) {
+            .exam-progress-bar-wrap { display: flex; flex-direction: column; gap: 5px; width: 160px; }
+        }
+        .exam-progress-track { width: 100%; height: 7px; border-radius: 6px; background: var(--hover-bg); overflow: hidden; border: 1px solid var(--border); }
+        .exam-progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #3b9eff); border-radius: 6px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+        .exam-progress-text-row { display: flex; justify-content: space-between; align-items: center; }
+        .exam-progress-text { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.01em; }
+        .exam-progress-pct { font-size: 0.7rem; color: var(--primary); font-weight: 700; }
+
+        /* ── AUTOSAVE INDICATOR (desktop) ── */
+        .autosave-indicator {
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: none;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .autosave-indicator.is-visible { opacity: 1; }
+        .autosave-indicator.is-saving { color: var(--primary); }
+        .autosave-indicator.is-saved { color: var(--success); }
+        @media (min-width: 1100px) { .autosave-indicator { display: flex; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ==========================================================================
+           LAYOUT UTAMA
+           ========================================================================== */
+        .exam-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+        .exam-content { padding: 22px 28px 100px; display: flex; flex-direction: column; gap: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .exam-grid { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+        @media (max-width: 900px) { .exam-grid { grid-template-columns: 1fr; } }
+
+        /* Panel Kiri: Navigasi Nomor Soal */
+        .qnav-panel { position: sticky; top: calc(var(--header-height) + 24px); padding: 16px 16px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - var(--header-height) - 48px); }
+        .qnav-header { font-weight: 700; color: var(--text-main); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+        .qnav-legend { display: flex; flex-direction: column; gap: 5px; font-size: 0.74rem; color: var(--text-muted); }
+        .qnav-legend-item { display: flex; align-items: center; gap: 7px; line-height: 1.2; }
+        .qnav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .qnav-dot.dot-answered { background: var(--success); }
+        .qnav-dot.dot-doubt { background: var(--warning); }
+        .qnav-dot.dot-empty { background: var(--border); border: 1.5px solid var(--border); }
+        .qnav-dot.dot-active { background: var(--primary); }
+
+        /* Legend labels dengan warna state yang jelas */
+        .qnav-legend-item:nth-child(1) .qnav-dot { box-shadow: 0 0 0 2px rgba(52,199,89,0.2); }
+        .qnav-legend-item:nth-child(2) .qnav-dot { box-shadow: 0 0 0 2px rgba(255,159,10,0.2); }
+        .qnav-legend-item:nth-child(4) .qnav-dot { box-shadow: 0 0 0 2px rgba(26,115,232,0.25); }
+
+        @keyframes qnavActivePop {
+            0% { transform: scale(1); }
+            40% { transform: scale(0.88); }
+            70% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        @keyframes qnavHoverBounce {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-1.5px); }
+            100% { transform: translateY(0); }
+        }
+
+        .qnav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; overflow-y: auto; padding-right: 2px; padding-bottom: 2px; }
+        @media (max-width: 900px) { .qnav-grid { grid-template-columns: repeat(8, 1fr); } }
+
+        .qnav-item {
+            aspect-ratio: 1 / 1;
+            border-radius: 6px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+            position: relative;
+        }
+        .qnav-item:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(26,115,232,0.12);
+        }
+        .qnav-item:active { transform: scale(0.9); }
+
+        /* State: Belum dijawab (default) sudah tercakup di base */
+
+        /* State: Sudah dijawab */
+        .qnav-item.is-answered {
+            background: var(--bg-success);
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .qnav-item.is-answered:hover {
+            background: #d1f2dc;
+            border-color: var(--success);
+            box-shadow: 0 2px 6px rgba(52,199,89,0.18);
+            color: var(--success);
+        }
+
+        /* State: Ragu-ragu */
+        .qnav-item.is-doubt {
+            background: var(--bg-warning);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        .qnav-item.is-doubt:hover {
+            background: #fef0ce;
+            border-color: var(--warning);
+            box-shadow: 0 2px 6px rgba(255,159,10,0.18);
+            color: var(--warning);
+        }
+
+        /* State: Aktif */
+        .qnav-item.is-active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 0 2.5px var(--primary-light), 0 2px 8px rgba(26,115,232,0.25);
+            animation: qnavActivePop 0.3s ease forwards;
+            transform: none;
+        }
+        .qnav-item.is-active:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 2.5px var(--primary-light), 0 4px 12px rgba(26,115,232,0.3);
+        }
+
+        /* State: Ragu-ragu + Aktif */
+        .qnav-item.is-doubt.is-active {
+            background: var(--warning);
+            border-color: var(--warning);
+            color: #fff;
+            box-shadow: 0 0 0 2.5px var(--bg-warning), 0 2px 8px rgba(255,159,10,0.25);
+        }
+
+        .qnav-summary { border-top: 1px dashed var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; }
+        .qnav-summary-row { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); }
+        .qnav-summary-row strong { color: var(--text-main); font-size: 0.82rem; }
+
+        /* Panel Kanan: Area Soal */
+        .question-panel { padding: 36px 40px; min-height: 560px; display: flex; flex-direction: column; }
+        @media (max-width: 640px) { .question-panel { padding: 24px 20px; } }
+        .question-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .question-number-tag { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; }
+        .question-flags { display: flex; align-items: center; gap: 8px; }
+
+        /* Tombol Ragu-ragu: ukuran kecil, tidak mendominasi */
+        #btnRaguRagu {
+            padding: 5px 11px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            gap: 5px;
+            border-radius: 20px;
+        }
+        #btnRaguRagu .icon-sm { width: 13px; height: 13px; }
+
+        .question-text { font-size: 1.2rem; line-height: 1.8; color: var(--text-main); margin-bottom: 28px; }
+        .question-text ruby { ruby-align: center; }
+        .question-text rt { font-size: 0.55em; color: var(--text-muted); }
+
+        .question-image { max-width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 28px; display: block; }
+
+        .audio-block { margin-bottom: 28px; padding: 16px; background: var(--hover-bg); border-radius: var(--radius-md); border: 1px solid var(--border); }
+        .audio-block-label { font-weight: 600; color: var(--text-main); font-size: 0.9rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .audio-plays-left { font-weight: 500; color: var(--text-muted); font-size: 0.75rem; }
+
+        .choices-list { display: flex; flex-direction: column; gap: 10px; }
+        .choice-option { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease; min-height: 56px; }
+        .choice-option:hover { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 2px 10px rgba(26,115,232,0.10); transform: translateY(-1px); }
+        .choice-option:active { transform: scale(0.985) translateY(0); }
+        .choice-option.is-selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 1.5px var(--primary), 0 3px 12px rgba(26,115,232,0.14); }
+        .choice-option.choice-pop { animation: choiceSelectPopDesktop 0.22s cubic-bezier(.22,.68,0,1.2) forwards; }
+        @keyframes choiceSelectPopDesktop {
+            0%   { transform: scale(1); }
+            45%  { transform: scale(1.018); }
+            100% { transform: scale(1); }
+        }
+        .choice-option input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+        .choice-letter {
+            font-weight: 800;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: var(--hover-bg);
+            border: 1.5px solid var(--border);
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+            letter-spacing: 0.01em;
+        }
+        .choice-option:hover .choice-letter { background: rgba(26,115,232,0.10); border-color: var(--primary); color: var(--primary); }
+        .choice-option.is-selected .choice-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .choice-content { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        .choice-text { color: var(--text-main); line-height: 1.6; font-size: 0.98rem; }
+        .choice-img { max-width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); display: block; }
+        .choice-check { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.18s ease; }
+        .choice-option.is-selected .choice-check { border-color: var(--primary); background: var(--primary); }
+        .choice-check svg { width: 12px; height: 12px; color: #fff; opacity: 0; transition: opacity 0.18s ease; }
+        .choice-option.is-selected .choice-check svg { opacity: 1; }
+
+        .essay-answer-area { min-height: 220px; font-size: 0.98rem; line-height: 1.7; }
+        .essay-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.78rem; color: var(--text-muted); }
+
+        /* ==========================================================================
+           BOTTOM NAV — navigasi mengerjakan soal
+           ========================================================================== */
+        @keyframes bottomNavSlideIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .exam-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 80; box-shadow: 0 -4px 20px rgba(0,0,0,0.06); }
+        .exam-bottom-nav-center { display: flex; align-items: center; gap: 10px; }
+
+        /* Counter text lebih besar dan jelas */
+        #bottomNavProgress {
+            font-size: 0.92rem !important;
+            color: var(--text-main) !important;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        /* Tombol prev/next dengan hover dan active yang jelas */
+        #btnPrevSoal, #btnNextSoal {
+            transition: all 0.18s ease;
+            position: relative;
+        }
+        #btnPrevSoal:hover {
+            background: var(--hover-bg);
+            border-color: var(--text-muted);
+            transform: translateX(-2px);
+        }
+        #btnPrevSoal:active {
+            transform: translateX(-3px) scale(0.97);
+        }
+        #btnNextSoal:hover {
+            background: var(--primary-hover);
+            transform: translateX(2px);
+            box-shadow: 0 3px 10px rgba(26,115,232,0.28);
+        }
+        #btnNextSoal:active {
+            transform: translateX(3px) scale(0.97);
+        }
+
+        /* Animasi perpindahan soal (triggered via JS class) */
+        @keyframes questionSlideLeft {
+            from { opacity: 0; transform: translateX(18px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes questionSlideRight {
+            from { opacity: 0; transform: translateX(-18px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .question-panel.anim-slide-left { animation: questionSlideLeft 0.22s cubic-bezier(.22,.68,0,1.2) forwards; }
+        .question-panel.anim-slide-right { animation: questionSlideRight 0.22s cubic-bezier(.22,.68,0,1.2) forwards; }
+
+        @media (max-width: 640px) {
+            .exam-bottom-nav { padding: 10px 14px; flex-wrap: wrap; }
+            .exam-bottom-nav-center { order: 3; width: 100%; justify-content: center; }
+        }
+
+        /* ==========================================================================
+           FULLSCREEN GUARD
+           ========================================================================== */
+        .fs-warning-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10000; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+        .fs-warning-overlay.show { display: flex; }
+        .fs-warning-card { background: var(--surface); border-radius: var(--radius-lg); padding: 36px 32px; max-width: 420px; box-shadow: var(--shadow-lg); }
+        .fs-warning-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--bg-warning); color: var(--warning); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+
+        /* ==========================================================================
+           START SCREEN
+           ========================================================================== */
+        .start-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .start-card { max-width: 560px; width: 100%; padding: 40px; text-align: left; }
+        .start-icon-wrap { width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+        .start-title { font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+        .start-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; }
+        .start-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .start-info-item { background: var(--hover-bg); border-radius: var(--radius-sm); padding: 14px 16px; }
+        .start-info-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 4px; }
+        .start-info-val { font-size: 1rem; font-weight: 700; color: var(--text-main); }
+        .start-note { display: flex; gap: 10px; background: var(--bg-warning); color: var(--warning); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.82rem; line-height: 1.5; margin-bottom: 24px; }
+        .start-note svg { flex-shrink: 0; margin-top: 2px; }
+
+        /* ==========================================================================
+           MOBILE UI/UX REVISIONS — Nipponyume CBT
+           Hanya berlaku untuk tampilan mobile (max-width: 767px)
+           Tidak mengubah tampilan desktop.
+           ========================================================================== */
+
+        @media (max-width: 767px) {
+
+            /* ── Keyframes micro-interaction ── */
+            @keyframes choiceSelectPop {
+                0%   { transform: scale(1); }
+                40%  { transform: scale(1.025); }
+                100% { transform: scale(1); }
+            }
+            @keyframes questionFadeSlide {
+                from { opacity: 0; transform: translateY(10px); }
+                to   { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes autosaveFade {
+                0%   { opacity: 0; transform: translateY(-4px); }
+                20%  { opacity: 1; transform: translateY(0); }
+                80%  { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; }
+            }
+            @keyframes navItemPop {
+                0%   { transform: scale(1); }
+                50%  { transform: scale(0.88); }
+                100% { transform: scale(1); }
+            }
+            @keyframes bottomBtnTap {
+                0%   { transform: scale(1); }
+                30%  { transform: scale(0.94); }
+                100% { transform: scale(1); }
+            }
+
+            /* ── HEADER ── */
+            .exam-topbar {
+                height: auto;
+                padding: 10px 14px;
+                gap: 10px;
+                flex-wrap: nowrap;
+            }
+            .exam-name {
+                font-size: 0.82rem;
+                max-width: 160px;
+            }
+            .exam-progress-label {
+                font-size: 0.7rem;
+                margin-top: 1px;
+            }
+            /* Pill timer di mobile: ringkas tapi jam tetap tampil */
+            .exam-timer {
+                padding: 3px 8px 3px 3px;
+                gap: 5px;
+            }
+            .exam-timer canvas {
+                width: 24px !important;
+                height: 24px !important;
+            }
+            .exam-timer-body {
+                font-size: 0.68rem;
+                gap: 0;
+            }
+            .exam-timer-sep {
+                margin: 0 3px;
+                font-size: 0.6rem;
+            }
+            .exam-timer-clock {
+                font-size: 0.68rem;
+            }
+            .exam-name {
+                max-width: 110px;
+            }
+            /* Sembunyikan label "Keluar" pada mobile, sisakan icon saja */
+            #btnExit {
+                padding: 7px 10px;
+                gap: 0;
+                font-size: 0;  /* sembunyikan teks */
+                border-radius: 50%;
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+            }
+            #btnExit svg {
+                flex-shrink: 0;
+                width: 17px;
+                height: 17px;
+            }
+
+            /* ── MAIN CONTENT LAYOUT ── */
+            .exam-content {
+                padding: 14px 12px 120px;
+                gap: 14px;
+            }
+
+            /* ── PANEL SOAL (kanan pada desktop, full-width di mobile) ── */
+            .question-panel {
+                padding: 20px 18px 24px;
+                min-height: unset;
+                border-radius: var(--radius-lg);
+            }
+
+            /* Animasi saat soal berganti */
+            .question-panel.question-transition {
+                animation: questionFadeSlide 0.28s ease forwards;
+            }
+
+            /* ── META ROW (Nomor soal + Tombol Ragu-ragu) ── */
+            .question-meta-row {
+                margin-bottom: 18px;
+                gap: 8px;
+                align-items: center;
+            }
+            .question-number-tag {
+                font-size: 0.72rem;
+                letter-spacing: 0.06em;
+                color: var(--text-muted);
+            }
+
+            /* ── TOMBOL RAGU-RAGU — lebih kecil, elegan ── */
+            #btnRaguRagu {
+                padding: 5px 10px;
+                font-size: 0.72rem;
+                font-weight: 600;
+                gap: 5px;
+                border-radius: 20px;
+                letter-spacing: 0.01em;
+                opacity: 0.75;
+                transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+            }
+            #btnRaguRagu:hover,
+            #btnRaguRagu:active {
+                opacity: 1;
+                transform: scale(1.03);
+            }
+            #btnRaguRagu.is-active {
+                opacity: 1;
+            }
+            #btnRaguRagu .icon-sm {
+                width: 13px;
+                height: 13px;
+            }
+
+            /* ── TEKS PERTANYAAN ── */
+            .question-text {
+                font-size: 1.08rem;
+                line-height: 2.0;
+                margin-bottom: 22px;
+                color: var(--text-main);
+            }
+            /* Furigana (ruby/rt) jelas dan tidak bertabrakan */
+            .question-text ruby {
+                ruby-align: center;
+                display: inline-ruby;
+            }
+            .question-text rt {
+                font-size: 0.48em;
+                color: var(--text-muted);
+                line-height: 1;
+                letter-spacing: 0.01em;
+            }
+
+            /* ── PILIHAN JAWABAN ── */
+            .choices-list {
+                gap: 9px;
+            }
+            .choice-option {
+                padding: 13px 14px;
+                gap: 12px;
+                border-radius: var(--radius-md);
+                align-items: center;
+                transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+                -webkit-tap-highlight-color: transparent;
+                min-height: 54px;
+            }
+            /* Animasi pop saat memilih jawaban */
+            .choice-option:active {
+                transform: scale(0.982);
+            }
+            .choice-option.is-selected {
+                animation: choiceSelectPop 0.22s cubic-bezier(.22,.68,0,1.2) forwards;
+            }
+            .choice-letter {
+                font-size: 0.78rem;
+                font-weight: 800;
+                width: 26px;
+                height: 26px;
+                flex-shrink: 0;
+                border-radius: 6px;
+                border-width: 1.5px;
+            }
+            .choice-text {
+                font-size: 0.94rem;
+                line-height: 1.55;
+            }
+            /* Ruby di dalam pilihan jawaban */
+            .choice-text ruby { ruby-align: center; }
+            .choice-text rt  { font-size: 0.5em; color: var(--text-muted); }
+            .choice-check {
+                width: 18px;
+                height: 18px;
+                flex-shrink: 0;
+                transition: border-color 0.18s ease, background 0.18s ease;
+            }
+            .choice-check svg {
+                width: 10px;
+                height: 10px;
+            }
+
+            /* ── AUDIO BLOCK ── */
+            .audio-block {
+                margin-bottom: 20px;
+                padding: 13px 14px;
+                border-radius: var(--radius-md);
+            }
+            .audio-block-label {
+                font-size: 0.82rem;
+                margin-bottom: 8px;
+            }
+
+            /* ── ESSAY AREA ── */
+            .essay-answer-area {
+                font-size: 0.95rem;
+                min-height: 180px;
+                line-height: 1.7;
+            }
+
+            /* ── NAVIGASI SOAL (mobile: horizontal scroll strip) ── */
+            .qnav-panel {
+                order: 3;
+                position: static;
+                padding: 14px 14px 12px;
+                max-height: unset;
+                gap: 10px;
+                border-radius: var(--radius-lg);
+            }
+            .qnav-header {
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+
+            /* Grid nomor soal: horizontal scroll */
+            .qnav-grid {
+                grid-template-columns: unset;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 7px;
+                padding-bottom: 4px;
+                padding-right: 0;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+            .qnav-grid::-webkit-scrollbar {
+                display: none;
+            }
+            .qnav-item {
+                flex-shrink: 0;
+                width: 36px;
+                height: 36px;
+                aspect-ratio: unset;
+                font-size: 0.78rem;
+                border-radius: 8px;
+                border-width: 1.5px;
+                transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .qnav-item:active {
+                animation: navItemPop 0.2s ease forwards;
+            }
+            .qnav-item.is-active {
+                box-shadow: 0 0 0 2.5px var(--primary-light);
+            }
+
+            /* Legend: sederhanakan jadi satu baris chips */
+            .qnav-legend {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px 12px;
+                font-size: 0.7rem;
+            }
+            .qnav-legend-item {
+                gap: 5px;
+            }
+            .qnav-dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            /* Statistik ringkas: inline satu baris */
+            .qnav-summary {
+                border-top: 1px dashed var(--border);
+                padding-top: 10px;
+                display: flex;
+                flex-direction: row;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+            .qnav-summary-row {
+                display: flex;
+                gap: 5px;
+                font-size: 0.75rem;
+                align-items: center;
+            }
+            .qnav-summary-row strong {
+                font-size: 0.82rem;
+            }
+
+            /* ── BOTTOM NAVIGATION ── */
+            .exam-bottom-nav {
+                padding: 10px 14px 12px;
+                gap: 10px;
+                box-shadow: 0 -2px 16px rgba(0,0,0,0.06);
+            }
+            /* Sembunyikan center progress text di mobile (sudah ada di header) */
+            .exam-bottom-nav-center {
+                display: none;
+            }
+            #btnPrevSoal,
+            #btnNextSoal {
+                flex: 1;
+                padding: 12px 10px;
+                font-size: 0.88rem;
+                border-radius: var(--radius-md);
+                justify-content: center;
+                transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+                -webkit-tap-highlight-color: transparent;
+                min-height: 46px;
+            }
+            #btnPrevSoal:active,
+            #btnNextSoal:active {
+                animation: bottomBtnTap 0.18s ease forwards;
+            }
+            #btnNextSoal {
+                box-shadow: 0 2px 8px rgba(26, 115, 232, 0.18);
+            }
+            #btnNextSoal:hover {
+                box-shadow: 0 4px 14px rgba(26, 115, 232, 0.28);
+            }
+            #btnOpenSubmit {
+                flex: 1;
+                padding: 12px 10px;
+                font-size: 0.88rem;
+                border-radius: var(--radius-md);
+                justify-content: center;
+                min-height: 46px;
+            }
+
+            /* ── AUTOSAVE INDICATOR (mobile: floating pill) ── */
+            .autosave-indicator {
+                display: flex !important;
+                font-size: 0.7rem;
+                gap: 5px;
+                position: fixed;
+                bottom: 72px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 20px;
+                padding: 5px 12px;
+                box-shadow: var(--shadow-sm);
+                white-space: nowrap;
+                z-index: 85;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.35s ease;
+            }
+            .autosave-indicator.is-visible { opacity: 1; }
+            .autosave-indicator svg { width: 11px; height: 11px; }
+
+            /* ── MODAL responsive ── */
+            .modal-card {
+                padding: 24px 20px;
+                border-radius: var(--radius-lg);
+                margin: 16px;
+                max-width: calc(100vw - 32px);
+            }
+            .modal-title { font-size: 1.1rem; }
+            .modal-desc  { font-size: 0.88rem; }
+            .modal-actions { gap: 8px; }
+            .modal-actions .btn { padding: 11px 10px; font-size: 0.88rem; }
+
+            /* ── PANEL CARD global ── */
+            .panel-card {
+                border-radius: var(--radius-lg);
+                box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+            }
+
+        } /* end @media (max-width: 767px) */
+
+        /* ==========================================================================
+           TABLET MODE — 768px s/d 900px
+           Di breakpoint ini exam-grid sudah single-column (lihat max-width:900px),
+           tapi kita perlu penyesuaian khusus agar tidak terasa seperti "mobile yang
+           besar" — spacing lebih lapang, qnav horizontal scroll yang rapi, bottom nav
+           menampilkan progress center kembali.
+           ========================================================================== */
+        @media (min-width: 768px) and (max-width: 900px) {
+
+            /* ── TOPBAR ── */
+            .exam-topbar {
+                padding: 0 20px;
+                gap: 14px;
+            }
+            .exam-name {
+                font-size: 0.95rem;
+                max-width: 260px;
+            }
+
+            /* ── MAIN CONTENT ── */
+            .exam-content {
+                padding: 20px 20px 100px;
+                gap: 16px;
+            }
+
+            /* ── QNAV PANEL: horizontal scroll, mirip mobile tapi sedikit lebih besar ── */
+            .qnav-panel {
+                order: 3;
+                position: static;
+                padding: 16px 16px 14px;
+                max-height: unset;
+                gap: 12px;
+            }
+
+            .qnav-grid {
+                grid-template-columns: unset;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 8px;
+                padding-bottom: 4px;
+                padding-right: 0;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+            .qnav-grid::-webkit-scrollbar { display: none; }
+
+            .qnav-item {
+                flex-shrink: 0;
+                width: 38px;
+                height: 38px;
+                aspect-ratio: unset;
+                font-size: 0.8rem;
+                border-radius: 8px;
+            }
+
+            /* Legend: satu baris chips seperti mobile */
+            .qnav-legend {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px 14px;
+                font-size: 0.75rem;
+            }
+            .qnav-legend-item { gap: 6px; }
+
+            /* Summary: inline satu baris */
+            .qnav-summary {
+                border-top: 1px dashed var(--border);
+                padding-top: 10px;
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            .qnav-summary-row {
+                display: flex;
+                gap: 6px;
+                font-size: 0.8rem;
+                align-items: center;
+            }
+            .qnav-summary-row strong { font-size: 0.86rem; }
+
+            /* ── BOTTOM NAV: tampilkan kembali center progress di tablet ── */
+            .exam-bottom-nav {
+                padding: 12px 20px;
+                gap: 12px;
+            }
+            .exam-bottom-nav-center {
+                display: flex; /* tampilkan progress di tablet */
+            }
+            #bottomNavProgress {
+                font-size: 0.88rem !important;
+            }
+
+            /* ── QUESTION PANEL ── */
+            .question-panel {
+                padding: 24px 22px 28px;
+            }
+
+        } /* end @media tablet (768px–900px) */
+
+        /* ==========================================================================
+           MICRO-INTERACTIONS — Nipponyume CBT
+           Durasi 150–250ms, lembut, non-distracting
+           ========================================================================== */
+
+        /* ── 1. PANEL CARD HOVER ── */
+        .panel-card {
+            transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+        .panel-card:not(.question-panel):not(.qnav-panel):hover {
+            box-shadow: var(--shadow-md, 0 4px 16px rgba(0,0,0,0.10));
+            transform: translateY(-1px);
+        }
+        /* Question panel: subtle border highlight saja, tidak bergerak */
+        .question-panel {
+            transition: box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .question-panel:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-light), var(--shadow-sm);
+        }
+        /* qnav panel: border glow subtle */
+        .qnav-panel {
+            transition: box-shadow 0.2s ease;
+        }
+
+        /* ── 2. TOMBOL HOVER — ripple + lift ── */
+        .btn {
+            position: relative;
+            overflow: hidden;
+        }
+        /* Ripple pseudo-element */
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, transparent 70%);
+            opacity: 0;
+            transform: scale(0.6);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        .btn:hover::after {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+        .btn:active::after {
+            opacity: 0;
+            transform: scale(0.8);
+            transition-duration: 0.08s;
+        }
+
+        /* Tombol outline: subtle bg shift + border color */
+        .btn-outline {
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+        }
+        .btn-outline:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transform: translateY(-1px);
+        }
+        .btn-outline:active {
+            transform: scale(0.97) translateY(0);
+            box-shadow: none;
+        }
+
+        /* Ghost btn */
+        .btn-ghost {
+            transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+        .btn-ghost:hover { transform: translateY(-1px); }
+        .btn-ghost:active { transform: scale(0.96); }
+
+        /* Danger btn */
+        .btn-danger {
+            transition: filter 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+        }
+        .btn-danger:active { transform: scale(0.97); }
+
+        /* Warning outline (ragu-ragu) — sudah ada tapi diperkuat */
+        .btn-warning-outline {
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-warning-outline:hover {
+            box-shadow: 0 2px 8px rgba(255,159,10,0.15);
+            transform: translateY(-1px);
+        }
+        .btn-warning-outline:active {
+            transform: scale(0.96);
+        }
+        .btn-warning-outline.is-active {
+            box-shadow: 0 2px 10px rgba(255,159,10,0.25);
+        }
+
+        /* ── 3. NOMOR SOAL (qnav-item) HOVER — sudah ada, diperkuat ── */
+        @keyframes qnavItemSelect {
+            0%   { transform: scale(1); }
+            35%  { transform: scale(0.85); }
+            70%  { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .qnav-item.just-selected {
+            animation: qnavItemSelect 0.22s cubic-bezier(.22,.68,0,1.2) forwards;
+        }
+        /* Hover state untuk nomor soal yang belum dijawab: border glow */
+        .qnav-item:not(.is-answered):not(.is-doubt):not(.is-active):hover {
+            box-shadow: 0 0 0 2px var(--primary-light), 0 2px 6px rgba(26,115,232,0.12);
+        }
+        /* Answered hover */
+        .qnav-item.is-answered:hover {
+            box-shadow: 0 0 0 2px rgba(52,199,89,0.2), 0 2px 6px rgba(52,199,89,0.18);
+        }
+        /* Doubt hover */
+        .qnav-item.is-doubt:hover {
+            box-shadow: 0 0 0 2px rgba(255,159,10,0.2), 0 2px 6px rgba(255,159,10,0.18);
+        }
+
+        /* ── 4. MEMILIH JAWABAN — check icon scale in ── */
+        @keyframes checkIconPop {
+            0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+            60%  { transform: scale(1.2) rotate(4deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .choice-option.is-selected .choice-check svg {
+            animation: checkIconPop 0.2s cubic-bezier(.22,.68,0,1.2) forwards;
+        }
+        /* Choice letter bounce on select */
+        @keyframes letterSelectPop {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(0.82); }
+            75%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        .choice-option.is-selected .choice-letter {
+            animation: letterSelectPop 0.22s cubic-bezier(.22,.68,0,1.2) forwards;
+        }
+        /* Choice check circle fill animation */
+        .choice-check {
+            transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+        }
+        .choice-option.is-selected .choice-check {
+            transform: scale(1.08);
+        }
+        /* Hover shimmer on choice */
+        .choice-option {
+            transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+        }
+        /* Unselected choice: subtle scale on hover */
+        .choice-option:not(.is-selected):hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 3px 12px rgba(26,115,232,0.11);
+        }
+        /* Selected choice: small lift */
+        .choice-option.is-selected:hover {
+            transform: translateY(-1px);
+        }
+
+        /* ── 5. SUBMIT BUTTON — pulse glow saat hover ── */
+        @keyframes submitPulse {
+            0%   { box-shadow: 0 2px 8px rgba(26,115,232,0.22); }
+            50%  { box-shadow: 0 4px 20px rgba(26,115,232,0.42), 0 0 0 4px rgba(26,115,232,0.08); }
+            100% { box-shadow: 0 2px 8px rgba(26,115,232,0.22); }
+        }
+        @keyframes submitIconWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25%       { transform: rotate(-8deg) scale(1.05); }
+            75%       { transform: rotate(6deg) scale(1.05); }
+        }
+        .btn-success:hover {
+            animation: submitPulse 1.4s ease-in-out infinite;
+        }
+        .btn-success:hover svg {
+            animation: submitIconWiggle 0.5s ease forwards;
+        }
+        .btn-success:active {
+            animation: none;
+        }
+        .btn-success:active svg {
+            animation: none;
+        }
+
+        /* ── 6. PERGANTIAN SOAL — slide lebih halus ── */
+        @keyframes questionEnterLeft {
+            from { opacity: 0; transform: translateX(20px) scale(0.992); }
+            to   { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes questionEnterRight {
+            from { opacity: 0; transform: translateX(-20px) scale(0.992); }
+            to   { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes questionFadeIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.994); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .question-panel.anim-slide-left  { animation: questionEnterLeft  0.22s cubic-bezier(.22,.68,0,1.2) forwards; }
+        .question-panel.anim-slide-right { animation: questionEnterRight 0.22s cubic-bezier(.22,.68,0,1.2) forwards; }
+        .question-panel.question-transition { animation: questionFadeIn 0.25s cubic-bezier(.22,.68,0,1.2) forwards; }
+
+        /* Number tag animates with the question */
+        @keyframes tagFadeIn {
+            from { opacity: 0; transform: translateX(-6px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        .question-panel.anim-slide-left .question-number-tag,
+        .question-panel.anim-slide-right .question-number-tag,
+        .question-panel.question-transition .question-number-tag {
+            animation: tagFadeIn 0.2s 0.05s ease both;
+        }
+
+        /* ── 7. PROGRESS BAR ── */
+        .exam-progress-fill {
+            transition: width 0.45s cubic-bezier(.4,0,.2,1);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Shimmer pada progress fill */
+        @keyframes progressShimmer {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+        .exam-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 40%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: progressShimmer 2s ease-in-out infinite;
+            border-radius: inherit;
+        }
+        /* Percentage pop saat naik */
+        @keyframes pctCountUp {
+            0%   { transform: scale(1.25); opacity: 0.6; }
+            100% { transform: scale(1);    opacity: 1; }
+        }
+        .exam-progress-pct.updated {
+            animation: pctCountUp 0.25s ease forwards;
+        }
+
+        /* ── 8. AUTOSAVE INDICATOR ── */
+        @keyframes autosaveSlideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes autosaveSlideOut {
+            from { opacity: 1; transform: translateY(0); }
+            to   { opacity: 0; transform: translateY(-4px); }
+        }
+        .autosave-indicator.is-visible {
+            animation: autosaveSlideIn 0.2s ease forwards;
+        }
+        .autosave-indicator:not(.is-visible) {
+            animation: autosaveSlideOut 0.2s ease forwards;
+        }
+        /* Saving icon pulse */
+        @keyframes savingIconPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50%       { transform: scale(1.2); opacity: 0.7; }
+        }
+        .autosave-indicator.is-saving svg {
+            animation: spin 0.7s linear infinite;
+        }
+        .autosave-indicator.is-saved svg {
+            animation: checkBounce 0.3s cubic-bezier(.22,.68,0,1.2) forwards;
+        }
+        @keyframes checkBounce {
+            0%   { transform: scale(0); }
+            60%  { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* ── START SCREEN: Card animasi masuk ── */
+        @keyframes startCardIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .start-card {
+            animation: startCardIn 0.35s cubic-bezier(.22,.68,0,1.2) forwards;
+        }
+        /* Info item hover */
+        .start-info-item {
+            transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+        }
+        .start-info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            background: var(--surface);
+        }
+
+        /* ── MODAL: animasi masuk lebih halus ── */
+        .modal-overlay.show .modal-card {
+            animation: modalCardIn 0.25s cubic-bezier(.22,.68,0,1.2) forwards;
+        }
+        @keyframes modalCardIn {
+            from { opacity: 0.4; transform: translateY(24px) scale(0.93); }
+            to   { opacity: 1;   transform: translateY(0) scale(1); }
+        }
+
+        /* ── TOPBAR: autosave badge subtle flash ketika state berubah ── */
+        @keyframes autosaveBadgePop {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        .autosave-indicator.is-saved {
+            animation: autosaveSlideIn 0.18s ease forwards, autosaveBadgePop 0.22s 0.18s ease forwards;
+        }
+
+        /* ── TOMBOL PREV/NEXT: ikon jalan saat hover ── */
+        @keyframes arrowMoveRight {
+            0%, 100% { transform: translateX(0); }
+            50%       { transform: translateX(3px); }
+        }
+        @keyframes arrowMoveLeft {
+            0%, 100% { transform: translateX(0); }
+            50%       { transform: translateX(-3px); }
+        }
+        #btnNextSoal:hover svg {
+            animation: arrowMoveRight 0.5s ease infinite;
+        }
+        #btnPrevSoal:hover svg {
+            animation: arrowMoveLeft 0.5s ease infinite;
+        }
+
+        /* ── QNAV SUMMARY: counter pop saat angka berubah ── */
+        @keyframes counterPop {
+            0%   { transform: scale(1.3); color: var(--primary); }
+            100% { transform: scale(1); }
+        }
+        .qnav-summary-row strong.updated {
+            animation: counterPop 0.25s cubic-bezier(.22,.68,0,1.2) forwards;
+        }
+
+        /* ── EXAM TIMER: subtle pulse saat warning ── */
+        .exam-timer.is-warning {
+            animation: timerWarningPulse 2s ease-in-out infinite;
+        }
+        @keyframes timerWarningPulse {
+            0%, 100% { box-shadow: none; }
+            50%       { box-shadow: 0 0 0 3px rgba(255,159,10,0.15); }
+        }
+
+        /* ── FOCUS RING global: aksesibilitas ── */
+        .btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        .choice-option:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        .qnav-item:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* ── ESSAY TEXTAREA: border animasi saat focus ── */
+        .essay-answer-area {
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        /* ── Reduce motion: hormati preferensi aksesibilitas ── */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ==========================================================================
+           FOCUS MODE — sidebar collapse/expand
+           ========================================================================== */
+        .exam-grid {
+            transition: grid-template-columns 0.35s cubic-bezier(.4,0,.2,1);
+        }
+
+        /* Collapsed state: sidebar tersembunyi, area soal melebar */
+        .exam-grid.focus-mode {
+            grid-template-columns: 0px 1fr;
+        }
+
+        .qnav-panel {
+            overflow: hidden;
+            transition:
+                opacity 0.3s ease,
+                transform 0.35s cubic-bezier(.4,0,.2,1),
+                min-width 0.35s cubic-bezier(.4,0,.2,1),
+                padding 0.3s ease,
+                border-width 0.3s ease;
+            min-width: 250px;
+        }
+
+        .exam-grid.focus-mode .qnav-panel {
+            opacity: 0;
+            transform: translateX(-16px);
+            pointer-events: none;
+            min-width: 0;
+            padding: 0;
+            border-width: 0;
+        }
+
+        /* Question panel melebar dengan transisi mulus */
+        .question-panel {
+            transition:
+                box-shadow 0.22s ease,
+                border-color 0.22s ease,
+                transform 0.35s cubic-bezier(.4,0,.2,1);
+        }
+
+        /* Tombol Focus Mode di topbar */
+        .btn-focus-mode {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        @media (min-width: 901px) {
+            .btn-focus-mode { display: inline-flex; }
+        }
+        .btn-focus-mode:hover {
+            background: var(--hover-bg);
+            border-color: var(--text-muted);
+            color: var(--text-main);
+        }
+        .btn-focus-mode.is-active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-focus-mode svg { width: 15px; height: 15px; transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+        .btn-focus-mode.is-active svg { transform: scaleX(-1); }
+
+        /* ==========================================================================
+           KEYBOARD SHORTCUT BUTTON & MODAL
+           ========================================================================== */
+        .btn-shortcut-hint {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        @media (min-width: 901px) {
+            .btn-shortcut-hint { display: inline-flex; }
+        }
+        .btn-shortcut-hint:hover {
+            background: var(--hover-bg);
+            border-color: var(--text-muted);
+            color: var(--text-main);
+        }
+        .btn-shortcut-hint svg { width: 13px; height: 13px; }
+
+        /* Shortcut Modal — lebar kecil seperti cheatsheet */
+        .shortcut-modal-card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 380px;
+            border-radius: var(--radius-lg);
+            padding: 28px 28px 24px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px) scale(0.95);
+            transition: all var(--transition-bounce);
+            text-align: left;
+        }
+        .modal-overlay.show .shortcut-modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .shortcut-modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .shortcut-modal-title svg { width: 18px; height: 18px; color: var(--primary); }
+
+        .shortcut-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+        .shortcut-item:last-child { border-bottom: none; }
+        .shortcut-desc { color: var(--text-muted); flex: 1; }
+        .shortcut-keys { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+        .kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: var(--hover-bg);
+            border: 1px solid var(--border);
+            border-bottom-width: 2px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-family: var(--font-mono, monospace);
+            color: var(--text-main);
+            min-width: 24px;
+            line-height: 1.5;
+            letter-spacing: 0.01em;
+        }
+        .shortcut-or { font-size: 0.7rem; color: var(--text-muted); }
+
+        .shortcut-modal-close {
+            margin-top: 20px;
+            width: 100%;
+            padding: 9px;
+            font-size: 0.88rem;
+        }
+
+        /* ==========================================================================
+           PROTEKSI COPY — nonaktifkan seleksi teks di area ujian
+           Input (textarea, input, select) dikecualikan agar tetap bisa dipakai.
+           ========================================================================== */
+        #examWrapper {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        /* Kembalikan user-select untuk elemen input agar essay & field lain tetap normal */
+        #examWrapper input,
+        #examWrapper textarea,
+        #examWrapper select,
+        #examWrapper [contenteditable="true"] {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        /* ==========================================================================
+           MODAL SUKSES — Ujian Berhasil Dikumpulkan
+           ========================================================================== */
+        .success-modal-card {
+            gap: 0;
+        }
+
+        .success-modal-checkmark {
+            width: 80px;
+            height: 80px;
+            color: var(--success, #34a853);
+            margin-bottom: 24px;
+            flex-shrink: 0;
+        }
+
+        .success-modal-checkmark svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Animated circle draw */
+        .success-circle {
+            stroke-dasharray: 157;
+            stroke-dashoffset: 157;
+            animation: drawCircle 0.5s cubic-bezier(0.65, 0, 0.45, 1) 0.2s forwards;
+        }
+
+        /* Animated checkmark draw */
+        .success-check {
+            stroke-dasharray: 50;
+            stroke-dashoffset: 50;
+            animation: drawCheck 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.65s forwards;
+        }
+
+        @keyframes drawCircle {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Reset animation on modal open so it replays */
+        #successModal:not(.show) .success-circle,
+        #successModal:not(.show) .success-check {
+            animation: none;
+        }
+
+        .success-modal-title {
+            color: var(--text-main);
+        }
+
+        .success-modal-btn {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 0.95rem;
+            justify-content: center;
+            margin-top: 0;
+        }
+
+        /* Success modal: non-dismissable — no click-outside close */
+        #successModal {
+            pointer-events: auto;
+        }
