@@ -435,13 +435,6 @@ function renderQNav() {
     document.getElementById('sumAnswered').textContent = `${benarCount} / ${totalQuestions}`;
     document.getElementById('sumDoubt').textContent = doubtCount;
 
-    const pct = totalQuestions ? Math.round((benarCount / totalQuestions) * 100) : 0;
-    document.getElementById('examProgressLabel').textContent = `${benarCount} dari ${totalQuestions} soal benar`;
-    document.getElementById('examProgressFill').style.width = pct + '%';
-    document.getElementById('examProgressText').textContent = `${benarCount} / ${totalQuestions} benar`;
-    const pctEl = document.getElementById('examProgressPct');
-    if (pctEl) pctEl.textContent = pct + '%';
-
     renderSectionIndicator();
 }
 
@@ -717,6 +710,8 @@ function triggerGradingSave() {
     clearTimeout(_gradingHideTimer);
     saveGradingState();
 
+    if (!el) return;
+
     el.className = 'autosave-indicator is-saving is-visible grading-status-indicator';
     el.innerHTML = `<svg class="icon icon-sm" style="animation:spin 0.8s linear infinite;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Menyimpan koreksi...`;
 
@@ -765,15 +760,82 @@ document.getElementById('btnConfirmSubmit').addEventListener('click', () => {
 });
 
 const exitModal = document.getElementById('exitModal');
-document.getElementById('btnExit').addEventListener('click', () => exitModal.classList.add('show'));
-document.getElementById('btnCancelExit').addEventListener('click', () => exitModal.classList.remove('show'));
+const btnExitEl = document.getElementById('btnExit');
+
+/* --------------------------------------------------------------------
+   NAVIGATION GUARD — konfirmasi sebelum berpindah halaman
+   Menggunakan kembali exitModal yang sudah ada untuk 3 sumber navigasi:
+   1) Tombol "Kembali" (btnExit)
+   2) Link/menu di sidebar
+   3) Tombol Back/Forward browser (via popstate trick)
+   allowUnload dipakai supaya native beforeunload TIDAK ikut muncul
+   ketika navigasi sudah dikonfirmasi lewat modal custom (anti double warning).
+   -------------------------------------------------------------------- */
+let allowUnload = false;
+let pendingNav = null; // { type: 'link', url } atau { type: 'popstate' }
+
+function openExitModal(nav) {
+    pendingNav = nav;
+    exitModal.classList.add('show');
+}
+
+if (btnExitEl) btnExitEl.addEventListener('click', () => openExitModal({ type: 'link', url: '../' }));
+
+document.querySelectorAll('#sidebar a.menu-item').forEach((link) => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openExitModal({ type: 'link', url: link.href });
+    });
+});
+
+document.getElementById('btnCancelExit').addEventListener('click', () => {
+    exitModal.classList.remove('show');
+    pendingNav = null;
+    // Untuk percobaan back/forward yang dibatalkan, state sudah "dinetralkan"
+    // oleh popstate handler di bawah — halaman tetap diam di tempat.
+});
+
 document.getElementById('btnConfirmExit').addEventListener('click', () => {
     saveGradingState();
+    allowUnload = true;
     exitModal.classList.remove('show');
-    window.location.href = '../';
+    const nav = pendingNav;
+    pendingNav = null;
+    if (nav && nav.type === 'popstate') {
+        window.removeEventListener('popstate', handlePopState);
+        history.go(-(extraGuardStates + 1));
+    } else if (nav && nav.type === 'link') {
+        window.location.href = nav.url;
+    } else {
+        window.location.href = '../';
+    }
 });
+
+/* Back/Forward browser: cegah navigasi asli dengan trik pushState,
+   lalu tampilkan modal konfirmasi yang sama. */
+let extraGuardStates = 0;
+history.pushState({ guardExit: true }, '', location.href);
+extraGuardStates = 1;
+
+function handlePopState() {
+    if (allowUnload) return;
+    // Netralkan percobaan back/forward: dorong lagi state agar user tetap di halaman ini
+    history.pushState({ guardExit: true }, '', location.href);
+    extraGuardStates++;
+    if (!exitModal.classList.contains('show')) {
+        openExitModal({ type: 'popstate' });
+    }
+}
+window.addEventListener('popstate', handlePopState);
+
+/* Refresh/reload: biarkan dialog bawaan browser (beforeunload) yang muncul.
+   Tidak muncul jika unload berasal dari navigasi yang sudah dikonfirmasi
+   lewat modal custom di atas (allowUnload = true) agar tidak double warning. */
 window.addEventListener('beforeunload', (e) => {
     if (hasUnsavedGrading) saveGradingState();
+    if (allowUnload) return;
+    e.preventDefault();
+    e.returnValue = '';
 });
 
 /* ==========================================================================
@@ -785,7 +847,6 @@ document.getElementById('qnavExamName').textContent = EXAM_DATA.namaUjian;
 document.getElementById('qnavExamDesc').textContent = EXAM_DATA.deskripsi;
 document.getElementById('qnavInfoPeserta').textContent = (SUBMISSION_DATA.siswa && SUBMISSION_DATA.siswa.nama) || '-';
 document.getElementById('qnavInfoJumlah').textContent = totalQuestions + ' Soal';
-document.getElementById('examName').textContent = `Hasil Ujian — ${EXAM_DATA.namaUjian}`;
 
 (function renderExamInfoSummary() {
     const result = calculateScore();
@@ -897,3 +958,61 @@ document.addEventListener('keydown', (e) => {
         if (questionIds[n - 1] !== undefined) goToQuestion(questionIds[n - 1]);
     }
 });
+
+/* ==========================================================================
+   SIDEBAR & TOPBAR ADMIN (identik dengan Hasil Ujian Admin)
+   ========================================================================== */
+(function initAdminChrome() {
+    // Sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const mainWrapper = document.getElementById('mainWrapper');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const examBottomNav = document.getElementById('examBottomNav');
+    if (sidebarToggle && sidebar && mainWrapper) {
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainWrapper.classList.toggle('expanded');
+            if (examBottomNav) examBottomNav.classList.toggle('sidebar-open');
+        });
+    }
+
+    // Jam digital
+    const clockElement = document.querySelector('#liveClock span');
+    const hourProgress = document.getElementById('hourProgress');
+    const radius = 9;
+    const circumference = 2 * Math.PI * radius;
+    if (hourProgress) {
+        hourProgress.style.strokeDasharray = circumference;
+        hourProgress.style.strokeDashoffset = circumference;
+    }
+    const updateClock = () => {
+        const now = new Date();
+        if (clockElement) {
+            clockElement.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        }
+        if (hourProgress) {
+            const elapsedSeconds = ((now.getHours() % 12) * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+            const progressPercentage = elapsedSeconds / (12 * 60 * 60);
+            hourProgress.style.strokeDashoffset = circumference - (progressPercentage * circumference);
+        }
+    };
+    if (clockElement || hourProgress) {
+        setInterval(updateClock, 1000);
+        updateClock();
+    }
+
+    // Dropdown profil
+    const profileToggle = document.getElementById('profileToggle');
+    const profileDropdown = document.getElementById('profileDropdown');
+    if (profileToggle && profileDropdown) {
+        profileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            profileDropdown.classList.toggle('show');
+        });
+        document.addEventListener('click', (e) => {
+            if (!profileDropdown.contains(e.target) && !profileToggle.contains(e.target)) {
+                profileDropdown.classList.remove('show');
+            }
+        });
+    }
+})();
