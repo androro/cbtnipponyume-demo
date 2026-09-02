@@ -141,8 +141,44 @@ let hasUnsavedGrading = false;
    ========================================================================== */
 const _GRADING_KEY = 'nipponyume_cbt_sensei_grading_' + (EXAM_DATA.namaUjian || 'exam').replace(/\s+/g, '_') + '_' + (SUBMISSION_DATA.siswa && SUBMISSION_DATA.siswa.email || 'peserta');
 
+/* ==========================================================================
+   VALIDASI NILAI ESSAY — batasi sesuai nilai maksimal soal (data.nilai)
+   ========================================================================== */
+function clampEssayScoreValue(rawValue, maxScore) {
+    if (rawValue === '' || rawValue === null || rawValue === undefined) {
+        return { value: null, reason: null };
+    }
+    const num = Number(rawValue);
+    if (isNaN(num)) return { value: null, reason: null };
+    if (num > maxScore) return { value: maxScore, reason: 'max' };
+    if (num < 0) return { value: 0, reason: 'min' };
+    return { value: num, reason: null };
+}
+function applyEssayScoreFeedback(reason, maxScore, correctedValue) {
+    const feedbackEl = document.getElementById('essayScoreFeedback');
+    if (!feedbackEl) return;
+    if (reason === 'max') {
+        feedbackEl.textContent = `Nilai tidak boleh melebihi nilai maksimal soal ini (${maxScore}). Nilai disesuaikan menjadi ${correctedValue}.`;
+        feedbackEl.style.display = 'block';
+    } else if (reason === 'min') {
+        feedbackEl.textContent = `Nilai tidak boleh kurang dari 0. Nilai disesuaikan menjadi ${correctedValue}.`;
+        feedbackEl.style.display = 'block';
+    } else {
+        feedbackEl.textContent = '';
+        feedbackEl.style.display = 'none';
+    }
+}
+
 function saveGradingState() {
     try {
+        // Validasi ulang seluruh nilai essay terhadap nilai maksimal soal (data.nilai)
+        // sebelum benar-benar disimpan, sebagai lapisan pengaman terakhir.
+        Object.keys(essayScores).forEach((qid) => {
+            const q = questionsData[qid];
+            if (!q || q.tipe !== 'essay') return;
+            const result = clampEssayScoreValue(essayScores[qid], q.nilai);
+            essayScores[qid] = result.value;
+        });
         localStorage.setItem(_GRADING_KEY, JSON.stringify({ essayScores, essayCatatan }));
     } catch (e) { /* storage penuh / private mode — abaikan */ }
 }
@@ -574,7 +610,11 @@ function renderAnswerArea() {
     } else {
         const wrap = document.createElement('div');
         const currentVal = studentAnswer || '';
-        const scoreVal = essayScores[activeQuestionId];
+        // Validasi ulang nilai tersimpan terhadap nilai maksimal soal saat ini
+        // (mis. jika nilai maksimal soal berubah setelah nilai lama tersimpan)
+        const initClamp = clampEssayScoreValue(essayScores[activeQuestionId], data.nilai);
+        essayScores[activeQuestionId] = initClamp.value;
+        const scoreVal = initClamp.value;
         wrap.innerHTML = `
             <div class="essay-readonly-label">Jawaban Peserta</div>
             <textarea class="form-control essay-answer-area" id="essayInput" readonly>${escapeHtml(currentVal)}</textarea>
@@ -586,6 +626,7 @@ function renderAnswerArea() {
                         value="${scoreVal === null || scoreVal === undefined ? '' : scoreVal}" placeholder="Belum dinilai">
                     <span style="color:var(--text-muted); font-size:0.85rem;">dari ${data.nilai}</span>
                 </div>
+                <div class="essay-score-feedback text-danger" id="essayScoreFeedback" style="display:none; font-size:0.8rem; margin-top:-6px;"></div>
                 <label for="essayCatatanInput">Catatan untuk Peserta (opsional)</label>
                 <textarea class="form-control" id="essayCatatanInput" placeholder="Tulis catatan koreksi...">${escapeHtml(essayCatatan[activeQuestionId] || '')}</textarea>
                 <div class="essay-save-row" id="essaySaveRow" style="display:none;">
@@ -612,8 +653,11 @@ function renderAnswerArea() {
         }
 
         document.getElementById('essayScoreInput').addEventListener('input', (e) => {
-            const raw = e.target.value;
-            essayScores[activeQuestionId] = raw === '' ? null : Math.max(0, Math.min(data.nilai, Number(raw)));
+            const maxScore = data.nilai;
+            const result = clampEssayScoreValue(e.target.value, maxScore);
+            essayScores[activeQuestionId] = result.value;
+            if (result.reason) e.target.value = result.value; // koreksi tampilan input jika melebihi/kurang dari batas
+            applyEssayScoreFeedback(result.reason, maxScore, result.value);
             renderQNav();
             triggerGradingSave();
             markEssayScoreDirty();
@@ -626,6 +670,14 @@ function renderAnswerArea() {
 
         if (btnSaveEssay) {
             btnSaveEssay.addEventListener('click', () => {
+                const scoreInputEl = document.getElementById('essayScoreInput');
+                const maxScore = data.nilai;
+                if (scoreInputEl) {
+                    const result = clampEssayScoreValue(scoreInputEl.value, maxScore);
+                    essayScores[activeQuestionId] = result.value;
+                    if (result.reason) scoreInputEl.value = result.value;
+                    applyEssayScoreFeedback(result.reason, maxScore, result.value);
+                }
                 saveGradingState();
                 clearTimeout(_essaySaveHideTimer);
                 btnSaveEssay.style.display = 'none';
