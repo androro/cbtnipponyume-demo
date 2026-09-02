@@ -1,23 +1,3 @@
-/* ==========================================================================
-   HASIL UJIAN SENSEI — diekstrak dari ujian.js (tampilan ujian peserta).
-   Struktur render (qnav, question-panel, choices-list, media player,
-   furigana parser, layout desktop/mobile) DIPAKAI ULANG APA ADANYA.
-   Yang diubah/dihapus HANYA bagian yang memang khusus mode pengerjaan
-   ujian dan tidak relevan untuk mode koreksi Sensei:
-     - timer countdown & auto-submit waktu habis
-     - fullscreen guard & anti keluar-fullscreen
-     - proteksi salin/keyboard anti-cheat
-     - kunci navigasi antar-section & batas putar audio/video
-     - form jawaban interaktif (radio PG, textarea essay) → jadi read-only
-   Sebagai gantinya ditambahkan: highlight benar/salah, form penilaian
-   essay, dan ringkasan nilai akhir.
-   ========================================================================== */
-
-/* ==========================================================================
-   DATA UJIAN (identik strukturnya dengan EXAM_DATA di ujian.js)
-   Ganti/isi objek ini dengan data yang direnderkan backend untuk soal ujian
-   yang bersangkutan (BUKAN data dummy produksi).
-   ========================================================================== */
 const EXAM_DATA = {
     namaUjian: "Tryout JFT Basic A2 - Sesi Pagi",
     deskripsi: "Kerjakan soal dengan teliti. Dilarang menggunakan kamus.",
@@ -78,8 +58,8 @@ const EXAM_DATA = {
    ========================================================================== */
 const SUBMISSION_DATA = {
     siswa: { nama: 'Andi Saputra', email: 'andi.saputra@example.com' },
-    waktuMulai: '2025-01-10T08:00:00',
-    waktuSelesai: '2025-01-10T08:24:12',
+    waktuMulai: '2026-09-02T08:00:00',
+    waktuSelesai: '2026-09-02T08:24:12',
     durasiPengerjaanDetik: 1452, // 24 menit 12 detik
     answers: { 1: 'B', 2: 'B', 3: 'A', 4: 'Partikel は digunakan untuk menandai topik umum kalimat, sedangkan が menekankan subjek atau informasi baru. Contoh: わたしは学生です (topik umum) vs だれが来ましたか (penekanan subjek).', 5: 'D', 6: 'C' },
     doubts: { 2: true, 5: true },
@@ -785,6 +765,9 @@ function triggerGradingSave() {
 function renderDurasiPill() {
     document.getElementById('qnavInfoDurasi').textContent = formatHMS(SUBMISSION_DATA.durasiPengerjaanDetik || 0);
     const selesai = SUBMISSION_DATA.waktuSelesai ? new Date(SUBMISSION_DATA.waktuSelesai) : null;
+    document.getElementById('qnavInfoTanggalKirim').textContent = selesai
+        ? selesai.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+        : '-';
     document.getElementById('qnavInfoWaktuKirim').textContent = selesai
         ? selesai.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
         : '--:--';
