@@ -48,15 +48,7 @@
                     </div>
                     <div class="exam-progress-track"><div class="exam-progress-fill" id="examProgressFill" style="width:0%;"></div></div>
                 </div>
-                <!-- Pill: durasi pengerjaan peserta (statis, bukan countdown) -->
-                <div class="exam-timer" id="examTimer" title="Durasi pengerjaan peserta">
-                    <canvas id="timerCanvas" width="32" height="32"></canvas>
-                    <div class="exam-timer-body">
-                        <span class="exam-timer-text" id="examTimerText">00:00:00</span>
-                        <span class="exam-timer-sep">•</span>
-                        <span class="exam-timer-clock" id="examTimerClock">00:00</span>
-                    </div>
-                </div>
+                <!-- Pill durasi/waktu kirim dipindahkan ke Info Summary panel navigasi soal -->
                 <div class="topbar-divider" aria-hidden="true"></div>
                 <button class="btn-shortcut-hint" id="btnShortcutHint" title="Lihat Shortcut Keyboard">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"></path></svg>
@@ -85,6 +77,8 @@
                     <div class="qnav-summary" id="qnavInfoSummary" style="border-top: 1px dashed var(--border); padding-top: 10px;">
                         <div class="qnav-summary-row"><span>Peserta</span><strong id="qnavInfoPeserta">-</strong></div>
                         <div class="qnav-summary-row"><span>Jumlah Soal</span><strong id="qnavInfoJumlah">-</strong></div>
+                        <div class="qnav-summary-row"><span>Durasi Mengerjakan</span><strong id="qnavInfoDurasi">-</strong></div>
+                        <div class="qnav-summary-row"><span>Waktu Kirim Peserta</span><strong id="qnavInfoWaktuKirim">-</strong></div>
                         <div class="qnav-summary-row"><span>Nilai Sementara</span><strong id="qnavInfoNilai">-</strong></div>
                         <div class="qnav-summary-row"><span>Status</span><strong id="qnavInfoStatus">-</strong></div>
                     </div>
@@ -107,13 +101,21 @@
                     </div>
                     <div class="qnav-header">Navigasi Soal</div>
                     <div class="qnav-grid" id="qnavGrid"></div>
-                    <div class="qnav-legend">
-                        <div class="qnav-legend-item"><span class="qnav-dot dot-answered"></span> Jawaban benar</div>
-                        <div class="qnav-legend-item"><span class="qnav-dot dot-wrong"></span> Jawaban salah</div>
-                        <div class="qnav-legend-item"><span class="qnav-dot dot-pending"></span> Essay belum dinilai</div>
-                        <div class="qnav-legend-item"><span class="qnav-dot dot-empty"></span> Tidak dijawab</div>
-                        <div class="qnav-legend-item"><span class="qnav-dot dot-doubt"></span> Ditandai ragu-ragu peserta</div>
-                        <div class="qnav-legend-item"><span class="qnav-dot dot-active"></span> Soal aktif</div>
+                    <div class="qnav-legend-wrap" id="qnavLegendWrap">
+                        <div class="qnav-legend" id="qnavLegend">
+                            <div class="qnav-legend-item"><span class="qnav-dot dot-answered"></span> Jawaban benar</div>
+                            <div class="qnav-legend-item"><span class="qnav-dot dot-wrong"></span> Jawaban salah</div>
+                            <div class="qnav-legend-item"><span class="qnav-dot dot-pending"></span> Essay belum dinilai</div>
+                            <div class="qnav-legend-item"><span class="qnav-dot dot-empty"></span> Tidak dijawab</div>
+                            <div class="qnav-legend-item"><span class="qnav-dot dot-doubt"></span> Ditandai ragu-ragu peserta</div>
+                            <div class="qnav-legend-item"><span class="qnav-dot dot-active"></span> Soal aktif</div>
+                        </div>
+                        <button type="button" class="qnav-legend-fade qnav-legend-fade-left" id="qnavLegendFadeLeft" aria-label="Geser legend ke kiri" tabindex="-1">
+                            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <button type="button" class="qnav-legend-fade qnav-legend-fade-right" id="qnavLegendFadeRight" aria-label="Geser legend ke kanan" tabindex="-1">
+                            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
                     </div>
                     <div class="qnav-summary">
                         <div class="qnav-summary-row"><span>Benar</span><strong id="sumAnswered">0 / 0</strong></div>

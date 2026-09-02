@@ -595,20 +595,55 @@ function renderAnswerArea() {
                 </div>
                 <label for="essayCatatanInput">Catatan untuk Peserta (opsional)</label>
                 <textarea class="form-control" id="essayCatatanInput" placeholder="Tulis catatan koreksi...">${escapeHtml(essayCatatan[activeQuestionId] || '')}</textarea>
+                <div class="essay-save-row" id="essaySaveRow" style="display:none;">
+                    <button type="button" class="btn btn-primary essay-save-btn" id="btnSaveEssayScore">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                        Simpan Nilai
+                    </button>
+                    <span class="essay-save-status" id="essaySaveStatus"></span>
+                </div>
             </div>`;
         answerWrap.innerHTML = '';
         answerWrap.appendChild(wrap);
+
+        const essaySaveRow = document.getElementById('essaySaveRow');
+        const btnSaveEssay = document.getElementById('btnSaveEssayScore');
+        const essaySaveStatus = document.getElementById('essaySaveStatus');
+        let _essaySaveHideTimer = null;
+
+        function markEssayScoreDirty() {
+            clearTimeout(_essaySaveHideTimer);
+            if (essaySaveRow) essaySaveRow.style.display = 'flex';
+            if (btnSaveEssay) btnSaveEssay.style.display = '';
+            if (essaySaveStatus) essaySaveStatus.textContent = '';
+        }
 
         document.getElementById('essayScoreInput').addEventListener('input', (e) => {
             const raw = e.target.value;
             essayScores[activeQuestionId] = raw === '' ? null : Math.max(0, Math.min(data.nilai, Number(raw)));
             renderQNav();
             triggerGradingSave();
+            markEssayScoreDirty();
         });
         document.getElementById('essayCatatanInput').addEventListener('input', (e) => {
             essayCatatan[activeQuestionId] = e.target.value;
             triggerGradingSave();
+            markEssayScoreDirty();
         });
+
+        if (btnSaveEssay) {
+            btnSaveEssay.addEventListener('click', () => {
+                saveGradingState();
+                clearTimeout(_essaySaveHideTimer);
+                btnSaveEssay.style.display = 'none';
+                if (essaySaveStatus) {
+                    essaySaveStatus.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Nilai tersimpan`;
+                }
+                _essaySaveHideTimer = setTimeout(() => {
+                    if (essaySaveRow) essaySaveRow.style.display = 'none';
+                }, 2000);
+            });
+        }
     }
 }
 
@@ -696,29 +731,16 @@ function triggerGradingSave() {
 }
 
 /* ==========================================================================
-   PILL DURASI PENGERJAAN (statis — bukan countdown, hanya menampilkan durasi
-   pengerjaan peserta yang sudah selesai)
+   INFO DURASI & WAKTU KIRIM (dipindahkan ke Info Summary panel navigasi soal
+   — statis, bukan countdown, hanya menampilkan durasi pengerjaan peserta
+   yang sudah selesai)
    ========================================================================== */
 function renderDurasiPill() {
-    document.getElementById('examTimerText').textContent = formatHMS(SUBMISSION_DATA.durasiPengerjaanDetik || 0);
+    document.getElementById('qnavInfoDurasi').textContent = formatHMS(SUBMISSION_DATA.durasiPengerjaanDetik || 0);
     const selesai = SUBMISSION_DATA.waktuSelesai ? new Date(SUBMISSION_DATA.waktuSelesai) : null;
-    document.getElementById('examTimerClock').textContent = selesai
+    document.getElementById('qnavInfoWaktuKirim').textContent = selesai
         ? selesai.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
         : '--:--';
-
-    const canvas = document.getElementById('timerCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const dpr = window.devicePixelRatio || 1;
-    const size = 32;
-    canvas.width = size * dpr; canvas.height = size * dpr;
-    ctx.scale(dpr, dpr);
-    const cx = size / 2, cy = size / 2, r = size / 2 - 3;
-    const pct = EXAM_DATA.durasiMenit ? Math.min(1, (SUBMISSION_DATA.durasiPengerjaanDetik || 0) / (EXAM_DATA.durasiMenit * 60)) : 0;
-    ctx.clearRect(0, 0, size, size);
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2);
-    ctx.strokeStyle = '#1A73E8'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke();
 }
 
 /* ==========================================================================
@@ -782,6 +804,41 @@ document.getElementById('examName').textContent = `Hasil Ujian — ${EXAM_DATA.n
 renderDurasiPill();
 renderQuestion();
 renderQNav();
+
+/* ==========================================================================
+   INDIKATOR SCROLL LEGEND NAVIGASI SOAL
+   ========================================================================== */
+(function initLegendScrollIndicator() {
+    const legend = document.getElementById('qnavLegend');
+    const fadeLeft = document.getElementById('qnavLegendFadeLeft');
+    const fadeRight = document.getElementById('qnavLegendFadeRight');
+    if (!legend || !fadeLeft || !fadeRight) return;
+
+    function updateFades() {
+        const hasOverflow = legend.scrollWidth > legend.clientWidth + 1;
+        if (!hasOverflow) {
+            fadeLeft.classList.remove('is-visible');
+            fadeRight.classList.remove('is-visible');
+            return;
+        }
+        const atStart = legend.scrollLeft <= 1;
+        const atEnd = legend.scrollLeft + legend.clientWidth >= legend.scrollWidth - 1;
+        fadeLeft.classList.toggle('is-visible', !atStart);
+        fadeRight.classList.toggle('is-visible', !atEnd);
+    }
+
+    legend.addEventListener('scroll', updateFades, { passive: true });
+    window.addEventListener('resize', updateFades);
+
+    fadeLeft.addEventListener('click', () => {
+        legend.scrollBy({ left: -Math.round(legend.clientWidth * 0.7), behavior: 'smooth' });
+    });
+    fadeRight.addEventListener('click', () => {
+        legend.scrollBy({ left: Math.round(legend.clientWidth * 0.7), behavior: 'smooth' });
+    });
+
+    updateFades();
+})();
 
 /* ==========================================================================
    FOCUS MODE (identik dengan ujian.js)
