@@ -195,7 +195,8 @@ function formatHMS(totalSec) {
     const h = Math.floor(totalSec / 3600);
     const m = Math.floor((totalSec % 3600) / 60);
     const s = Math.floor(totalSec % 60);
-    return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    const parts = h > 0 ? [h, m, s] : [m, s];
+    return parts.map(v => String(v).padStart(2, '0')).join(':');
 }
 
 /* ==========================================================================
