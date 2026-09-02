@@ -170,11 +170,24 @@
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* ==========================================================================
+           LAYOUT UTAMA
+           ========================================================================== */
+        .exam-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+        .exam-content { padding: 22px 28px 100px; display: flex; flex-direction: column; gap: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .exam-grid { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+
+        /* ==========================================================================
            DESKTOP RESTRICTION — editor hanya tersedia di layar ≥1024px
+           Diletakkan SETELAH rule .exam-wrapper di atas supaya urutan cascade
+           benar (specificity sama, jadi rule yang lebih akhir yang menang).
+           Overlay dibuat fixed + full-viewport dan body dikunci scroll-nya
+           sebagai pengaman ganda agar konten editor tidak pernah bocor.
            ========================================================================== */
         .desktop-restriction { display: none; }
 
         @media (max-width: 1023px) {
+            html, body { overflow: hidden; height: 100%; }
+
             .exam-wrapper { display: none; }
 
             .desktop-restriction {
@@ -182,9 +195,13 @@
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                min-height: 100vh;
+                position: fixed;
+                inset: 0;
+                z-index: 10000;
+                background: var(--bg-body);
                 text-align: center;
                 padding: 40px 24px;
+                overflow: hidden;
             }
             .desktop-restriction svg {
                 color: var(--primary);
@@ -205,13 +222,6 @@
                 margin: 0;
             }
         }
-
-        /* ==========================================================================
-           LAYOUT UTAMA
-           ========================================================================== */
-        .exam-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
-        .exam-content { padding: 22px 28px 100px; display: flex; flex-direction: column; gap: 18px; max-width: 1400px; margin: 0 auto; width: 100%; }
-        .exam-grid { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
 
         /* Panel Kiri: Navigasi Nomor Soal */
         .qnav-panel { position: sticky; top: calc(var(--header-height) + 24px); padding: 16px 16px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - var(--header-height) - 48px); }
