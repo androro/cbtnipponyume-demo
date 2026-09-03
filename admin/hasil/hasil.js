@@ -125,6 +125,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="label">Nilai Akhir</div>
                             <div class="val" id="modalNilaiAkhir">${(row.status === 'menunggu_penilaian' || row.status === 'belum_dinilai') ? '-' : row.nilai + '/' + row.maxSkorTotal}</div>
                         </div>
+                        <div class="modal-summary-item" id="modalSenseiItem">
+                            <div class="label">Sensei</div>
+                            <div class="val val-text" id="modalNamaSensei">${row.namaSensei || '-'}</div>
+                        </div>
                     </div>
                 `;
 
@@ -280,11 +284,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const usernames = ["andi.s", "budi.san", "citra.k", "dewi.l", "eka.p", "fajar.n", "gita.g", "hadi.k", "indra.w", "joko.s", "kartika.s", "lina.m"];
                 const kelas = ["JFT-A", "JFT-B", "JLPT-N3", "SSW-Makanan", "SSW-Otomotif"];
                 const exams = [
-                    { nama: "Tryout JFT #01", jenis: "jft", maxSkorPG: 80, hasEssay: true },
-                    { nama: "UAS Makanan Ganjil", jenis: "ssw", maxSkorPG: 80, hasEssay: true },
-                    { nama: "Simulasi JLPT 2024", jenis: "jlpt", maxSkorPG: 180, hasEssay: false },
-                    { nama: "Kuis Otomotif Dasar", jenis: "ssw", maxSkorPG: 100, hasEssay: false },
-                    { nama: "JFT Basic A2 Pagi", jenis: "jft", maxSkorPG: 80, hasEssay: true }
+                    { nama: "Tryout JFT #01", jenis: "jft", maxSkorPG: 80, hasEssay: true, sensei: "Sensei Hiroshi Tanaka" },
+                    { nama: "UAS Makanan Ganjil", jenis: "ssw", maxSkorPG: 80, hasEssay: true, sensei: "Sensei Yuki Sato" },
+                    { nama: "Simulasi JLPT 2024", jenis: "jlpt", maxSkorPG: 180, hasEssay: false, sensei: "Sensei Kenji Yamamoto" },
+                    { nama: "Kuis Otomotif Dasar", jenis: "ssw", maxSkorPG: 100, hasEssay: false, sensei: "Sensei Ayu Nakamura" },
+                    { nama: "JFT Basic A2 Pagi", jenis: "jft", maxSkorPG: 80, hasEssay: true, sensei: "Sensei Hiroshi Tanaka" }
                 ];
                 const statusNonEssay = ["lulus", "tidak_lulus", "menunggu_penilaian"];
                 
@@ -348,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         kelas: kelas[Math.floor(Math.random() * kelas.length)],
                         namaUjian: exam.nama,
                         jenisUjian: exam.jenis,
+                        namaSensei: exam.sensei,
                         hasEssay: exam.hasEssay,
                         nilaiPG: nilaiPG,
                         maxSkorPG: exam.maxSkorPG,
@@ -489,6 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <td>
                                 <span class="peserta-name">${row.namaPeserta}</span>
                                 <span class="exam-name-meta">${row.namaUjian}</span>
+                                <span class="exam-name-meta sensei-meta">${row.namaSensei || '-'}</span>
                             </td>
                             <td>${getBadgeJenis(row.jenisUjian)}</td>
                             <td>
