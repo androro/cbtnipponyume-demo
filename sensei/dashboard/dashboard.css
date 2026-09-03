@@ -313,16 +313,85 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 }
 .app-tooltip.show { opacity: 1; --ty: 0px; }
 
-/* --- Toast notifikasi (dummy: buka detail ujian) --- */
+/* --- Toast notifikasi sukses --- */
 .app-toast {
     position: fixed; bottom: 24px; right: 24px; background-color: var(--surface); color: var(--text-main);
     border: 1px solid var(--border); box-shadow: var(--shadow-lg); border-radius: var(--radius-md);
     padding: 14px 20px; font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 10px;
-    z-index: 1000; opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease;
-    max-width: 340px; pointer-events: none;
+    z-index: 2000; opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease;
+    max-width: 380px; pointer-events: none;
 }
 .app-toast.show { opacity: 1; transform: translateY(0); }
-.app-toast svg { color: var(--primary); flex-shrink: 0; }
+.app-toast.toast-success svg { color: var(--success); }
+.app-toast.toast-warning svg { color: var(--warning); }
+.app-toast.toast-danger  svg { color: var(--danger); }
+.app-toast.toast-info    svg { color: var(--primary); }
+
+/* --- Modal Konfirmasi --- */
+.modal-overlay {
+    position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    z-index: 1500; display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.modal-overlay.show { opacity: 1; visibility: visible; }
+
+.modal-box {
+    background-color: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    padding: 32px 32px 28px; width: 100%; max-width: 440px; margin: 16px;
+    transform: translateY(16px) scale(0.97);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-overlay.show .modal-box { transform: translateY(0) scale(1); }
+
+.modal-icon-wrap {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+}
+.modal-icon-wrap.icon-success { background-color: var(--bg-success); color: var(--success); }
+.modal-icon-wrap.icon-warning { background-color: var(--bg-warning); color: var(--warning); }
+.modal-icon-wrap.icon-danger  { background-color: var(--bg-danger);  color: var(--danger);  }
+.modal-icon-wrap.icon-info    { background-color: var(--primary-light); color: var(--primary); }
+
+.modal-title {
+    font-size: 1.1rem; font-weight: 700; color: var(--text-main);
+    margin-bottom: 8px; letter-spacing: -0.01em;
+}
+.modal-desc {
+    font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 6px;
+}
+.modal-subject {
+    display: inline-block; font-weight: 700; color: var(--text-main);
+    background-color: var(--hover-bg); border-radius: 6px;
+    padding: 3px 10px; font-size: 0.88rem; margin-bottom: 24px;
+}
+.modal-actions {
+    display: flex; gap: 10px; justify-content: flex-end;
+}
+.modal-btn {
+    padding: 10px 22px; border-radius: var(--radius-sm); font-family: var(--font-main);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none;
+    transition: all var(--transition); outline: none;
+}
+.modal-btn-cancel {
+    background-color: var(--hover-bg); color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+.modal-btn-cancel:hover { background-color: var(--border); color: var(--text-main); }
+
+.modal-btn-confirm { color: #fff; }
+.modal-btn-confirm.btn-success { background-color: var(--success); }
+.modal-btn-confirm.btn-success:hover { filter: brightness(1.1); }
+.modal-btn-confirm.btn-warning { background-color: var(--warning); }
+.modal-btn-confirm.btn-warning:hover { filter: brightness(1.08); }
+.modal-btn-confirm.btn-danger  { background-color: var(--danger); }
+.modal-btn-confirm.btn-danger:hover  { filter: brightness(1.1); }
+.modal-btn-confirm.btn-info    { background-color: var(--primary); }
+.modal-btn-confirm.btn-info:hover    { background-color: var(--primary-hover); }
+
+.modal-btn-confirm:active { transform: scale(0.97); }
 
 /* --- Empty State --- */
 .table-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 64px 24px; gap: 14px; }

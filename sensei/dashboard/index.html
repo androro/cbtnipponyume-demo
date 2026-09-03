@@ -101,8 +101,6 @@
                     <span class="menu-text">Hasil Ujian</span>
                 </a>
             </li>
-            
-            <!-- Menu Sensei Disembunyikan (Dihapus dari HTML) sesuai permintaan -->
 
             <li>
                 <a href="../pengumuman/" class="menu-item">
@@ -189,9 +187,9 @@
                     <h1>Selamat Datang, Sensei!</h1>
                     <p class="hero-date" id="displayDate">Membaca tanggal...</p>
                     <p class="hero-summary-text">
-                        Overview: 
-                        <strong style="color: var(--success);">2</strong> Ujian Aktif <span class="summary-divider">•</span> 
-                        <strong style="color: var(--primary);">45</strong> Total Peserta <span class="summary-divider">•</span> 
+                        Overview Ujian Saya: 
+                        <strong style="color: var(--success);">1</strong> Ujian Aktif <span class="summary-divider">•</span> 
+                        <strong style="color: var(--primary);">75</strong> Total Peserta <span class="summary-divider">•</span> 
                         <strong style="color: var(--info);">3</strong> Total Ujian
                     </p>
                 </div>
@@ -199,7 +197,7 @@
 
             <!-- 2. Menu Aksi Cepat -->
             <section class="quick-actions-grid">
-                <div class="action-card">
+                <a href="../ujian/editor/" class="action-card">
                     <div class="action-icon-wrap">
                         <svg class="icon icon-lg" viewBox="0 0 24 24">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -209,18 +207,8 @@
                         </svg>
                     </div>
                     <h3>Buat Ujian</h3>
-                </div>
-                <div class="action-card">
-                    <div class="action-icon-wrap">
-                        <svg class="icon icon-lg" viewBox="0 0 24 24">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <polyline points="9 15 11 17 16 12"></polyline>
-                        </svg>
-                    </div>
-                    <h3>Lihat Hasil</h3>
-                </div>
-                <div class="action-card">
+                </a>
+                <a href="../pengumuman/" class="action-card">
                     <div class="action-icon-wrap">
                         <svg class="icon icon-lg" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="10"></circle>
@@ -229,18 +217,28 @@
                         </svg>
                     </div>
                     <h3>Buat Pengumuman</h3>
-                </div>
-                <div class="action-card">
+                </a>
+                <a href="../peserta/" class="action-card">
                     <div class="action-icon-wrap">
                         <svg class="icon icon-lg" viewBox="0 0 24 24">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
                         </svg>
                     </div>
-                    <h3>Lihat Peserta</h3>
-                </div>
+                    <h3>Tambah Peserta</h3>
+                </a>
+                <a href="../hasil/" class="action-card">
+                    <div class="action-icon-wrap">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <polyline points="9 15 11 17 16 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Lihat Hasil</h3>
+                </a>
             </section>
 
             <!-- 3. Statistik Ringkas -->
@@ -255,7 +253,7 @@
                     </div>
                     <div class="metric-info">
                         <h4>Ujian Aktif</h4>
-                        <div class="value" style="color: var(--success);">2</div>
+                        <div class="value" style="color: var(--success);">1</div>
                     </div>
                 </div>
                 <div class="metric-card">
@@ -292,19 +290,19 @@
                     </div>
                     <div class="metric-info">
                         <h4>Total Peserta</h4>
-                        <div class="value" style="color: var(--primary);">45</div>
+                        <div class="value" style="color: var(--primary);">75</div>
                     </div>
                 </div>
             </section>
             
-            <!-- 4. Daftar Ujian Saya -->
+            <!-- 4. Daftar Ujian Terbaru -->
             <section class="panel-card">
                 <div class="panel-header">
                     <div class="panel-title">
                         <svg class="icon icon-lg" style="color: var(--primary);" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-                        Daftar Ujian Saya
+                        Ujian Saya Terbaru
                     </div>
-                    <a href="../ujian/index.html" class="btn-text">Lihat Semua</a>
+                    <a href="../ujian/" class="btn-text">Lihat Semua</a>
                 </div>
 
                 <!-- Toolbar: Search & Filter -->
@@ -328,7 +326,7 @@
                         </div>
                         <div class="filter-select-wrap">
                             <select id="filterJenis" class="filter-select">
-                                <option value="all">Semua Jenis Ujian</option>
+                                <option value="all">Semua Kategori Ujian</option>
                                 <option value="jlpt">JLPT</option>
                                 <option value="jft">JFT</option>
                                 <option value="ssw">SSW</option>
@@ -343,24 +341,24 @@
                         <thead>
                             <tr>
                                 <th>Nama Ujian</th>
-                                <th>Jenis</th>
+                                <th>Kategori</th>
                                 <th>Detail Ujian</th>
                                 <th>Status</th>
-                                <th>Terakhir Diubah</th>
+                                <th>Terakhir Diperbarui</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="examTableBody">
-                            <tr data-status="aktif" data-jenis="ssw" data-search="uas makanan ganjil">
+                            <tr data-status="aktif" data-jenis="ssw" data-search="uas makanan ganjil" data-id="uas-makanan-ganjil">
                                 <td>
-                                    <a href="#" class="paket-name">UAS Makanan Ganjil</a>
+                                    <a href="../ujian/editor/" class="paket-name">UAS Makanan Ganjil</a>
                                 </td>
-                                <td><span class="jenis-badge jenis-ssw">SSW Pengolahan Makanan</span></td>
+                                <td><span class="jenis-badge jenis-ssw">SSW</span></td>
                                 <td>
                                     <div class="exam-meta">
                                         <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>50 Soal</span>
                                         <span class="exam-meta-sep">•</span>
-                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>15 Peserta</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>45 Peserta</span>
                                         <span class="exam-meta-sep">•</span>
                                         <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>60 Menit</span>
                                     </div>
@@ -368,26 +366,25 @@
                                 <td><span class="badge badge-success">Aktif</span></td>
                                 <td>
                                     <div class="editor-meta">
-                                        <div class="time-meta">
-                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                            10 Menit lalu
-                                        </div>
+                                            <div class="time-meta">
+                                                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                                10 Menit lalu
+                                            </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="table-actions">
-                                        <button class="action-btn" data-tooltip="Lihat Detail"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                                        <button class="action-btn unpublish" data-tooltip="Unpublish"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 2.1l4 4-4 4"></path><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8"></path><path d="M7 21.9l-4-4 4-4"></path><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"></path></svg></button>
-                                        <button class="action-btn archive" data-tooltip="Arsipkan"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg></button>
+                                        <button class="action-btn" data-tooltip="Lihat Detail" data-href="../ujian/editor/"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                                        <button class="action-btn unpublish" data-tooltip="Unpublish" data-action="unpublish"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 2.1l4 4-4 4"></path><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8"></path><path d="M7 21.9l-4-4 4-4"></path><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"></path></svg></button>
+                                        <button class="action-btn archive" data-tooltip="Arsipkan" data-action="archive"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg></button>
                                     </div>
                                 </td>
                             </tr>
-                            
-                            <tr data-status="selesai" data-jenis="ssw" data-search="kuis otomotif dasar">
+                            <tr data-status="selesai" data-jenis="ssw" data-search="kuis otomotif dasar" data-id="kuis-otomotif-dasar">
                                 <td>
-                                    <a href="#" class="paket-name">Kuis Otomotif Dasar</a>
+                                    <a href="../ujian/editor/" class="paket-name">Kuis Otomotif Dasar</a>
                                 </td>
-                                <td><span class="jenis-badge jenis-ssw">SSW Otomotif Dasar</span></td>
+                                <td><span class="jenis-badge jenis-ssw">SSW</span></td>
                                 <td>
                                     <div class="exam-meta">
                                         <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>25 Soal</span>
@@ -400,49 +397,48 @@
                                 <td><span class="badge badge-neutral">Selesai</span></td>
                                 <td>
                                     <div class="editor-meta">
-                                        <div class="time-meta">
-                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                            Kemarin, 14:00
-                                        </div>
+                                            <div class="time-meta">
+                                                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                                Kemarin, 14:00
+                                            </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="table-actions">
-                                        <button class="action-btn" data-tooltip="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
-                                        <button class="action-btn" data-tooltip="Lihat Detail"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
-                                        <button class="action-btn archive" data-tooltip="Arsipkan"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"></polyline><rect x="1" y="3" width="22" height="5"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg></button>
+                                        <button class="action-btn" data-tooltip="Edit" data-href="../ujian/editor/"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                                        <button class="action-btn" data-tooltip="Publish" data-action="publish"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path></svg></button>
+                                        <button class="action-btn delete" data-tooltip="Hapus" data-action="delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                                     </div>
                                 </td>
                             </tr>
-                            
-                            <tr data-status="draft" data-jenis="jft" data-search="tryout jft #01">
+                            <tr data-status="draft" data-jenis="jlpt" data-search="simulasi jlpt 2024" data-id="simulasi-jlpt-2024">
                                 <td>
-                                    <a href="#" class="paket-name">Tryout JFT #01</a>
+                                    <a href="../ujian/editor/" class="paket-name">Simulasi JLPT 2024</a>
                                 </td>
-                                <td><span class="jenis-badge jenis-jft">JFT Basic A2</span></td>
+                                <td><span class="jenis-badge jenis-jlpt">JLPT</span></td>
                                 <td>
                                     <div class="exam-meta">
-                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>60 Soal</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>90 Soal</span>
                                         <span class="exam-meta-sep">•</span>
                                         <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>0 Peserta</span>
                                         <span class="exam-meta-sep">•</span>
-                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>90 Menit</span>
+                                        <span class="exam-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>120 Menit</span>
                                     </div>
                                 </td>
                                 <td><span class="badge badge-warning">Draft</span></td>
                                 <td>
                                     <div class="editor-meta">
-                                        <div class="time-meta">
-                                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                            3 Hari lalu
-                                        </div>
+                                            <div class="time-meta">
+                                                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                                2 Hari lalu
+                                            </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="table-actions">
-                                        <button class="action-btn" data-tooltip="Edit"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
-                                        <button class="action-btn" data-tooltip="Publish"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path></svg></button>
-                                        <button class="action-btn delete" data-tooltip="Hapus"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                                        <button class="action-btn" data-tooltip="Edit" data-href="../ujian/editor/"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+                                        <button class="action-btn" data-tooltip="Publish" data-action="publish"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path></svg></button>
+                                        <button class="action-btn delete" data-tooltip="Hapus" data-action="delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
                                     </div>
                                 </td>
                             </tr>
@@ -464,10 +460,13 @@
                 </div>
             </section>
 
-
         </main>
     </div>
+
+    <!-- External JS: Theme (Dark Mode) -->
     <script src="../../assets/js/theme.js"></script>
-    <script src="dashboard.js"></script>
+    <!-- Dashboard Logic -->
+    <script src="dashboard.js" defer></script>
+
 </body>
 </html>
