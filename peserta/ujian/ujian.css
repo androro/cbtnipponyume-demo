@@ -471,6 +471,14 @@
             transition: all 0.18s ease;
             position: relative;
         }
+
+        /* Samakan lebar tombol "Lanjut" (section) dengan tombol "Berikutnya",
+           karena keduanya saling menggantikan posisi (toggle display) */
+        #btnNextSoal,
+        #btnNextSection {
+            min-width: 150px;
+            justify-content: center;
+        }
         #btnPrevSoal:hover {
             background: var(--hover-bg);
             border-color: var(--text-muted);
@@ -870,7 +878,8 @@
                 display: none;
             }
             #btnPrevSoal,
-            #btnNextSoal {
+            #btnNextSoal,
+            #btnNextSection {
                 flex: 1;
                 padding: 12px 10px;
                 font-size: 0.88rem;
@@ -879,9 +888,11 @@
                 transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
                 -webkit-tap-highlight-color: transparent;
                 min-height: 46px;
+                min-width: 0;
             }
             #btnPrevSoal:active,
-            #btnNextSoal:active {
+            #btnNextSoal:active,
+            #btnNextSection:active {
                 animation: bottomBtnTap 0.18s ease forwards;
             }
             #btnNextSoal {
