@@ -225,10 +225,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const items = DUMMY_PENGUMUMAN.slice(0, MAX_PENGUMUMAN);
-        let currentIndex = 0;
+        const total = items.length;
+        let currentIndex = 0; // index logis 0..total-1, dipakai untuk dot indicator
 
-        if (track) {
-            track.innerHTML = items.map(p => `
+        function slideTemplate(p) {
+            return `
                 <div class="carousel-slide">
                     <div class="preview-card">
                         <div class="preview-card-title">${escapeHtml(p.judul)}</div>
@@ -239,7 +240,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+        }
+
+        // Supaya dari slide terakhir bisa "kembali ke awal" namun animasinya tetap
+        // geser ke kiri (bukan lompat mundur), track ditambah 1 kloningan slide
+        // pertama di ujung akhir. Urutan DOM: [item0, item1, ..., itemN-1, kloneItem0]
+        if (track) {
+            const slidesHtml = items.map(p => slideTemplate(p)).join('');
+            const cloneFirst = total > 1 ? slideTemplate(items[0]) : '';
+            track.innerHTML = slidesHtml + cloneFirst;
         }
 
         if (dotsWrap) {
@@ -249,26 +259,110 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Jika hanya 1 pengumuman, navigasi tidak diperlukan.
-        if (items.length <= 1) {
+        if (total <= 1) {
             if (navWrap) navWrap.style.display = 'none';
         }
 
-        function goTo(index) {
-            const total = items.length;
-            currentIndex = ((index % total) + total) % total; // loop infinite ke dua arah
-            if (track) track.style.transform = `translateX(-${currentIndex * 100}%)`;
-            if (dotsWrap) {
-                dotsWrap.querySelectorAll('.carousel-dot').forEach((dot, i) => {
-                    dot.classList.toggle('active', i === currentIndex);
-                });
+        // visualPos = posisi slide yang sedang tampil di DOM (0..total, di mana
+        // posisi "total" adalah kloningan slide pertama di ujung akhir track).
+        let visualPos = 0;
+        let isAnimating = false;
+
+        function setTrackPosition(pos, withTransition) {
+            if (!track) return;
+            track.style.transition = withTransition ? '' : 'none';
+            track.style.transform = `translateX(-${pos * 100}%)`;
+            if (!withTransition) {
+                void track.offsetHeight; // paksa reflow supaya perubahan tanpa transisi langsung berlaku
+                track.style.transition = '';
             }
         }
 
-        if (prevBtn) prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
-        if (nextBtn) nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+        function updateDots() {
+            if (!dotsWrap) return;
+            dotsWrap.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        // Maju satu slide (dipakai oleh auto-slide & tombol next). Selalu geser ke
+        // kiri; saat berada di slide terakhir, akan lanjut geser ke kloningan slide
+        // pertama, lalu diam-diam "dilompat" balik ke slide pertama yang asli tanpa
+        // transisi begitu animasi selesai — sehingga secara visual tetap mulus ke kiri.
+        function goNext() {
+            if (isAnimating || total <= 1) return;
+            isAnimating = true;
+            visualPos += 1;
+            currentIndex = (currentIndex + 1) % total;
+            setTrackPosition(visualPos, true);
+            updateDots();
+        }
+
+        // Mundur satu slide (dipakai tombol prev & swipe ke kanan). Karena tidak
+        // ada kloningan di awal, saat sudah di slide pertama langsung dipindah ke
+        // posisi slide terakhir tanpa transisi, baru digeser normal ke kiri/kanan.
+        function goPrev() {
+            if (isAnimating || total <= 1) return;
+            isAnimating = true;
+            if (visualPos === 0) {
+                setTrackPosition(total, false); // lompat diam-diam ke posisi kloningan (== slide pertama)
+                visualPos = total;
+            }
+            visualPos -= 1;
+            currentIndex = (currentIndex - 1 + total) % total;
+            setTrackPosition(visualPos, true);
+            updateDots();
+        }
+
+        // Lompat langsung ke index tertentu (dipakai oleh dot indicator).
+        function goToIndex(index) {
+            if (isAnimating || total <= 1 || index === currentIndex) return;
+            isAnimating = true;
+            visualPos += (index - currentIndex);
+            currentIndex = index;
+            setTrackPosition(visualPos, true);
+            updateDots();
+        }
+
+        if (track) {
+            track.addEventListener('transitionend', () => {
+                isAnimating = false;
+                // Begitu selesai berhenti di kloningan slide pertama (ujung akhir),
+                // diam-diam lompat balik ke slide pertama asli (posisi 0) tanpa transisi.
+                if (visualPos >= total) {
+                    visualPos = 0;
+                    setTrackPosition(visualPos, false);
+                }
+            });
+        }
+
+        // ----- Auto-slide (geser otomatis ke kiri) -----
+        const AUTO_SLIDE_DELAY = 5000; // jeda antar geser otomatis (ms)
+        let autoSlideTimer = null;
+
+        function startAutoSlide() {
+            if (total <= 1) return; // tidak perlu auto-slide jika cuma 1 slide
+            stopAutoSlide();
+            autoSlideTimer = setInterval(goNext, AUTO_SLIDE_DELAY);
+        }
+
+        function stopAutoSlide() {
+            if (autoSlideTimer) {
+                clearInterval(autoSlideTimer);
+                autoSlideTimer = null;
+            }
+        }
+
+        // Setiap interaksi manual: mulai ulang timer supaya slide berikutnya tidak
+        // langsung geser tiba-tiba setelah user berinteraksi.
+        if (prevBtn) prevBtn.addEventListener('click', () => { goPrev(); startAutoSlide(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { goNext(); startAutoSlide(); });
         if (dotsWrap) {
             dotsWrap.querySelectorAll('.carousel-dot').forEach(dot => {
-                dot.addEventListener('click', () => goTo(parseInt(dot.dataset.index, 10)));
+                dot.addEventListener('click', () => {
+                    goToIndex(parseInt(dot.dataset.index, 10));
+                    startAutoSlide();
+                });
             });
         }
 
@@ -281,27 +375,104 @@ document.addEventListener('DOMContentLoaded', () => {
             track.addEventListener('touchstart', (e) => {
                 startX = e.touches[0].clientX;
                 isDragging = true;
+                stopAutoSlide();
             }, { passive: true });
 
             track.addEventListener('touchend', (e) => {
                 if (!isDragging) return;
                 isDragging = false;
                 const deltaX = e.changedTouches[0].clientX - startX;
-                if (deltaX > SWIPE_THRESHOLD) goTo(currentIndex - 1);
-                else if (deltaX < -SWIPE_THRESHOLD) goTo(currentIndex + 1);
+                if (deltaX > SWIPE_THRESHOLD) goPrev();
+                else if (deltaX < -SWIPE_THRESHOLD) goNext();
+                startAutoSlide();
             });
         }
 
+        // Jeda auto-slide saat pointer berada di atas carousel (desktop), lanjut lagi saat pointer keluar.
+        if (carousel) {
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+        }
+
+        // Jeda auto-slide saat tab/halaman tidak aktif, lanjut lagi saat aktif kembali.
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopAutoSlide();
+            else startAutoSlide();
+        });
+
         if (carousel) carousel.style.display = 'flex';
+
+        startAutoSlide();
 
         if (DUMMY_PENGUMUMAN.length > MAX_PENGUMUMAN) {
             if (seeAllWrap) seeAllWrap.style.display = 'block';
         }
-        if (seeAllBtn) {
-            seeAllBtn.addEventListener('click', () => {
-                console.log('Halaman "Lihat Semua Pengumuman" belum dibuat pada tahap ini.');
+
+        // ----- Modal "Lihat Semua Pengumuman" -----
+        const modalOverlay = document.getElementById('pgmModalOverlay');
+        const modalBox = document.getElementById('pgmModalBox');
+        const modalBody = document.getElementById('pgmModalBody');
+        const modalCloseBtn = document.getElementById('pgmModalCloseBtn');
+
+        function announcementCardHtml(p) {
+            return `
+                <div class="preview-card">
+                    <div class="preview-card-title">${escapeHtml(p.judul)}</div>
+                    <div class="preview-card-body">${escapeHtml(p.ringkasan)}</div>
+                    <div class="preview-card-footer">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span>${escapeHtml(p.tanggal)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openModal() {
+            if (!modalOverlay) return;
+            if (modalBody) {
+                modalBody.innerHTML = DUMMY_PENGUMUMAN.length
+                    ? DUMMY_PENGUMUMAN.map(announcementCardHtml).join('')
+                    : `
+                        <div class="table-empty-state">
+                            <div class="table-empty-icon">
+                                <svg class="icon icon-xl" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                            </div>
+                            <div class="table-empty-title">Belum ada pengumuman.</div>
+                        </div>
+                    `;
+            }
+            stopAutoSlide(); // jeda carousel di belakang modal selama modal terbuka
+            modalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => modalOverlay.classList.add('open'));
+        }
+
+        function closeModal() {
+            if (!modalOverlay) return;
+            modalOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                if (!modalOverlay.classList.contains('open')) {
+                    modalOverlay.style.display = 'none';
+                }
+            }, 250); // selaras dengan durasi transisi CSS (var(--transition))
+            startAutoSlide();
+        }
+
+        if (seeAllBtn) seeAllBtn.addEventListener('click', openModal);
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+        if (modalOverlay) {
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) closeModal(); // klik di luar kotak modal
             });
         }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('open')) closeModal();
+        });
     }
 
     /* ==========================================================================
@@ -314,12 +485,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (skeletonWrap) skeletonWrap.style.display = 'none';
 
-        if (!DUMMY_UJIAN.length) {
+        // "Ujian Tersedia" hanya menampilkan ujian yang sedang berlangsung atau
+        // akan datang — ujian berstatus "selesai" tidak relevan untuk seksi ini.
+        const ujianTersedia = DUMMY_UJIAN.filter(u => u.status !== 'selesai');
+
+        if (!ujianTersedia.length) {
             if (emptyState) emptyState.style.display = 'flex';
             return;
         }
 
-        const items = DUMMY_UJIAN.slice(0, MAX_UJIAN);
+        const items = ujianTersedia.slice(0, MAX_UJIAN);
         if (listWrap) {
             listWrap.innerHTML = items.map(u => `
                 <div class="preview-card exam-card">
@@ -341,16 +516,18 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span>${u.durasiMenit} menit</span>
                         </div>
                     </div>
-                    ${examButton(u.status)}
+                    ${examButton(u.status, u.id)}
                 </div>
             `).join('');
             listWrap.style.display = 'grid';
         }
     }
 
-    function examButton(status) {
+    function examButton(status, ujianId) {
         if (status === 'berlangsung') {
-            return `<button class="btn-primary exam-card-action" type="button">Mulai Ujian</button>`;
+            // Arahkan ke halaman Ujian. Sesuaikan path/parameter ini nanti
+            // sesuai kebutuhan (mis. menyertakan ID ujian ke query string atau route).
+            return `<a href="../ujian/?id=${encodeURIComponent(ujianId)}" class="btn-primary exam-card-action">Mulai Ujian</a>`;
         }
         if (status === 'akan_datang') {
             return `<button class="btn-secondary exam-card-action" type="button" disabled>Belum Dimulai</button>`;

@@ -1,4 +1,4 @@
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: var(--font-main); background-color: var(--bg-body); color: var(--text-main);
             -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color var(--transition), color var(--transition);
@@ -134,7 +134,6 @@
         .settings-form-group { margin-bottom: 20px; }
         .settings-form-row .settings-form-group { margin-bottom: 0; }
         .settings-form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
-        .settings-form-group .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
 
         .settings-input {
             width: 100%; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border);
@@ -142,6 +141,21 @@
         }
         .settings-input:focus { outline: none; background-color: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
         .settings-input-readonly, .settings-input-readonly:disabled { opacity: 1; color: var(--text-main) !important; -webkit-text-fill-color: var(--text-main); cursor: default; }
+
+        .settings-input-wrapper { position: relative; display: flex; align-items: center; }
+        .settings-input-wrapper .settings-input { padding-right: 44px; }
+        .password-peek-btn {
+            position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+            display: flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; border: none; background: transparent; border-radius: var(--radius-sm);
+            color: var(--text-muted); cursor: pointer; transition: all var(--transition);
+        }
+        .password-peek-btn:hover { color: var(--text-main); background-color: var(--hover-bg); }
+        .password-peek-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--primary-light); }
+        .password-peek-btn .eye-closed { display: none; }
+        .password-peek-btn[aria-pressed="true"] .eye-open { display: none; }
+        .password-peek-btn[aria-pressed="true"] .eye-closed { display: block; }
+        .password-peek-btn[aria-pressed="true"] { color: var(--primary); }
 
         .settings-static-info { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--radius-sm); background-color: var(--hover-bg); color: var(--text-main); font-size: 0.92rem; font-weight: 500; }
         .settings-static-info svg { color: var(--text-muted); flex-shrink: 0; }

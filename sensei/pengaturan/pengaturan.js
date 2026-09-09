@@ -173,6 +173,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------
+       3c. PROFIL: Tombol Intip Password (show/hide isi input password)
+       ---------------------------------------------------------------- */
+    const passwordToggleIcons = document.querySelectorAll('.password-toggle-icon');
+    passwordToggleIcons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetInput = document.getElementById(btn.dataset.target);
+            if (!targetInput) return;
+            const isRevealed = targetInput.type === 'text';
+            targetInput.type = isRevealed ? 'password' : 'text';
+            btn.classList.toggle('revealed', !isRevealed);
+            btn.setAttribute('aria-label', isRevealed ? 'Tampilkan password' : 'Sembunyikan password');
+        });
+    });
+
+    /* ----------------------------------------------------------------
        4. TAMPILAN: Pilihan Tema (Light / Dark / Ikuti Sistem)
           Menggunakan mekanisme localStorage 'theme' yang sudah ada.
        ---------------------------------------------------------------- */

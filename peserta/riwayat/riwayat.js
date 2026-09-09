@@ -1,4 +1,4 @@
-        document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
             /* ==========================================================================
                1. LAYOUT: Sidebar toggle, Jam Digital, Dropdown Profil
                ========================================================================== */
@@ -56,7 +56,7 @@
             const STATUS_CONFIG = {
                 lulus: { class: 'badge-success', label: 'Lulus' },
                 belum_lulus: { class: 'badge-danger', label: 'Belum Lulus' },
-                menunggu: { class: 'badge-warning', label: 'Menunggu Penilaian' }
+                menunggu: { class: 'badge-warning', label: 'Menunggu' }
             };
 
             const DUMMY_HISTORY = [
@@ -158,7 +158,6 @@
                                 <span style="font-weight: 700; color: ${colorNilai}; font-size: 0.95rem;">Nilai Akhir: ${h.nilai}</span>
                             </div>
                         </div>
-                        <button class="btn-outline exam-card-action" type="button">Lihat Detail</button>
                     </div>
                 `}).join('');
             }

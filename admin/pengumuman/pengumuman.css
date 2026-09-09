@@ -434,7 +434,6 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 
 .form-group   { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-main); }
-.form-hint    { font-size: 0.74rem; color: var(--text-muted); }
 .form-control {
     width: 100%; padding: 10px 12px;
     border-radius: var(--radius-sm); border: 1px solid var(--border);

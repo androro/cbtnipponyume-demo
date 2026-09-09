@@ -169,6 +169,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------
+       3c. PROFIL: Intip Password (toggle show/hide isi password)
+       ---------------------------------------------------------------- */
+    const passwordPeekBtns = document.querySelectorAll('.password-peek-btn');
+    passwordPeekBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.dataset.target;
+            const input = document.getElementById(targetId);
+            if (!input) return;
+
+            const eyeIcon = btn.querySelector('.icon-eye');
+            const eyeOffIcon = btn.querySelector('.icon-eye-off');
+            const isRevealed = input.type === 'text';
+
+            input.type = isRevealed ? 'password' : 'text';
+            btn.classList.toggle('is-active', !isRevealed);
+            btn.setAttribute('aria-label', isRevealed ? 'Intip password' : 'Sembunyikan password');
+            btn.setAttribute('title', isRevealed ? 'Intip password' : 'Sembunyikan password');
+            if (eyeIcon && eyeOffIcon) {
+                eyeIcon.style.display = isRevealed ? '' : 'none';
+                eyeOffIcon.style.display = isRevealed ? 'none' : '';
+            }
+        });
+    });
+
+    /* ----------------------------------------------------------------
        4. TAMPILAN: Pilihan Tema (Light / Dark / Ikuti Sistem)
           Menggunakan mekanisme localStorage 'theme' yang sudah ada.
        ---------------------------------------------------------------- */

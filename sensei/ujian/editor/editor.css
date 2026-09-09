@@ -181,6 +181,174 @@ input:checked + .slider:before { transform: translateX(18px); }
 .drag-handle { color: var(--border); display: flex; align-items: center; justify-content: center; transition: color var(--transition); margin-right: 6px; cursor: grab; }
 .q-item:hover .drag-handle { color: var(--text-muted); }
 
+/* ==========================================================================
+   SECTION SYSTEM
+   ========================================================================== */
+.section-block { display: flex; flex-direction: column; gap: 0; margin-bottom: 10px; }
+.section-block:last-child { margin-bottom: 0; }
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px 8px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--primary-light);
+    border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--transition);
+    position: relative;
+}
+.section-header:hover { background-color: color-mix(in srgb, var(--primary) 12%, transparent); }
+.section-header:hover .section-actions { opacity: 1; }
+
+.section-chevron {
+    color: var(--primary);
+    flex-shrink: 0;
+    transition: transform var(--transition);
+    display: flex;
+    align-items: center;
+}
+.section-chevron svg { width: 14px; height: 14px; stroke-width: 2.5px; }
+.section-block.collapsed .section-chevron { transform: rotate(-90deg); }
+
+.section-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    background-color: var(--primary);
+    color: white;
+    border-radius: 4px;
+    padding: 1px 6px;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+}
+
+.section-nama {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.section-count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--primary) 70%, transparent);
+    flex-shrink: 0;
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    border-radius: 10px;
+    padding: 1px 7px;
+}
+
+.section-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity var(--transition);
+    flex-shrink: 0;
+}
+.section-action-btn {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: var(--primary);
+    transition: background-color var(--transition);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+}
+.section-action-btn:hover { background-color: color-mix(in srgb, var(--primary) 20%, transparent); }
+.section-action-btn.danger { color: var(--danger); }
+.section-action-btn.danger:hover { background-color: var(--bg-danger); }
+.section-action-btn svg { width: 12px; height: 12px; stroke-width: 2.5px; }
+
+.section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 0 0 12px;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+.section-block.collapsed .section-body {
+    display: none;
+}
+/* Saat section collapsed menjadi drop target, tampilkan body agar soal bisa dijatuhkan */
+.section-block.collapsed .section-body.drag-over-section {
+    display: flex;
+    min-height: 44px;
+}
+
+.section-empty {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 10px 8px 12px;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    font-style: italic;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-add-soal-footer {
+    padding: 6px 2px 2px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    gap: 5px;
+}
+
+.section-add-soal-btn {
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    font-style: normal;
+}
+
+.section-add-soal-btn:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+}
+
+/* Drop zone highlight saat drag ke dalam section */
+.section-body.drag-over-section {
+    border: 2px dashed var(--primary);
+    background-color: var(--primary-light);
+    border-radius: var(--radius-sm);
+    padding: 6px 6px 6px 10px;
+}
+
+/* Active section indicator di editor */
+.editor-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    background-color: var(--primary-light);
+    border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+    border-radius: 20px;
+    padding: 3px 10px;
+}
+
+
 /* Panel Kanan: Editor Soal */
 .editor-header-meta { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
 .editor-title { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
@@ -230,6 +398,130 @@ input:checked + .slider:before { transform: translateX(18px); }
 .cap-volume::-moz-range-thumb { width: 11px; height: 11px; border: none; border-radius: 50%; background: var(--text-muted); cursor: pointer; }
 .cap.is-disabled { opacity: 0.5; pointer-events: none; }
 @media (max-width: 640px) { .cap-vol-wrap { display: none; } }
+
+/* ==========================================================================
+   CVP — Custom Video Player (mengikuti pola .cap)
+   ========================================================================== */
+.cvp { display: flex; flex-direction: column; gap: 0; background-color: var(--hover-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; width: 100%; }
+.cvp-screen-wrap { position: relative; width: 100%; background: #000; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px 10px 0 0; }
+.cvp-canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cvp-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: transparent; transition: background var(--transition); }
+.cvp-overlay.show-overlay { background: rgba(0,0,0,0.35); }
+.cvp-big-play { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: 2px solid rgba(255,255,255,0.6); color: #fff; transition: transform var(--transition), opacity var(--transition), background var(--transition); opacity: 0; pointer-events: none; }
+.cvp-big-play svg { width: 26px; height: 26px; fill: #fff; stroke: none; margin-left: 3px; }
+.cvp-overlay.show-overlay .cvp-big-play { opacity: 1; pointer-events: auto; }
+.cvp-big-play:hover { transform: scale(1.12); background: rgba(255,255,255,0.25); }
+.cvp-controls { display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; border-top: 1px solid var(--border); }
+.cvp-play-btn { flex-shrink: 0; }
+.cvp-fullscreen-btn { color: var(--text-muted); display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; transition: color var(--transition); }
+.cvp-fullscreen-btn:hover { color: var(--text-main); }
+.cvp-fullscreen-btn svg { width: 16px; height: 16px; }
+.cvp-fullscreen-btn .cvp-icon-compress { display: none; }
+.cvp.is-fullscreen .cvp-fullscreen-btn .cvp-icon-expand { display: none; }
+.cvp.is-fullscreen .cvp-fullscreen-btn .cvp-icon-compress { display: flex; }
+.cvp.is-disabled { opacity: 0.5; pointer-events: none; }
+
+/* ==========================================================================
+   FORMATTING TOOLBAR (Bold / Italic / Underline)
+   ========================================================================== */
+.format-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 8px;
+    background-color: var(--hover-bg);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    transition: border-color var(--transition);
+}
+.format-toolbar:has(+ .format-textarea:focus),
+.format-toolbar:has(+ .wysiwyg-editor:focus),
+.format-toolbar:has(+ .wysiwyg-editor:focus-visible) {
+    border-color: var(--primary);
+}
+.format-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: all var(--transition);
+    line-height: 1;
+    user-select: none;
+}
+.format-btn:hover {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+}
+.format-btn:active,
+.format-btn.active {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.format-btn .icon { stroke-width: 2.5px; }
+.format-toolbar-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+    margin: 0 6px;
+    flex-shrink: 0;
+}
+.format-hint {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-style: italic;
+    white-space: nowrap;
+    padding-left: 2px;
+}
+
+/* Textarea menyambung dengan toolbar di atas */
+textarea.format-textarea {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+textarea.format-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* WYSIWYG editor — menyambung dengan toolbar, formatting tampil langsung */
+.wysiwyg-editor {
+    min-height: 120px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    word-break: break-word;
+    white-space: pre-wrap;
+    outline: none;
+    cursor: text;
+}
+.wysiwyg-editor:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+.wysiwyg-editor:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+.wysiwyg-editor ruby { ruby-align: center; }
+.wysiwyg-editor rt { font-size: 0.6em; color: var(--text-muted); }
+.wysiwyg-editor strong { font-weight: 700; }
+.wysiwyg-editor em { font-style: italic; }
+.wysiwyg-editor u { text-decoration: underline; }
 
 /* Pilihan Jawaban */
 .choices-container { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
@@ -308,3 +600,1066 @@ input:checked + .slider:before { transform: translateX(18px); }
 .dropdown-divider { height: 1px; background-color: var(--border); margin: 6px 0; }
 .text-danger { color: var(--danger); }
 .text-danger:hover { background-color: var(--bg-danger); }
+/* ==========================================================================
+   CONTEXT MENU — PINDAHKAN SOAL KE SECTION
+   ========================================================================== */
+.q-context-menu {
+    position: absolute;
+    z-index: 9999;
+    min-width: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.08);
+    padding: 4px;
+    font-size: 0.82rem;
+    overflow: hidden;
+    animation: ctxFadeIn 0.1s ease;
+}
+
+@keyframes ctxFadeIn {
+    from { opacity: 0; transform: scale(0.97) translateY(-4px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.q-context-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px 6px 10px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.q-context-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background: none;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: background-color 0.12s;
+}
+
+.q-context-menu-item:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.q-context-menu-empty {
+    padding: 8px 12px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.q-context-menu-item.disabled,
+.q-context-menu-item:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.q-context-menu-separator {
+    height: 1px;
+    background-color: var(--border);
+    margin: 4px 0;
+}
+
+.q-context-menu-item.danger {
+    color: var(--danger);
+}
+
+.q-context-menu-item.danger:hover {
+    background-color: var(--bg-danger);
+    color: var(--danger);
+}
+/* ==========================================================================
+   REFACTORED FROM INLINE STYLES — index.html & editor.js templates
+   ========================================================================== */
+
+/* Topbar: breadcrumb prefix */
+.breadcrumb-prefix {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 1rem;
+    margin-right: 8px;
+}
+
+/* Topbar: clock ring (track) */
+.clock-ring-track {
+    opacity: 0.2;
+}
+
+/* Topbar: clock progress ring */
+.clock-ring-progress {
+    transition: stroke-dashoffset 1s linear;
+}
+
+/* Dropdown profile header */
+.profile-dropdown-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+}
+.profile-dropdown-name {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+.profile-dropdown-role {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Dropdown item icon */
+.dropdown-item-icon {
+    margin-right: 8px;
+    color: var(--text-muted);
+}
+
+/* Page heading block */
+.page-heading-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+.page-heading-text h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+.page-heading-text p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Panel card: flex column variant */
+.panel-card-col {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Panel card: right-column stack */
+.panel-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Ringkasan panel */
+.panel-card-summary {
+    padding: 20px;
+}
+.card-header-summary {
+    margin-bottom: 16px;
+}
+.card-title-sm {
+    font-size: 0.95rem;
+}
+
+/* Summary: jenis soal value */
+.summary-jenis-soal {
+    display: flex;
+    gap: 12px;
+}
+
+/* Summary: passing grade muted span */
+.summary-passing-muted {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Summary: essay warning banner */
+.summary-essay-warning {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background-color: var(--bg-warning);
+    border: 1px solid var(--warning);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    color: var(--text-main);
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.summary-essay-warning-icon {
+    color: var(--warning);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Pengaturan panel */
+.panel-card-settings {
+    padding: 20px;
+}
+.card-title-settings {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+.settings-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* Passing grade form group */
+.form-group-mb16 {
+    margin-bottom: 16px;
+}
+
+/* Deskripsi/petunjuk textarea group */
+.form-group-deskripsi {
+    margin-bottom: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.form-control-deskripsi {
+    flex: 1;
+    min-height: 80px;
+    resize: none;
+}
+
+/* Info identitas pembuat */
+.info-readonly-mt-auto {
+    margin-top: auto;
+}
+
+/* Workspace: left panel */
+.workspace-left-panel {
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+}
+.workspace-panel-title {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    padding: 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.workspace-panel-hint {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 0 8px;
+    margin-bottom: 12px;
+}
+.question-list-flex {
+    flex: 1;
+}
+
+/* Workspace: right panel */
+.workspace-right-panel {
+    padding: 30px;
+    position: relative;
+    min-height: 600px;
+}
+
+/* Add section button (compact) */
+.btn-add-section {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    gap: 5px;
+}
+
+/* Editor skeleton */
+.editor-skeleton {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    right: 30px;
+    bottom: 30px;
+    background: var(--surface);
+    z-index: 10;
+}
+.skeleton-title { width: 30%; height: 28px; }
+.skeleton-body  { width: 100%; height: 120px; }
+.skeleton-row   { width: 100%; height: 48px; }
+
+/* Editor: furigana disclaimer */
+.furigana-disclaimer {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.4;
+    background-color: var(--hover-bg);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border);
+}
+.furigana-disclaimer strong {
+    color: var(--text-main);
+}
+.furigana-code {
+    color: var(--primary);
+    font-weight: 600;
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+}
+
+/* Editor: tipe soal / switch row */
+.form-grid-2-center {
+    align-items: center;
+    margin-bottom: 24px;
+}
+.form-group-no-mb {
+    margin-bottom: 0;
+}
+.switch-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+}
+.switch-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.switch-label {
+    margin-bottom: 0;
+}
+
+/* Section badge: hidden by default (JS shows) */
+.editor-section-badge-hidden {
+    display: none;
+}
+
+/* Autosave: success state icon */
+.autosave-icon {
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* Primary icon (card title) */
+.icon-primary {
+    color: var(--primary);
+}
+
+/* Modal icon: warning variant */
+.modal-icon-warning {
+    background-color: var(--bg-danger);
+    color: var(--danger);
+}
+
+/* Modal icon: danger variant (delete section) */
+.modal-icon-danger {
+    background-color: var(--bg-danger);
+    color: var(--danger);
+}
+
+/* Section modal card */
+.modal-card-section {
+    max-width: 440px;
+    text-align: left;
+    align-items: stretch;
+}
+.modal-card-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.modal-card-section-title {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+.btn-ghost-compact {
+    padding: 6px;
+}
+.form-group-section {
+    margin-bottom: 20px;
+}
+
+/* Preview modal */
+.preview-title-block {
+    margin: 0;
+}
+.preview-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+.btn-ghost-preview-close {
+    padding: 8px;
+    align-self: flex-start;
+}
+.preview-nav-footer {
+    padding: 16px 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    z-index: 10;
+}
+.preview-progress {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Publish checklist */
+.publish-desc-hidden {
+    display: none;
+}
+.publish-list-hidden {
+    display: none;
+}
+.publish-actions-hidden {
+    display: none;
+}
+.btn-publish-confirm {
+    flex: none;
+    width: 100%;
+}
+
+/* Shortcut modal: icon wrap */
+.modal-icon-wrap-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Gambar soal section header */
+.gambar-soal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.gambar-soal-label {
+    margin-bottom: 0;
+}
+.gambar-posisi-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.gambar-posisi-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.select-img-position {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    width: auto;
+    min-width: 160px;
+    height: auto;
+}
+
+/* Gambar soal: dropzone icon */
+.dropzone-icon-primary {
+    color: var(--primary);
+}
+.dropzone-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+.dropzone-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.btn-dropzone-mt {
+    margin-top: 4px;
+}
+
+/* Gambar soal: preview area */
+.img-preview-container {
+    width: 100%;
+    text-align: center;
+    background: var(--hover-bg);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border);
+}
+.img-preview-img {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 4px;
+}
+.img-preview-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.img-preview-name-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.img-file-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+    display: inline-block;
+}
+.img-file-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+.img-preview-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Pilihan jawaban label hint */
+.choices-label-hint {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-left: 8px;
+}
+
+/* Tambah opsi button */
+.btn-tambah-opsi {
+    margin-top: 16px;
+    border-style: dashed;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Essay container */
+.essay-info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: var(--bg-info);
+    border: 1px solid var(--info);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+.essay-info-icon {
+    color: var(--info);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+.essay-info-text {
+    font-size: 0.82rem;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+.essay-info-strong {
+    color: var(--info);
+}
+
+/* Essay textarea & pembahasan */
+.textarea-essay {
+    min-height: 100px;
+}
+.textarea-pembahasan {
+    min-height: 80px;
+}
+.char-counter-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Bottom nav soal */
+.soal-nav-footer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Form grid with margin top */
+.form-grid-2-mt {
+    margin-top: 24px;
+}
+
+/* Audio/Video preview: file item row */
+.media-preview-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.media-preview-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.media-preview-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.media-preview-avatar-icon {
+    margin-left: 2px;
+}
+.media-preview-name-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.media-file-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+}
+.media-file-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+.media-preview-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Audio/Video dropzone */
+.dropzone-video-icon {
+    color: var(--primary);
+}
+
+/* Video preview: flex column variant */
+.video-preview-col {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   JS TEMPLATE CLASSES — editor.js
+   ========================================================================== */
+
+/* Section empty state placeholder */
+.js-section-placeholder {
+    text-align: center;
+    padding: 24px 8px;
+    color: var(--text-muted);
+}
+.js-section-placeholder-icon {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+.js-section-placeholder-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.js-section-placeholder-hint {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* Question list: inner row */
+.q-item-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Choice row: top-aligned variant */
+.choice-row-top {
+    align-items: flex-start;
+    position: relative;
+}
+
+/* Choice row: letter label */
+.choice-letter {
+    font-weight: 700;
+    color: var(--text-muted);
+    width: 20px;
+    margin-top: 8px;
+}
+
+/* Choice radio wrap: top-aligned */
+.choice-radio-top {
+    margin-top: 8px;
+}
+
+/* Choice: input+action column */
+.choice-content-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Choice: text input + delete btn row */
+.choice-input-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Choice input flex */
+.choice-input-flex {
+    flex: 1;
+}
+
+/* Choice: delete button compact */
+.btn-choice-delete {
+    padding: 8px;
+}
+
+/* Choice: toggle-img button */
+.btn-toggle-choice-img {
+    align-self: flex-start;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    border: 1px dashed var(--border);
+}
+
+/* Choice dropzone (compact) */
+.choice-dropzone-compact {
+    padding: 16px;
+    min-height: auto;
+}
+.choice-dropzone-title {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-main);
+}
+.btn-choice-dropzone-pick {
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+/* Choice image preview */
+.choice-img-preview {
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    border: 1px dashed var(--border);
+}
+.choice-img-tag {
+    max-height: 100px;
+    border-radius: 4px;
+    display: block;
+}
+.choice-img-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.choice-img-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.choice-img-actions {
+    display: flex;
+    gap: 4px;
+}
+.btn-choice-img-sm {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+}
+
+/* Summary: type count span */
+.summary-type-count {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+}
+.summary-type-count-val {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Preview: soal number heading */
+.preview-soal-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Preview: media block (audio/video) */
+.preview-media-block {
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--hover-bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+.preview-media-title {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+.preview-media-limit {
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* Preview: replay warning banner */
+.preview-replay-warning {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--bg-warning);
+    color: var(--warning);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Preview: image */
+.preview-soal-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    pointer-events: none;
+    display: block;
+}
+
+/* Preview: question text */
+.preview-question-text {
+    font-size: 1.15rem;
+    margin-bottom: 24px;
+    color: var(--text-main);
+}
+
+/* Preview: option content */
+.preview-option-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.preview-option-text {
+    color: var(--text-main);
+    line-height: 1.5;
+}
+.preview-option-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    display: block;
+}
+
+/* Preview: radio input */
+.preview-radio {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    margin-top: 4px;
+    cursor: not-allowed;
+}
+
+/* Preview: option letter */
+.preview-option-letter {
+    font-weight: 700;
+    width: 20px;
+    margin-top: 2px;
+}
+.preview-option-letter-correct { color: var(--success); }
+.preview-option-letter-normal  { color: var(--text-muted); }
+
+/* Preview: check icon */
+.preview-check-icon {
+    margin-top: 2px;
+}
+
+/* Preview: essay textarea */
+.preview-essay-textarea {
+    min-height: 120px;
+    background: var(--hover-bg);
+    cursor: not-allowed;
+}
+
+/* Preview: pembahasan section */
+.preview-pembahasan {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+}
+.preview-pembahasan-title {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+.preview-pembahasan-text {
+    color: var(--text-muted);
+}
+
+/* Modal icon: large SVG */
+.modal-icon-lg-svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2.5px;
+}
+
+/* Autosave icon inline */
+.autosave-icon-inline {
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* Spinner animation */
+.icon-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Essay warning SVG inline */
+.essay-warn-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    stroke: var(--warning);
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* SVG icon: flex-shrink 0 (drag handle / section action svgs) */
+.svg-shrink-0 {
+    flex-shrink: 0;
+}
+
+/* Type icon 14x14 (used in JS templates for q-item type badges) */
+.icon-type-14 { width: 14px; height: 14px; }
+
+/* editor-header-meta inner layout */
+.editor-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.editor-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Video section: static bottom margin */
+.audio-section-video {
+    margin-bottom: 24px;
+}
+
+/* Form group: media playback limit row */
+.form-group-media-limit {
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+/* Form group: pertanyaan (larger bottom margin) */
+.form-group-pertanyaan {
+    margin-bottom: 24px;
+}
+
+/* Gambar soal section divider block */
+.gambar-soal-section {
+    margin-top: 16px;
+    border-top: 1px dashed var(--border);
+    padding-top: 16px;
+}
+
+/* Pertanyaan footer: error + char counter row */
+.pertanyaan-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* Preview choice: read-only cursor */
+.preview-choice { cursor: not-allowed; }
+
+/* ==========================================================================
+   SIMULASI UPLOAD CDN — PROGRESS
+   ========================================================================== */
+.upload-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 0 4px;
+}
+.upload-progress-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+}
+.upload-progress-label.is-done {
+    color: var(--success);
+}
+.upload-progress-track {
+    width: 100%;
+    max-width: 280px;
+    height: 6px;
+    background-color: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+}
+.upload-progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary);
+    border-radius: 99px;
+    transition: width 0.12s ease-out;
+}
+.upload-progress-bar.is-done {
+    background-color: var(--success);
+}

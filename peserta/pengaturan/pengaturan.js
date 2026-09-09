@@ -1,4 +1,4 @@
-        document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
 
             // 1. LAYOUT & SIDEBAR TOGGLE
             const sidebar = document.getElementById('sidebar');
@@ -83,6 +83,18 @@
                         '<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Ganti Password';
                 });
             }
+
+            const peekButtons = document.querySelectorAll('.password-peek-btn');
+            peekButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetInput = document.getElementById(btn.dataset.target);
+                    if (!targetInput) return;
+                    const isPeeking = targetInput.type === 'password';
+                    targetInput.type = isPeeking ? 'text' : 'password';
+                    btn.setAttribute('aria-pressed', String(isPeeking));
+                    btn.setAttribute('aria-label', isPeeking ? 'Sembunyikan password' : 'Intip password');
+                });
+            });
 
             const profileForm = document.getElementById('profileForm');
             if (profileForm) {

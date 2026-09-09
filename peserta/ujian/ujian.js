@@ -1407,7 +1407,7 @@
         document.getElementById('btnConfirmExit').addEventListener('click', () => {
             exitModal.classList.remove('show');
             exitFullscreenGuard();
-            window.location.href = '../';
+            window.location.href = '../beranda/';
         });
 
         /* ==========================================================================

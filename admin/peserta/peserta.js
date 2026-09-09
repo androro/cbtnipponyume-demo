@@ -623,16 +623,19 @@
         const fieldNama          = document.getElementById('inputNama');
         const fieldUsername      = document.getElementById('inputUsername');
         const fieldKelas         = document.getElementById('inputKelas');
+        const groupKelasCustom   = document.getElementById('groupKelasCustom');
+        const fieldKelasCustom   = document.getElementById('inputKelasCustom');
         const fieldStatus        = document.getElementById('inputStatus');
         const fieldPassword      = document.getElementById('inputPassword');
         const fieldKonfirm       = document.getElementById('inputKonfirmPassword');
 
-        const errNama     = document.getElementById('errorNama');
-        const errUsername = document.getElementById('errorUsername');
-        const errKelas    = document.getElementById('errorKelas');
-        const errStatus   = document.getElementById('errorStatus');
-        const errPassword = document.getElementById('errorPassword');
-        const errKonfirm  = document.getElementById('errorKonfirmPassword');
+        const errNama       = document.getElementById('errorNama');
+        const errUsername   = document.getElementById('errorUsername');
+        const errKelas      = document.getElementById('errorKelas');
+        const errKelasCustom = document.getElementById('errorKelasCustom');
+        const errStatus     = document.getElementById('errorStatus');
+        const errPassword   = document.getElementById('errorPassword');
+        const errKonfirm    = document.getElementById('errorKonfirmPassword');
 
         const setError = (field, errEl, msg) => {
             errEl.textContent = msg;
@@ -641,14 +644,47 @@
         };
 
         const clearFormErrors = () => {
-            [fieldNama, fieldUsername, fieldKelas, fieldStatus, fieldPassword, fieldKonfirm].forEach(f => f.classList.remove('input-error'));
-            [errNama, errUsername, errKelas, errStatus, errPassword, errKonfirm].forEach(e => e.textContent = '');
+            [fieldNama, fieldUsername, fieldKelas, fieldKelasCustom, fieldStatus, fieldPassword, fieldKonfirm].forEach(f => f.classList.remove('input-error'));
+            [errNama, errUsername, errKelas, errKelasCustom, errStatus, errPassword, errKonfirm].forEach(e => e.textContent = '');
+        };
+
+        // Tampilkan/sembunyikan input "Kelas Baru" saat opsi custom dipilih
+        const toggleKelasCustom = () => {
+            if (fieldKelas.value === '__custom__') {
+                groupKelasCustom.style.display = '';
+                setTimeout(() => fieldKelasCustom.focus(), 80);
+            } else {
+                groupKelasCustom.style.display = 'none';
+                fieldKelasCustom.value = '';
+                setError(fieldKelasCustom, errKelasCustom, '');
+            }
+        };
+        fieldKelas.addEventListener('change', toggleKelasCustom);
+
+        // Tambahkan kelas baru ke daftar opsi (modal tambah & filter) agar bisa dipakai lagi
+        const addKelasOption = (namaKelas) => {
+            const alreadyInSelect = Array.from(fieldKelas.options).some(o => o.value.toLowerCase() === namaKelas.toLowerCase());
+            if (!alreadyInSelect) {
+                const opt = document.createElement('option');
+                opt.value = namaKelas;
+                opt.textContent = namaKelas;
+                fieldKelas.insertBefore(opt, fieldKelas.querySelector('option[value="__custom__"]'));
+            }
+            const alreadyInFilter = Array.from(filterKelas.options).some(o => o.value.toLowerCase() === namaKelas.toLowerCase());
+            if (!alreadyInFilter) {
+                const opt2 = document.createElement('option');
+                opt2.value = namaKelas;
+                opt2.textContent = namaKelas;
+                filterKelas.appendChild(opt2);
+            }
         };
 
         const resetForm = () => {
             fieldNama.value = '';
             fieldUsername.value = '';
             fieldKelas.value = '';
+            fieldKelasCustom.value = '';
+            groupKelasCustom.style.display = 'none';
             fieldStatus.value = 'aktif';
             fieldPassword.value = '';
             fieldKonfirm.value = '';
@@ -688,6 +724,11 @@
             }
 
             if (!kelas) { setError(fieldKelas, errKelas, 'Pilih kelas terlebih dahulu.'); valid = false; }
+            else if (kelas === '__custom__') {
+                const kelasBaru = fieldKelasCustom.value.trim();
+                if (!kelasBaru) { setError(fieldKelasCustom, errKelasCustom, 'Nama kelas baru wajib diisi.'); valid = false; }
+                else if (kelasBaru.length < 2) { setError(fieldKelasCustom, errKelasCustom, 'Nama kelas minimal 2 karakter.'); valid = false; }
+            }
             if (!status) { setError(fieldStatus, errStatus, 'Pilih status terlebih dahulu.'); valid = false; }
 
             if (!password) { setError(fieldPassword, errPassword, 'Password wajib diisi.'); valid = false; }
@@ -704,8 +745,13 @@
 
             const nama     = fieldNama.value.trim();
             const username = fieldUsername.value.trim();
-            const kelas    = fieldKelas.value;
+            let kelas      = fieldKelas.value;
             const status   = fieldStatus.value;
+
+            if (kelas === '__custom__') {
+                kelas = fieldKelasCustom.value.trim();
+                addKelasOption(kelas);
+            }
 
             const newId = `USR-${Date.now()}`;
             const pesertaBaru = {

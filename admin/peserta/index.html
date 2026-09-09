@@ -313,10 +313,16 @@
                                 <option value="N4">N4</option>
                                 <option value="SSW Jidousha Seibi">SSW Jidousha Seibi</option>
                                 <option value="SSW Pengolahan Makanan">SSW Pengolahan Makanan</option>
+                                <option value="__custom__">+ Tambah Kelas Baru...</option>
                             </select>
                             <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </div>
                         <div class="form-error" id="errorKelas"></div>
+                    </div>
+                    <div class="form-group" id="groupKelasCustom" style="display:none; grid-column: 1 / -1;">
+                        <label class="form-label" for="inputKelasCustom">Nama Kelas Baru <span class="form-required">*</span></label>
+                        <input type="text" id="inputKelasCustom" class="form-input" placeholder="Contoh: N3 atau SSW Perhotelan" autocomplete="off">
+                        <div class="form-error" id="errorKelasCustom"></div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="inputStatus">Status Awal <span class="form-required">*</span></label>

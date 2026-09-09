@@ -1,6 +1,4 @@
-
-
-        /* ==========================================================================
+/* ==========================================================================
            GLOBAL RESETS & TYPOGRAPHY
            ========================================================================== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -291,6 +289,43 @@
 .settings-input:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+/* --- Intip Password (peek/reveal) --- */
+.password-input-wrap {
+    position: relative;
+}
+.password-input-wrap .settings-input {
+    padding-right: 46px;
+}
+.password-peek-btn {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color var(--transition), background-color var(--transition);
+}
+.password-peek-btn:hover {
+    color: var(--text-main);
+    background-color: var(--hover-bg);
+}
+.password-peek-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+.password-peek-btn.is-active {
+    color: var(--primary);
 }
 
 /* --- Info statis (Role, Login Terakhir) --- */
