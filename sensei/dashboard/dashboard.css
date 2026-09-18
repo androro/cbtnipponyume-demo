@@ -182,9 +182,6 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 .hero-greeting h1 { font-size: 2rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.03em; margin-bottom: 6px; }
 
 .hero-date { color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 4px; }
-.hero-summary-text { font-size: 0.95rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.hero-summary-text strong { font-weight: 700; font-size: 1.05rem; }
-.summary-divider { color: var(--text-muted); opacity: 0.5; font-size: 0.8rem; }
 
 .quick-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 .action-card {
