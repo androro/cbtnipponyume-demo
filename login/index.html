@@ -279,6 +279,88 @@
             font-weight: 500;
         }
 
+        /* --- Ingat Saya & Verifikasi Bot --- */
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .remember-me-row {
+            margin-top: 14px;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background-color: transparent;
+            cursor: pointer;
+            position: relative;
+            transition: all var(--transition);
+        }
+
+        .checkbox-row input[type="checkbox"]:hover {
+            border-color: var(--primary);
+        }
+
+        .checkbox-row input[type="checkbox"]:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkbox-row input[type="checkbox"]:checked::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 5px;
+            height: 10px;
+            border: solid #ffffff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .checkbox-row input[type="checkbox"]:focus-visible {
+            box-shadow: 0 0 0 4px var(--primary-light);
+            outline: none;
+        }
+
+        .checkbox-row label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .bot-check-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-body);
+            transition: border-color var(--transition);
+        }
+
+        .bot-check-box.shake {
+            animation: shakeError 0.4s ease;
+            border-color: var(--danger);
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
         .footer-text {
             text-align: center;
             margin-top: 32px;
@@ -382,8 +464,23 @@
                             </svg>
                         </button>
                     </div>
+
+                    <!-- Ingat Saya (UI saja, belum terhubung ke session/backend) -->
+                    <div class="checkbox-row remember-me-row">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <label for="rememberMe">Ingat saya</label>
+                    </div>
+
                     <div class="forgot-password-text">Lupa password? Beritahu ke administrator.</div>
                     <div class="forgot-password-text"><a href="reset-password/" id="forgotPasswordLink" style="color: var(--primary); text-decoration: none;">Admin lupa password?</a></div>
+                </div>
+
+                <!-- Verifikasi "bukan bot" -->
+                <!-- Catatan: ini BUKAN sistem CAPTCHA/anti-bot sungguhan, hanya checkbox placeholder UI. -->
+                <!-- Wajib dicentang secara front-end agar tombol Login dapat ditekan. -->
+                <div class="bot-check-box" id="notRobotWrapper">
+                    <input type="checkbox" id="notRobot" name="notRobot">
+                    <label for="notRobot">Saya bukan bot</label>
                 </div>
 
                 <!-- Area Error Message -->
@@ -449,6 +546,8 @@
             const errorMessage = document.getElementById('errorMessage');
             const errorText = document.getElementById('errorText');
             const usernameInput = document.getElementById('username');
+            const notRobotCheckbox = document.getElementById('notRobot');
+            const botCheckBox = document.getElementById('notRobotWrapper');
 
             const showError = (message) => {
                 errorText.textContent = message;
@@ -471,6 +570,16 @@
                 // Basic validation
                 if (!username || !password) {
                     showError('Harap isi username dan password.');
+                    return;
+                }
+
+                // Verifikasi "Saya bukan bot" wajib dicentang sebelum lanjut.
+                // Catatan: ini bukan sistem CAPTCHA/anti-bot sungguhan, hanya
+                // validasi front-end sederhana berbasis checkbox.
+                if (!notRobotCheckbox.checked) {
+                    showError('Harap centang "Saya bukan bot" untuk melanjutkan.');
+                    botCheckBox.classList.add('shake');
+                    setTimeout(() => botCheckBox.classList.remove('shake'), 400);
                     return;
                 }
 
